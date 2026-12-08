@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
+import SEO from '../components/SEO'
 import './NotFound.css'
 
 function NotFound() {
@@ -8,19 +10,20 @@ function NotFound() {
   }, [])
 
   return (
-    <section className="not-found">
-      <div className="not-found-container">
-        <div className="nf-glitch" data-text="404">404</div>
-        <h1 className="nf-title">Page Not Found</h1>
-        <p className="nf-desc">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <Link to="/" className="nf-btn">
-          <span>Back to Home</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
-        </Link>
+    <section className="arch-band">
+      <SEO title="404 | Abdullah" />
+      <div className="arch-shell">
+        <div className="nf-wrap">
+          <div className="nf-code">404</div>
+          <h1 className="nf-title">Page Not Found</h1>
+          <p className="nf-desc">
+            The route you requested does not exist or has moved.
+          </p>
+          <Link to="/" className="arch-btn arch-btn--primary">
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to Home</span>
+          </Link>
+        </div>
       </div>
     </section>
   )

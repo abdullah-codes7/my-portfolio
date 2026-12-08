@@ -1,119 +1,171 @@
-// ── Blog ────────────────────────────────────────────────────────────────
-// Static, backend-free blog. One entry per post — content is a list of
-// typed blocks rendered in order by BlogPostPage.
-//
-// Block types:
-//   { type: 'p',     text }
-//   { type: 'h2',    text }
-//   { type: 'code',  lang, code }   // rendered as a terminal-style block
-//   { type: 'quote', text }
-//   { type: 'list',  items: [] }
-//
-// Reading time is computed automatically — no need to maintain it.
-// Set `draft: true` to hide a post from the site without deleting it.
-// The three posts below are EXAMPLES — replace them with your own writing.
+export const blogCategories = ['All', 'UI & Motion', 'AI & AEO', 'Engineering', 'Web3']
 
 export const allPosts = [
-  // ── EXAMPLE POST — replace me ──
   {
-    slug: 'making-lenis-and-scrolltrigger-behave',
-    title: 'Making Lenis and ScrollTrigger behave',
-    date: '2025-11-18',
-    tags: ['React', 'GSAP'],
-    draft: false,
-    excerpt:
-      'Smooth scroll libraries and scroll-driven animations don\u2019t have to fight. The setup that finally stopped the jank.',
-    content: [
-      { type: 'p', text: 'Lenis hijacks the wheel and animates the page on a requestAnimationFrame loop. ScrollTrigger listens to scroll positions to drive pinned sections and reveals. Each one works fine on its own \u2014 the problems start when you combine them, because pinned elements get positioned against a scroll value that is being eased behind the scenes.' },
-      { type: 'h2', text: 'The setup that works' },
-      { type: 'p', text: 'Keep it boring: one rAF loop owns the scroll, everything else observes it. Give Lenis a short duration \u2014 1.2s is plenty \u2014 and leave infinite mode off. Modern ScrollTrigger reads window scroll directly, so pinning works out of the box once the loop is stable.' },
+    slug: '60fps-scroll-motion-systems',
+    title: 'Designing 60fps Scroll Motion Without Killing Mobile Battery',
+    excerpt: 'How replacing React-state scroll listeners with CSS custom properties, IntersectionObserver, and transform-only compositing eliminates layout thrash.',
+    category: 'UI & Motion',
+    date: '2026-11-18',
+    readingTime: '6 min read',
+    featured: true,
+    coverTheme: 'motion',
+    coverCode: 'transform: translate3d(0, calc(var(--sp) * -40px), 0)',
+    tags: ['React', 'CSS', 'Performance', 'GSAP'],
+    sections: [
+      {
+        type: 'paragraph',
+        text: 'Most portfolio scroll jitter happens for a single reason: updating React state inside a raw window scroll listener. Every pixel of scroll triggers a component re-render, reconciles child trees, and forces the browser main thread to recalculate styles.',
+      },
+      {
+        type: 'heading',
+        text: 'Move continuous scroll values out of React state',
+      },
+      {
+        type: 'paragraph',
+        text: 'When driving parallax or hero fade effects, write a single normalized progress number (0 to 1) into a CSS custom property inside a requestAnimationFrame guard. Let CSS calc() handle opacity and transform directly on the compositor thread.',
+      },
       {
         type: 'code',
-        lang: 'js',
-        code: 'const lenis = new Lenis({ duration: 1.2 })\n\nfunction raf(time) {\n  lenis.raf(time)\n  requestAnimationFrame(raf)\n}\n\nrequestAnimationFrame(raf)',
+        language: 'js',
+        code: `let raf = 0;
+const onScroll = () => {
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0;
+    const progress = Math.min(window.scrollY / (window.innerHeight || 1), 1);
+    heroRef.current?.style.setProperty('--sp', progress.toFixed(4));
+  });
+};`,
       },
-      { type: 'p', text: 'The real fix for the remaining jank was anticlimactic: call ScrollTrigger.refresh() after custom fonts finish loading, and never animate scroll position with two libraries at once. One thing owns the scroll. Everything else watches.' },
+      {
+        type: 'callout',
+        title: 'Rule of thumb',
+        text: 'Never animate top, left, width, or height on scroll. Stick strictly to transform and opacity, and always pause heavy background video when the element leaves the viewport.',
+      },
+      {
+        type: 'heading',
+        text: 'Respect reduced motion and data saver modes',
+      },
+      {
+        type: 'paragraph',
+        text: 'Checking prefers-reduced-motion and navigator.connection.saveData before mounting large video or particle layers protects both accessibility and mobile bandwidth on first load.',
+      },
     ],
   },
-
-  // ── EXAMPLE POST — replace me ──
   {
-    slug: 'pre-launch-checklist',
-    title: 'The boring checklist I run before every launch',
-    date: '2025-12-06',
-    tags: ['Process'],
-    draft: false,
-    excerpt:
-      'Fifteen minutes of checklist beats two hours of emergency fixes. What I check before anything goes live.',
-    content: [
-      { type: 'p', text: 'Every embarrassing bug I have shipped came from skipping a line on this list \u2014 not from some clever thing I didn\u2019t know. So now the list runs before every launch, every time, no exceptions for small projects. Especially not for small projects.' },
-      { type: 'h2', text: 'The list' },
+    slug: 'artificial-engine-optimization-aeo-guide',
+    title: 'Artificial Engine Optimization: How Websites Get Cited by AI Search',
+    excerpt: 'Practical structural patterns, JSON-LD knowledge graphs, and clean markdown endpoints that help answer engines understand and cite your product.',
+    category: 'AI & AEO',
+    date: '2026-10-29',
+    readingTime: '7 min read',
+    featured: true,
+    coverTheme: 'aeo',
+    coverCode: '"@type": "SoftwareApplication", "citationReady": true',
+    tags: ['AEO', 'GEO', 'Schema.org', 'AI Search'],
+    sections: [
+      {
+        type: 'paragraph',
+        text: 'Traditional SEO optimizes for ten blue links. Artificial Engine Optimization (AEO) and Generative Engine Optimization (GEO) focus on how models like ChatGPT, Perplexity, and Claude retrieve, verify, and synthesize facts from your pages.',
+      },
+      {
+        type: 'heading',
+        text: '1. Explicit entity graphs via JSON-LD',
+      },
+      {
+        type: 'paragraph',
+        text: 'Answer engines rely heavily on unambiguous entity linking. Connecting your WebSite, Person or Organization, and SoftwareApplication schemas with consistent @id URIs removes guesswork about who built what.',
+      },
       {
         type: 'list',
         items: [
-          'The og:image URL actually resolves \u2014 tested, not assumed',
-          'The meta description reads like a human wrote it',
-          'Every route 404s gracefully, including deep links',
-          'Images lazy-load and carry alt text',
-          'Lighthouse run on a throttled connection, not localhost',
-          'A keyboard-only pass through the whole site',
-          'Forms submit somewhere real and show a success state',
+          'Keep one canonical URL per topic with direct, declarative answers near the top of the page.',
+          'Expose structured technical specs in clean HTML tables or definition lists rather than images.',
+          'Provide crisp summaries and real metrics instead of vague marketing slogans.',
         ],
       },
-      { type: 'p', text: 'None of this is glamorous, and that is the point. The checklist is deliberately boring so that launch day is boring too \u2014 which is exactly what launch day should be.' },
+      {
+        type: 'heading',
+        text: '2. Machine-readable endpoints alongside rich UI',
+      },
+      {
+        type: 'paragraph',
+        text: 'Exposing clean text or markdown summaries (like llms.txt or structured documentation routes) makes your portfolio and documentation trivial for coding agents and retrieval crawlers to parse accurately.',
+      },
     ],
   },
-
-  // ── EXAMPLE POST — replace me ──
   {
-    slug: 'stop-over-engineering-side-projects',
-    title: 'Why I stopped over-engineering side projects',
-    date: '2026-01-14',
-    tags: ['Writing'],
-    draft: false,
-    excerpt:
-      'The stack I pick for fun projects now fits on one line \u2014 and they actually get finished.',
-    content: [
-      { type: 'p', text: 'I used to start every side project the same way: pick a shiny new stack, design a schema for features that did not exist yet, and spend the first weekend on architecture. Three weeks later the project would be abandoned at 30% complete, architecturally flawless.' },
-      { type: 'quote', text: 'A finished project with a boring stack beats an abandoned one with a perfect architecture.' },
-      { type: 'p', text: 'These days the rule is simple: the stack must fit on one line, and the first commit must ship something visible. No monorepos, no premature databases, no build pipeline I cannot explain in one sentence. The interesting problems \u2014 the ones worth solving \u2014 always show up later anyway.' },
-      { type: 'p', text: 'Shipped beats perfect. Every comparison I make between the two confirms it.' },
+    slug: 'high-trust-fintech-interfaces-nextjs',
+    title: 'Building High-Trust Fintech Interfaces in Next.js and TypeScript',
+    excerpt: 'Why restraint, tabular numbers, clear contrast hierarchy, and predictable states matter more than flashy visual noise in financial products.',
+    category: 'Engineering',
+    date: '2026-09-14',
+    readingTime: '5 min read',
+    featured: false,
+    coverTheme: 'fintech',
+    coverCode: 'font-variant-numeric: tabular-nums; letter-spacing: -0.02em;',
+    tags: ['Next.js', 'TypeScript', 'Design Systems'],
+    sections: [
+      {
+        type: 'paragraph',
+        text: 'When designing and shipping WHITE Fintech, the primary constraint was trust. Users evaluating financial infrastructure notice jittery numbers, low-contrast text, and ambiguous button states immediately.',
+      },
+      {
+        type: 'heading',
+        text: 'Typography and numerical alignment',
+      },
+      {
+        type: 'paragraph',
+        text: 'Always enable tabular numerals (font-variant-numeric: tabular-nums) on clocks, balances, timestamps, and metrics so digits never jump horizontally as values update.',
+      },
+      {
+        type: 'callout',
+        title: 'Design discipline',
+        text: 'One crisp border hairline and clear spatial hierarchy almost always communicate more authority than multi-layered drop shadows and neon gradients.',
+      },
+      {
+        type: 'heading',
+        text: 'Predictable loading and error boundaries',
+      },
+      {
+        type: 'paragraph',
+        text: 'Every interactive action—especially forms and API mutations—needs explicit loading, inline validation, and actionable error recovery without silent drops.',
+      },
+    ],
+  },
+  {
+    slug: 'verifiable-state-web3-architecture',
+    title: 'Full Stack Architecture for Verifiable Web3 & Off-Chain Indexing',
+    excerpt: 'Bridging Solidity smart contracts, event indexing, and responsive React frontends without forcing users through slow RPC bottlenecks.',
+    category: 'Web3',
+    date: '2026-08-03',
+    readingTime: '8 min read',
+    featured: false,
+    coverTheme: 'web3',
+    coverCode: 'event StateAnchored(address indexed actor, bytes32 root);',
+    tags: ['Solidity', 'PostgreSQL', 'Node.js', 'Web3'],
+    sections: [
+      {
+        type: 'paragraph',
+        text: 'Querying raw blockchain RPC nodes directly from client components creates sluggish UIs and fragile error states. A reliable dApp architecture treats the chain as the settlement layer while serving fast indexed state from a database.',
+      },
+      {
+        type: 'heading',
+        text: 'Separate writes from reads cleanly',
+      },
+      {
+        type: 'list',
+        items: [
+          'Keep on-chain smart contracts minimal: store hashes, roots, and ownership transitions rather than verbose strings.',
+          'Index emitted events into PostgreSQL or The Graph so list views and filters resolve in milliseconds.',
+          'Show optimistic pending states with transaction links until block finality confirms.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Combining familiar full-stack caching patterns with cryptographic verification gives users Web2 speed backed by on-chain guarantees.',
+      },
     ],
   },
 ]
-
-// ── Helpers ─────────────────────────────────────────────────────────────
-
-/** Newest first — the array above can be in any order. */
-export function getSortedPosts() {
-  return [...allPosts].filter((p) => !p.draft).sort((a, b) => new Date(b.date) - new Date(a.date))
-}
-
-export function getPostBySlug(slug) {
-  return allPosts.find((p) => p.slug === slug && !p.draft)
-}
-
-/** ~200 wpm reading speed, computed from the content blocks. */
-export function getReadTime(post) {
-  const words = post.content.reduce((count, block) => {
-    if (block.type === 'p' || block.type === 'h2' || block.type === 'quote') return count + block.text.split(/\s+/).length
-    if (block.type === 'list') return count + block.items.join(' ').split(/\s+/).length
-    if (block.type === 'code') return count + block.code.split('\n').length * 2
-    return count
-  }, 0)
-  return Math.max(1, Math.round(words / 200))
-}
-
-export function formatPostDate(iso) {
-  return new Date(iso + 'T00:00:00').toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
-
-/** Every tag in use across non-draft posts, alphabetical. */
-export function getAllTags() {
-  return Array.from(new Set(getSortedPosts().flatMap((p) => p.tags))).sort()
-}
-

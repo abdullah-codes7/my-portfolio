@@ -1,41 +1,43 @@
-import { useEffect, useMemo, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, Check, Copy, Share2 } from 'lucide-react'
+import { allPosts } from '../data/blog'
 import SEO from '../components/SEO'
-import { getSortedPosts, getPostBySlug, getReadTime, formatPostDate } from '../data/blog'
 import './BlogPostPage.css'
 
-function ContentBlock({ block }) {
-  switch (block.type) {
-    case 'p':
-      return <p className="bp-p">{block.text}</p>
-    case 'h2':
-      return <h2 className="bp-h2">{block.text}</h2>
-    case 'quote':
-      return <blockquote className="bp-quote">{block.text}</blockquote>
-    case 'list':
-      return (
-        <ul className="bp-list">
-          {block.items.map((item, i) => (
-            <li key={i} className="bp-list-item">{item}</li>
-          ))}
-        </ul>
-      )
-    case 'code':
-      return (
-        <div className="bp-code">
-          {block.lang && <span className="bp-code-lang">{block.lang}</span>}
-          <pre><code>{block.code}</code></pre>
-        </div>
-      )
-    default:
-      return null
+function CodeBlock({ language, code }) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(code).catch(() => {})
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
   }
+
+  return (
+    <div className="art-code-wrap">
+      <div className="art-code-bar">
+        <span className="art-code-lang">{language || 'text'}</span>
+        <button type="button" className="art-code-copy" onClick={handleCopy}>
+          {copied ? <Check size={12} /> : <Copy size={12} />}
+          <span>{copied ? 'Copied' : 'Copy'}</span>
+        </button>
+      </div>
+      <pre className="art-code-pre">
+        <code>{code}</code>
+      </pre>
+    </div>
+  )
 }
 
-function BlogPostPage() {
+export default function BlogPostPage() {
   const { slug } = useParams()
-  const post = useMemo(() => getPostBySlug(slug), [slug])
-  const posts = useMemo(getSortedPosts, [])
+  const [shared, setShared] = useState(false)
+
+  const postIndex = allPosts.findIndex((p) => p.slug === slug)
+  const post = postIndex >= 0 ? allPosts[postIndex] : null
+  const prevPost = postIndex > 0 ? allPosts[postIndex - 1] : null
+  const nextPost = postIndex >= 0 && postIndex < allPosts.length - 1 ? allPosts[postIndex + 1] : null
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -43,88 +45,129 @@ function BlogPostPage() {
 
   if (!post) {
     return (
-      <main className="bp-page">
-        <SEO title="Post Not Found | Abdullah Portfolio" />
-        <div className="bp-container">
-          <h1 className="bp-not-found">Post not found</h1>
-          <Link to="/blog" className="bp-back">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            All posts
-          </Link>
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="arch-panel art-not-found">
+            <SEO title="Article Not Found | Abdullah" />
+            <h1>Article not found</h1>
+            <p>The post you requested does not exist or may have moved.</p>
+            <Link to="/blog" className="arch-btn">
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>Back to Blog</span>
+            </Link>
+          </div>
         </div>
-      </main>
+      </section>
     )
   }
 
-  const readTime = getReadTime(post)
-  const index = posts.findIndex((p) => p.slug === post.slug)
-  const prevPost = posts[index + 1] // older
-  const nextPost = posts[index - 1] // newer
+  const handleShare = () => {
+    navigator.clipboard?.writeText(window.location.href).catch(() => {})
+    setShared(true)
+    setTimeout(() => setShared(false), 1800)
+  }
 
   return (
-    <main className="bp-page">
+    <article className="art-page">
       <SEO
-        title={`${post.title} | Abdullah Blog`}
+        title={`${post.title} | Abdullah`}
         description={post.excerpt}
         url={`https://imabdullah.xyz/blog/${post.slug}`}
         type="article"
       />
-      <article className="bp-container">
-        {/* Back */}
-        <Link to="/blog" className="bp-back">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M19 12H5M12 19l-7-7 7-7" />
-          </svg>
-          All posts
-        </Link>
 
-        {/* Header */}
-        <header className="bp-header">
-          <div className="bp-meta">
-            <span className="bp-date">{formatPostDate(post.date)}</span>
-            <span className="bp-meta-dot" aria-hidden="true"></span>
-            <span className="bp-read">{readTime} min read</span>
-          </div>
-          <h1 className="bp-title">{post.title}</h1>
-          <p className="bp-excerpt">{post.excerpt}</p>
-          <div className="bp-tags">
-            {post.tags.map((tag) => (
-              <span key={tag} className="blog-tag">{tag}</span>
-            ))}
-          </div>
-        </header>
+      <section className="arch-band">
+        <div className="arch-shell">
+          {/* Top Navigation Bar */}
+          <div className="art-topbar">
+            <Link to="/blog" className="arch-head-link">
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>All Posts</span>
+            </Link>
 
-        {/* Body */}
-        <div className="bp-body">
-          {post.content.map((block, i) => (
-            <ContentBlock key={i} block={block} />
-          ))}
+            <button type="button" className="art-share-btn" onClick={handleShare}>
+              {shared ? <Check size={13} /> : <Share2 size={13} />}
+              <span>{shared ? 'Link copied' : 'Share'}</span>
+            </button>
+          </div>
+
+          {/* Article Header */}
+          <header className="art-header">
+            <div className="art-meta-row">
+              <span className="arch-tag">{post.category}</span>
+              <time dateTime={post.date} className="art-date">{post.date}</time>
+              <span aria-hidden="true">·</span>
+              <span className="art-read">{post.readingTime}</span>
+            </div>
+
+            <h1 className="art-title">{post.title}</h1>
+            <p className="art-excerpt">{post.excerpt}</p>
+
+            <div className="art-tags">
+              {post.tags.map((tag) => (
+                <span key={tag} className="arch-tag">{tag}</span>
+              ))}
+            </div>
+          </header>
+
+          {/* Article Body */}
+          <div className="art-body">
+            {post.sections.map((block, idx) => {
+              if (block.type === 'heading') {
+                return <h2 key={idx} className="art-h2">{block.text}</h2>
+              }
+              if (block.type === 'paragraph') {
+                return <p key={idx} className="art-p">{block.text}</p>
+              }
+              if (block.type === 'code') {
+                return <CodeBlock key={idx} language={block.language} code={block.code} />
+              }
+              if (block.type === 'callout') {
+                return (
+                  <aside key={idx} className="art-callout">
+                    <span className="art-callout-title">{block.title}</span>
+                    <p>{block.text}</p>
+                  </aside>
+                )
+              }
+              if (block.type === 'list') {
+                return (
+                  <ul key={idx} className="art-list">
+                    {block.items.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                )
+              }
+              return null
+            })}
+          </div>
+
+          {/* Previous / Next Navigation */}
+          <nav className="art-pager" aria-label="Article navigation">
+            <div className="art-pager-cell">
+              {prevPost && (
+                <Link to={`/blog/${prevPost.slug}`} className="art-pager-link">
+                  <span className="art-pager-dir">
+                    <ArrowLeft size={12} aria-hidden="true" /> Previous
+                  </span>
+                  <span className="art-pager-title">{prevPost.title}</span>
+                </Link>
+              )}
+            </div>
+            <div className="art-pager-cell art-pager-cell--right">
+              {nextPost && (
+                <Link to={`/blog/${nextPost.slug}`} className="art-pager-link">
+                  <span className="art-pager-dir">
+                    Next <ArrowRight size={12} aria-hidden="true" />
+                  </span>
+                  <span className="art-pager-title">{nextPost.title}</span>
+                </Link>
+              )}
+            </div>
+          </nav>
         </div>
-
-        {/* Prev / Next */}
-        <nav className="bp-nav" aria-label="More posts">
-          <div className="bp-nav-cell">
-            {prevPost ? (
-              <Link to={`/blog/${prevPost.slug}`} className="bp-nav-link">
-                <span className="bp-nav-label">Older</span>
-                <span className="bp-nav-title">{prevPost.title}</span>
-              </Link>
-            ) : <span />}
-          </div>
-          <div className="bp-nav-cell bp-nav-cell-right">
-            {nextPost ? (
-              <Link to={`/blog/${nextPost.slug}`} className="bp-nav-link bp-nav-link-next">
-                <span className="bp-nav-label">Newer</span>
-                <span className="bp-nav-title">{nextPost.title}</span>
-              </Link>
-            ) : <span />}
-          </div>
-        </nav>
-      </article>
-    </main>
+      </section>
+    </article>
   )
 }
-
-export default BlogPostPage

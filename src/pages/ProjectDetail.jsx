@@ -1,118 +1,121 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { allProjects } from '../data/projects'
 import SEO from '../components/SEO'
 import './ProjectDetail.css'
 
 function ProjectDetail() {
   const { id } = useParams()
-  const [project, setProject] = useState(null)
+  const project = allProjects.find((p) => p.id === parseInt(id, 10))
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    const found = allProjects.find((p) => p.id === parseInt(id))
-    setProject(found)
   }, [id])
 
   if (!project) {
     return (
-      <main className="pd-page">
-        <SEO title="Project Not Found | Abdullah Portfolio" />
-        <div className="pd-container">
-          <h1 className="pd-not-found">Project not found</h1>
-          <Link to="/projects" className="pd-back">Back to Projects</Link>
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="arch-panel pd-not-found">
+            <SEO title="Project Not Found | Abdullah" />
+            <h1>Project not found</h1>
+            <Link to="/projects" className="arch-btn">
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>Back to Projects</span>
+            </Link>
+          </div>
         </div>
-      </main>
+      </section>
     )
   }
 
   return (
-    <main className="pd-page">
-      <SEO 
-        title={`${project.title} | Abdullah Portfolio`}
+    <div className="pd-page">
+      <SEO
+        title={`${project.title} | Abdullah`}
         description={project.description}
         image={`https://imabdullah.xyz${project.image}`}
         url={`https://imabdullah.xyz/projects/${project.id}`}
         type="article"
       />
-      <div className="pd-container">
 
-        {/* Back */}
-        <Link to="/projects" className="pd-back">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
-          All Projects
-        </Link>
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="pd-topbar">
+            <Link to="/projects" className="arch-head-link">
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>All Projects</span>
+            </Link>
+            <span className="pd-year-tag">{project.year}</span>
+          </div>
 
-        {/* Hero Image */}
-        <div className="pd-hero">
-          {project.image ? (
-            <img src={project.image} alt={project.title} className="pd-hero-img" loading="lazy" decoding="async" />
-          ) : (
-            <div className="pd-hero-placeholder">
-              <span className="pd-hero-text">{project.title}</span>
+          <div className="pd-header">
+            <div className="pd-meta">
+              <span className="arch-tag">{project.category}</span>
+              <span className={`pd-status ${project.status === 'Live' ? 'is-live' : ''}`}>
+                {project.status}
+              </span>
+            </div>
+            <h1 className="pd-title">{project.title}</h1>
+            <p className="pd-role">{project.role}</p>
+          </div>
+
+          {project.image && (
+            <div className="pd-hero">
+              <img
+                src={project.image}
+                alt={project.title}
+                className="pd-hero-img"
+                decoding="async"
+              />
             </div>
           )}
-        </div>
 
-        {/* Meta */}
-        <div className="pd-meta">
-          <span className="pd-category">{project.category}</span>
-          <span className={`pd-status ${project.status.toLowerCase()}`}>{project.status}</span>
-          <span className="pd-year">{project.year}</span>
-        </div>
+          <div className="pd-body">
+            <div className="pd-section">
+              <h2 className="pd-label">Overview</h2>
+              <p className="pd-description">{project.longDescription}</p>
+            </div>
 
-        {/* Title */}
-        <h1 className="pd-title">{project.title}</h1>
-        <p className="pd-role">{project.role}</p>
+            <div className="pd-section">
+              <h2 className="pd-label">Key Highlights</h2>
+              <ul className="pd-features">
+                {project.features.map((feature, i) => (
+                  <li key={i}>{feature}</li>
+                ))}
+              </ul>
+            </div>
 
-        {/* Description */}
-        <div className="pd-section">
-          <h2 className="pd-section-label">About</h2>
-          <p className="pd-description">{project.longDescription}</p>
-        </div>
+            <div className="pd-section">
+              <h2 className="pd-label">Tech Stack</h2>
+              <div className="pd-tech">
+                {project.tech.map((tech) => (
+                  <span key={tech} className="arch-tag">{tech}</span>
+                ))}
+              </div>
+            </div>
 
-        {/* Features */}
-        <div className="pd-section">
-          <h2 className="pd-section-label">Key Features</h2>
-          <ul className="pd-features">
-            {project.features.map((feature, i) => (
-              <li key={i} className="pd-feature">
-                <span className="pd-feature-dot"></span>
-                {feature}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Tech Stack */}
-        <div className="pd-section">
-          <h2 className="pd-section-label">Tech Stack</h2>
-          <div className="pd-tech">
-            {project.tech.map((tech) => (
-              <span key={tech} className="pd-tech-tag">{tech}</span>
-            ))}
+            <div className="pd-cta">
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="arch-btn arch-btn--primary"
+                >
+                  <span>Visit Live Site</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+              <Link to="/projects" className="arch-btn">
+                <span>All Projects</span>
+              </Link>
+            </div>
           </div>
         </div>
-
-        {/* CTA */}
-        <div className="pd-cta">
-          {project.link && (
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="pd-btn pd-btn-primary">
-              Visit Site
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17L17 7M17 7H7M17 7V17"/>
-              </svg>
-            </a>
-          )}
-          <Link to="/projects" className="pd-btn pd-btn-secondary">
-            All Projects
-          </Link>
-        </div>
-
-      </div>
-    </main>
+      </section>
+    </div>
   )
 }
 

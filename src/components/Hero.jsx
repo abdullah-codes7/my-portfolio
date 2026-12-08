@@ -1,45 +1,32 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useMagnetic } from '../hooks/useScrollAnimation'
+import {
+  Code2,
+  MapPin,
+  Clock,
+  Mail,
+  Copy,
+  Check,
+  ArrowUpRight,
+  BadgeCheck,
+  FileText,
+} from 'lucide-react'
+import { profile } from '../data/profile'
 import './Hero.css'
 
-/* Moon footage hosted on Abdullah's public Vercel Blob bucket (~4.9MB). */
 const VIDEO_SRC =
   'https://ihjnlxtcammfqazs.public.blob.vercel-storage.com/Crescent_moon_with_twinkling_stars_20260913140841.mp4'
-
-const IconGitHub = (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-  </svg>
-)
-
-const IconX = (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M18.9 1.15h3.68l-8.04 9.19 9.46 12.51h-7.41l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z" />
-  </svg>
-)
-
-const SOCIALS = [
-  { label: 'GitHub', href: 'https://github.com/abdullah-codes7', icon: IconGitHub },
-  { label: 'X (Twitter)', href: 'https://twitter.com/abdullah_codes7', icon: IconX },
-]
 
 const Hero = memo(function Hero() {
   const heroRef = useRef(null)
   const videoRef = useRef(null)
 
-  /* Magnetic — pill CTAs pull toward cursor (same feel as before) */
-  const ctaPrimaryRef = useMagnetic(0.35)
-  const ctaGhostRef = useMagnetic(0.25)
-
-  const [visible, setVisible] = useState(false)
   const [renderVideo, setRenderVideo] = useState(false)
   const [videoOk, setVideoOk] = useState(true)
+  const [taglineIndex, setTaglineIndex] = useState(0)
+  const [copied, setCopied] = useState(false)
+  const [time, setTime] = useState(new Date())
 
-  /* Decide whether a <video> should exist AT ALL before first paint:
-     - prefers-reduced-motion → static glow, no video download
-     - Data Saver on → skip the ~4.9MB fetch entirely
-     Otherwise mount it; playback still pauses offscreen / on hidden tabs. */
   useLayoutEffect(() => {
     let skip = false
     try {
@@ -53,36 +40,18 @@ const Hero = memo(function Hero() {
   }, [])
 
   useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 250)
-    return () => clearTimeout(t)
+    const t = setInterval(() => setTime(new Date()), 1000)
+    return () => clearInterval(t)
   }, [])
 
-  /* scroll fade — ONE CSS-var write per frame, zero layout reads */
   useEffect(() => {
-    const hero = heroRef.current
-    if (!hero) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-
-    let raf = 0
-    const onScroll = () => {
-      if (raf) return
-      raf = requestAnimationFrame(() => {
-        raf = 0
-        const vh = window.innerHeight || 1
-        const sp = Math.min(window.scrollY / vh, 1)
-        hero.style.setProperty('--sp', sp.toFixed(4))
-      })
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-    }
+    const t = setInterval(() => {
+      setTaglineIndex((prev) => (prev + 1) % profile.taglines.length)
+    }, 3200)
+    return () => clearInterval(t)
   }, [])
 
-  /* playback lifecycle: only while the hero is on screen and the tab is visible */
+  // Pause video when offscreen or tab hidden
   useEffect(() => {
     const video = videoRef.current
     if (!video) return undefined
@@ -116,83 +85,175 @@ const Hero = memo(function Hero() {
     }
   }, [renderVideo])
 
+  const formatTime = (date) => {
+    return date.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: profile.timezone,
+    })
+  }
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(profile.email).catch(() => {})
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
+  }
+
   return (
-    <section id="hero" ref={heroRef} className={`hero${visible ? ' visible' : ''}`}>
-      {/* background footage — muted, looped, no sound */}
-      <div className="hero-media" aria-hidden="true">
-        <div className="hero-media-fallback" />
-        {renderVideo && videoOk && (
-          <video
-            ref={videoRef}
-            className="hero-video"
-            src={VIDEO_SRC}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            disableRemotePlayback
-            onError={() => setVideoOk(false)}
-          />
-        )}
-        <div className="hero-scrim" />
-      </div>
+    <section id="hero" ref={heroRef} className="arch-band">
+      <div className="arch-shell">
+        {/* Framed Lunar Architectural Banner */}
+        <div className="ah-banner">
+          <div className="ah-banner-media" aria-hidden="true">
+            <div className="ah-banner-fallback" />
+            {renderVideo && videoOk && (
+              <video
+                ref={videoRef}
+                className="ah-banner-video"
+                src={VIDEO_SRC}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                disablePictureInPicture
+                disableRemotePlayback
+                onError={() => setVideoOk(false)}
+              />
+            )}
+            <div className="ah-banner-scrim" />
+          </div>
 
-      {/* vertical rails */}
-      <div className="hero-rail hero-rail-left" aria-hidden="true">
-        <span className="hero-rail-text">Portfolio</span>
-        <i className="hero-rail-line" />
-      </div>
-      <div className="hero-rail hero-rail-right" aria-hidden="true">
-        <span className="hero-rail-text">Scroll down</span>
-      </div>
-
-      <div className="hero-inner">
-        <div className="hero-main">
-          <p className="hero-eyebrow">
-            <span className="hero-eyebrow-dot" />
-            Available for projects
-          </p>
-
-          <h1 className="hero-name">
-            <span className="hero-name-line">
-              <span className="hero-name-text">ABDULLAH</span>
+          <div className="ah-banner-overlay">
+            <span className="ah-banner-coord">33.6844° N, 73.0479° E</span>
+            <span className="ah-banner-status">
+              <span className="ah-status-dot" aria-hidden="true" />
+              {profile.availability}
             </span>
-          </h1>
+          </div>
+        </div>
 
-          {/* CSS steps() typewriter — zero React re-renders */}
-          <p className="hero-role">
-            <span className="role-type">Full Stack Developer</span>
-          </p>
+        {/* Identity Strip */}
+        <div className="ah-identity">
+          <div className="ah-avatar-wrap">
+            <img
+              src={profile.avatarUrl}
+              alt={profile.name}
+              className="ah-avatar"
+              width="104"
+              height="104"
+            />
+          </div>
 
-          <div className="hero-actions">
-            <Link ref={ctaPrimaryRef} to="/projects" className="cta-primary">
-              <span>Explore work</span>
-              <span className="cta-icon-circle">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </span>
+          <div className="ah-identity-meta">
+            <div className="ah-name-row">
+              <h1 className="ah-name">{profile.name}</h1>
+              <BadgeCheck size={20} className="ah-verified" aria-label="Verified" />
+            </div>
+            <p className="ah-tagline" key={taglineIndex}>
+              {profile.taglines[taglineIndex]}
+            </p>
+          </div>
+
+          <div className="ah-identity-ctas">
+            <Link to="/blog" className="arch-btn arch-btn--primary">
+              <FileText size={14} aria-hidden="true" />
+              <span>Read Blog</span>
             </Link>
-            <Link ref={ctaGhostRef} to="/contact" className="cta-ghost">
-              Let&apos;s talk
+            <Link to="/projects" className="arch-btn">
+              <span>Explore Work</span>
             </Link>
           </div>
         </div>
-      </div>
 
-      {/* socials */}
-      <div className="hero-socials">
-        {SOCIALS.map((s) => (
-          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-            {s.icon}
+        {/* 2-Column Metadata Specs */}
+        <div className="ah-info-grid">
+          <div className="ah-info-col">
+            <div className="ah-info-row">
+              <span className="ah-info-icon">
+                <Code2 size={14} aria-hidden="true" />
+              </span>
+              <span className="ah-info-text">{profile.title}</span>
+            </div>
+            <div className="ah-info-row">
+              <span className="ah-info-icon">
+                <MapPin size={14} aria-hidden="true" />
+              </span>
+              <span className="ah-info-text">{profile.location} · Remote Worldwide</span>
+            </div>
+          </div>
+
+          <div className="ah-info-col">
+            <div className="ah-info-row">
+              <span className="ah-info-icon">
+                <Clock size={14} aria-hidden="true" />
+              </span>
+              <span className="ah-info-text ah-mono">
+                {formatTime(time)} <span className="ah-muted">// PKT (UTC+5)</span>
+              </span>
+            </div>
+            <div className="ah-info-row">
+              <span className="ah-info-icon">
+                <Mail size={14} aria-hidden="true" />
+              </span>
+              <a href={profile.socials.email} className="ah-info-link">
+                {profile.email}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="ah-copy-btn"
+                aria-label="Copy email address"
+                title="Copy email"
+              >
+                {copied ? <Check size={12} /> : <Copy size={12} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Social & Quick Channel Tiles */}
+        <div className="ah-socials-bar">
+          <a
+            href={profile.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ah-social-tile"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            <span>GitHub</span>
+            <ArrowUpRight size={12} className="ah-tile-arrow" aria-hidden="true" />
           </a>
-        ))}
+
+          <a
+            href={profile.socials.x}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ah-social-tile"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.9 1.15h3.68l-8.04 9.19 9.46 12.51h-7.41l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z" />
+            </svg>
+            <span>X / Twitter</span>
+            <ArrowUpRight size={12} className="ah-tile-arrow" aria-hidden="true" />
+          </a>
+
+          <Link to="/open-source" className="ah-social-tile">
+            <span>Open Source</span>
+            <ArrowUpRight size={12} className="ah-tile-arrow" aria-hidden="true" />
+          </Link>
+
+          <Link to="/resume" className="ah-social-tile">
+            <span>Resume</span>
+            <ArrowUpRight size={12} className="ah-tile-arrow" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   )
 })
 
 export default Hero
-

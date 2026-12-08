@@ -1,36 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#ffffff" />
 
     <!-- Primary meta -->
-    <title>Abdullah | Full Stack Developer</title>
-    <meta name="description" content="Abdullah — Full Stack Developer specializing in web applications and decentralized systems. Building scalable, secure, and beautifully crafted software.">
+    <title>Abdullah | Full Stack Developer &amp; Writer</title>
+    <meta name="description" content="Abdullah — Full Stack Developer building scalable web applications, AI tools, and decentralized systems, and writing technical deep-dives on engineering and UI.">
     <meta name="author" content="Abdullah">
+    <meta name="keywords" content="Abdullah, Full Stack Developer, Technical Blog, React, Next.js, Node.js, Solidity, Smart Contracts, Web Development">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Abdullah">
-    <meta property="og:title" content="Abdullah — Full Stack Developer">
-    <meta property="og:description" content="Building scalable web applications and decentralized systems.">
+    <meta property="og:title" content="Abdullah — Full Stack Developer &amp; Writer">
+    <meta property="og:description" content="Building scalable web applications, AI systems, and writing engineering deep-dives.">
     <meta property="og:image" content="https://imabdullah.xyz/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Abdullah — Full Stack Developer">
+    <meta property="og:image:alt" content="Abdullah — Full Stack Developer &amp; Writer">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Abdullah — Full Stack Developer">
-    <meta name="twitter:description" content="Building scalable web applications and decentralized systems.">
+    <meta name="twitter:title" content="Abdullah — Full Stack Developer &amp; Writer">
+    <meta name="twitter:description" content="Building scalable web applications, AI systems, and writing engineering deep-dives.">
     <meta name="twitter:image" content="https://imabdullah.xyz/og.png">
+
+    <!-- Prevent theme flash before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#09090b');
+        } catch (e) {}
+      })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

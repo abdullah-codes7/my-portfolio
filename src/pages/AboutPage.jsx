@@ -1,251 +1,177 @@
-import React, { useEffect, useState, useRef } from 'react'
-import { useScrollAnimation, useCountUp, useStaggerAnimation } from '../hooks/useScrollAnimation'
-import AnimatedTitle from '../components/AnimatedTitle'
-import SEO from '../components/SEO'
+import { useEffect } from 'react'
 import { GitHubCalendar } from 'react-github-calendar'
+import { Code2, Shield, Zap, Heart } from 'lucide-react'
+import { useTheme } from '../context/ThemeContext'
+import { profile } from '../data/profile'
+import SEO from '../components/SEO'
 import './AboutPage.css'
-
-const timeline = [
-  {
-    year: '2025',
-    title: 'Scaling & Shipping',
-    description: 'Building and deploying production systems at scale.',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-      </svg>
-    ),
-  },
-  {
-    year: '2024',
-    title: 'Smart Contracts & Blockchain',
-    description: 'Solidity, Clarity, and decentralized applications.',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
-        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-      </svg>
-    ),
-  },
-  {
-    year: '2023',
-    title: 'Full Stack Specialization',
-    description: 'React, Node.js, databases, and cloud infrastructure.',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="16 18 22 12 16 6"/>
-        <polyline points="8 6 2 12 8 18"/>
-      </svg>
-    ),
-  },
-  {
-    year: '2022',
-    title: 'Open Source & Community',
-    description: 'Contributing to open source and building in public.',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-        <circle cx="9" cy="7" r="4"/>
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-      </svg>
-    ),
-  },
-  {
-    year: '2021',
-    title: 'First Steps',
-    description: 'Started coding and fell in love with software engineering.',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-        <polyline points="22 4 12 14.01 9 11.01"/>
-      </svg>
-    ),
-  },
-]
 
 const values = [
   {
     title: 'Clean Code',
-    description: 'Readable, maintainable, and elegant. If a human can\'t understand it, it\'s not done.',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="16 18 22 12 16 6"/>
-        <polyline points="8 6 2 12 8 18"/>
-      </svg>
-    ),
+    description: "Readable, maintainable, and straightforward. If another engineer can't follow it quickly, it isn't finished.",
+    icon: Code2,
   },
   {
     title: 'Security First',
-    description: 'Every line is a potential vulnerability. Security is a first-class concern.',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-    ),
+    description: 'Every input and contract boundary matters. Security is designed in from the start, not bolted on later.',
+    icon: Shield,
   },
   {
     title: 'Performance',
-    description: 'Every millisecond matters. Optimized for speed and efficiency.',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-      </svg>
-    ),
+    description: 'Smooth 60fps interactions, lean bundles, and zero layout thrash across desktop and mobile devices.',
+    icon: Zap,
   },
   {
-    title: 'User Experience',
-    description: 'Technology should feel invisible. Intuitive, fast, and delightful.',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-      </svg>
-    ),
+    title: 'Clarity & Writing',
+    description: 'Documenting what I build sharpens engineering decisions and helps others solve real problems faster.',
+    icon: Heart,
   },
 ]
 
-function parseStat(value) {
-  const match = String(value).match(/(\d+(?:\.\d+)?)/)
-  if (!match) return { target: 0, suffix: '' }
-  return {
-    target: parseFloat(match[1]),
-    suffix: String(value).slice(match[1].length),
-  }
-}
-
-function ValueCard({ value, index }) {
-  return (
-    <div className="h-value-card">
-      <div className="h-value-core bento-card">
-        <div className="h-value-icon">{value.icon}</div>
-        <h3 className="h-value-title">{value.title}</h3>
-        <p className="h-value-desc">{value.description}</p>
-      </div>
-    </div>
-  )
-}
-
-function BioStat({ stat, index }) {
-  const { target, suffix } = parseStat(stat.number)
-  const decimals = Number.isInteger(target) ? 0 : 1
-  const current = useCountUp(target, true, { duration: 1600, decimals })
-
-  return (
-    <div className="h-stat-card">
-      <div className="h-stat-value">
-        {current}{suffix}
-      </div>
-      <div className="h-stat-label">{stat.label}</div>
-      <div className="h-stat-sub">{stat.sublabel}</div>
-    </div>
-  )
-}
-
 function AboutPage() {
-  const [titleRef, titleVisible] = useScrollAnimation(0.2)
+  const { theme } = useTheme()
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
-  const stats = [
-    { number: '4+', label: 'Years', sublabel: 'Experience' },
-    { number: '25+', label: 'Projects', sublabel: 'Shipped' },
-    { number: '6+', label: 'Open Source', sublabel: 'Contributions' },
-  ]
-
   return (
-    <main className="about-page">
-      <SEO 
-        title="About | Abdullah Portfolio" 
-        description="Learn more about Abdullah, a Full Stack Developer experienced in modern web applications, scalable architectures, and decentralized protocols."
+    <div className="about-page">
+      <SEO
+        title="About | Abdullah"
+        description="Learn more about Abdullah, a Full Stack Developer and technical writer building scalable web applications, AI tools, and decentralized protocols."
         url="https://imabdullah.xyz/about"
       />
-      {/* Header */}
-      <div
-        ref={titleRef}
-        className={`about-page-header anim-slide-right ${titleVisible ? 'visible' : ''}`}
-      >
-        <div className="eyebrow">
-          <span className="eyebrow-dot"></span>
-          About
+
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="page-head-panel">
+            <span className="arch-eyebrow">
+              <span className="arch-eyebrow-dot" aria-hidden="true" />
+              Profile &amp; Story
+            </span>
+            <h1 className="page-head-title">About Abdullah</h1>
+            <p className="page-head-sub">
+              Full stack developer and technical writer focused on clean architecture, interfaces, and modern web systems.
+            </p>
+          </div>
         </div>
-        <AnimatedTitle line1="About" line2="ME" delay={0.3} className="at-page" />
-        <p className="page-subtitle">The person behind the code</p>
+      </section>
+
+      <div className="arch-divider" aria-hidden="true">
+        <div className="arch-divider-inner" />
       </div>
 
-      {/* Bio + Terminal — normal vertical section (no horizontal scroll) */}
-      <div className="about-page-bio">
-        <div className="h-section-grid">
-          <div className="h-bio-text">
-            <ul className="about-page-bio-list">
-              <li>I'm Abdullah — a full stack developer who builds web applications and decentralized systems. I care about clean architecture, security, and creating things that actually work well.</li>
-              <li>My work spans the full stack: from React frontends and Node.js APIs to Solidity smart contracts and on-chain protocols.</li>
-              <li>When I'm not coding, I'm exploring new protocols, experimenting with zero-knowledge proofs, or designing interfaces that make complex systems feel simple.</li>
-            </ul>
-          </div>
-          <div className="h-bio-art-container">
-            <video 
-              src="https://ihjnlxtcammfqazs.public.blob.vercel-storage.com/ascii-art-21st.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              style={{
-                width: '100%',
-                maxHeight: '400px',
-                aspectRatio: '1 / 1',
-                objectFit: 'cover',
-                borderRadius: 'var(--radius-lg)',
-                backgroundColor: '#050505'
-              }}
-            />
+      {/* Bio + Media */}
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="ap-bio-grid">
+            <div className="ap-bio-copy">
+              <ul className="ap-bio-list">
+                {profile.aboutPoints.map((pt, i) => (
+                  <li key={i}>{pt}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="ap-bio-media">
+              <video
+                src="https://ihjnlxtcammfqazs.public.blob.vercel-storage.com/ascii-art-21st.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="ap-video"
+              />
+            </div>
           </div>
         </div>
+      </section>
+
+      <div className="arch-divider" aria-hidden="true">
+        <div className="arch-divider-inner" />
       </div>
 
-      {/* Vertical Stack — Stats / Journey / Philosophy */}
-      <div className="about-page-sections">
+      {/* Journey Timeline */}
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="arch-panel">
+            <div className="arch-head">
+              <h2 className="arch-h2">Journey</h2>
+              <span className="arch-eyebrow">2021 - 2026</span>
+            </div>
 
-        {/* Stats */}
-        <div className="h-section h-section-stats">
-          <div className="h-section-label">Stats</div>
-          <div className="h-stats-row">
-            {stats.map((stat, i) => (
-              <BioStat key={i} stat={stat} index={i} />
-            ))}
+            <div className="ap-timeline">
+              {profile.timeline.map((item) => (
+                <div key={item.year} className="ap-tl-item">
+                  <span className="ap-tl-year">{item.year}</span>
+                  <div className="ap-tl-content">
+                    <h3 className="ap-tl-title">{item.title}</h3>
+                    <p className="ap-tl-desc">{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* GitHub Graph */}
-        <div className="h-section h-section-github">
-          <div className="h-section-label">Open Source Activity</div>
-          <div className="h-github-wrapper">
-            <GitHubCalendar 
-              username="abdullah-codes7"
-              colorScheme="dark"
-              blockSize={14}
-              blockMargin={6}
-              fontSize={14}
-              theme={{
-                light: ['#111111', '#333333', '#555555', '#888888', '#ffffff'],
-                dark: ['#111111', '#333333', '#555555', '#888888', '#ffffff']
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Values */}
-        <div className="h-section h-section-values">
-          <div className="h-section-label">Philosophy</div>
-          <div className="h-values-row">
-            {values.map((value, i) => (
-              <ValueCard key={i} value={value} index={i} />
-            ))}
-          </div>
-        </div>
-
+      <div className="arch-divider" aria-hidden="true">
+        <div className="arch-divider-inner" />
       </div>
-    </main>
+
+      {/* GitHub Contributions */}
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="arch-panel">
+            <div className="arch-head">
+              <h2 className="arch-h2">Open Source Activity</h2>
+              <span className="arch-eyebrow">@{profile.githubUsername}</span>
+            </div>
+            <div className="ap-github-scroll">
+              <GitHubCalendar
+                username={profile.githubUsername}
+                colorScheme={theme === 'light' ? 'light' : 'dark'}
+                blockSize={11}
+                blockMargin={4}
+                fontSize={12}
+                theme={{
+                  light: ['#ebedf0', '#d4d4d8', '#a1a1aa', '#52525b', '#27272a'],
+                  dark: ['#151518', '#2a2a30', '#45454d', '#71717a', '#d4d4d8'],
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="arch-divider" aria-hidden="true">
+        <div className="arch-divider-inner" />
+      </div>
+
+      {/* Principles */}
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="arch-panel ap-val-head">
+            <h2 className="arch-h2">Engineering Principles</h2>
+          </div>
+          <div className="ap-values-grid">
+            {values.map((val) => {
+              const Icon = val.icon
+              return (
+                <div key={val.title} className="ap-value-cell">
+                  <span className="ap-value-icon" aria-hidden="true">
+                    <Icon size={16} />
+                  </span>
+                  <h3 className="ap-value-title">{val.title}</h3>
+                  <p className="ap-value-desc">{val.description}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }
 

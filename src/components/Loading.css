@@ -23,11 +23,11 @@
   display: flex;
   align-items: center;
   gap: 0.05em;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(3rem, 10vw, 7rem);
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: #fff;
+  color: var(--text-primary);
   z-index: 10;
 }
 
@@ -53,7 +53,7 @@
   transform: translate(-50%, -50%);
   width: 0;
   height: 1px;
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--border-hover);
   z-index: 11;
   /* Faster: 0.4s (was 0.6s) to match the new 600ms split trigger */
   transition: width 0.4s cubic-bezier(0.76, 0, 0.24, 1);
@@ -76,7 +76,7 @@
 .loading-progress-track {
   width: 100%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--border-subtle);
   border-radius: 1px;
   overflow: hidden;
 }
@@ -84,7 +84,7 @@
 .loading-progress-fill {
   width: 100%;
   height: 100%;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--text-secondary);
   transform-origin: left;
   /* Fills in 0.6s to sync with the split phase trigger */
   animation: progressFill 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -108,7 +108,7 @@
 .loading-curtain-right {
   width: 50%;
   height: 100%;
-  background: #050505;
+  background: var(--bg-primary);
   /* Faster: 0.5s (was 0.8s) to complete before the 1500ms done trigger */
   transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
 }

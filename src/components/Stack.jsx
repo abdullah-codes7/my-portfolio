@@ -1,186 +1,33 @@
-import { useScrollAnimation, useStaggerAnimation, useMouseParallax, useTilt, useCountUp, useScrollTilt } from '../hooks/useScrollAnimation'
-import AnimatedTitle from './AnimatedTitle'
+import { profile } from '../data/profile'
 import './Stack.css'
 
-const expertise = [
-  { name: 'React / Next.js', level: 95, suffix: '%', years: '3+' },
-  { name: 'Node.js', level: 90, suffix: '%', years: '3+' },
-  { name: 'Solidity', level: 88, suffix: '%', years: '2+' },
-  { name: 'TypeScript', level: 92, suffix: '%', years: '3+' },
-]
-
-const categories = [
-  {
-    title: 'Frontend',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="3" width="20" height="14" rx="2"/>
-        <path d="M8 21h8M12 17v4"/>
-      </svg>
-    ),
-    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion']
-  },
-  {
-    title: 'Backend',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="2" width="20" height="8" rx="2"/>
-        <rect x="2" y="14" width="20" height="8" rx="2"/>
-        <circle cx="6" cy="6" r="1"/>
-        <circle cx="6" cy="18" r="1"/>
-      </svg>
-    ),
-    items: ['Node.js', 'Python', 'Express', 'FastAPI', 'PostgreSQL']
-  },
-  {
-    title: 'Other',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-        <path d="M2 17l10 5 10-5"/>
-        <path d="M2 12l10 5 10-5"/>
-      </svg>
-    ),
-    items: ['Solidity', 'Clarity', 'PostgreSQL', 'Docker', 'Git']
-  },
-  {
-    title: 'Tools & Infra',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-      </svg>
-    ),
-    items: ['The Graph', 'Chainlink', 'IPFS']
-  }
-]
-
-function ExpertiseCard({ item, index, visible, setRef }) {
-  const { target, suffix } = { target: item.level, suffix: '%' }
-  const current = useCountUp(target, visible, { duration: 1600, decimals: 0 })
-
-  return (
-    <div
-      ref={setRef(index)}
-      className={`expertise-card anim-scale-in ${visible ? 'visible' : ''}`}
-      style={{ transitionDelay: `${index * 0.1}s` }}
-    >
-      <div className="expertise-top">
-        <span className="expertise-name">{item.name}</span>
-        <span className="expertise-years">{item.years} yrs</span>
-      </div>
-      <div className="expertise-number">
-        {visible ? current : 0}<span className="expertise-suffix">{suffix}</span>
-      </div>
-      <div className="expertise-bar">
-        <div
-          className="expertise-bar-fill"
-          style={{
-            width: visible ? `${item.level}%` : '0%',
-            transitionDelay: `${index * 0.1 + 0.3}s`,
-          }}
-        ></div>
-        <div className="expertise-bar-scan"></div>
-      </div>
-    </div>
-  )
-}
-
-function CategoryCard({ category, index, setCatRef, visible, mousePos }) {
-  const tiltRef = useTilt({ max: 10, scale: 1.03 })
-  const scrollRef = useScrollTilt({ maxTilt: 5, axis: 'y' })
-
-  return (
-    <div
-      key={category.title}
-      ref={(el) => { setCatRef(index)(el); scrollRef.current = el }}
-      className={`category-shell anim-fade-up ${visible ? 'visible' : ''}`}
-      style={{
-        transitionDelay: `${index * 0.1}s`,
-      }}
-    >
-      <div ref={tiltRef} className="category-core tilt-card spotlight-card" style={{
-        transform: `translate(${mousePos.x * (index % 2 === 0 ? 0.3 : -0.3)}px, ${mousePos.y * 0.2}px)`
-      }}>
-        <span className="tilt-glare" aria-hidden="true"></span>
-        <div className="category-icon">{category.icon}</div>
-        <h3 className="category-title">{category.title}</h3>
-        <ul className="category-items">
-          {category.items.map((item) => (
-            <li key={item} className="category-item">
-              <span className="item-dot"></span>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  )
-}
-
 function Stack() {
-  const [titleRef, titleVisible] = useScrollAnimation(0.2)
-  const [expertiseRef, expertiseVisible] = useScrollAnimation(0.1)
-  const [setExpertiseRef, visibleExpertise] = useStaggerAnimation(expertise.length, 0.1)
-  const [setCatRef, visibleCats] = useStaggerAnimation(categories.length, 0.1)
-  const mousePos = useMouseParallax(0.015)
-
   return (
-    <section className="stack" id="stack">
-      <div className="stack-container">
-        <div
-          ref={titleRef}
-          className={`stack-header anim-slide-right ${titleVisible ? 'visible' : ''}`}
-        >
-          <div className="eyebrow">
-            <span className="eyebrow-dot"></span>
-            03 — Stack
-          </div>
-          <AnimatedTitle line1="Tech" line2="STACK" delay={0.1} />
-        </div>
-
-        {/* Core Expertise Bento */}
-        <div
-          ref={expertiseRef}
-          className={`expertise-bento anim-fade-up ${expertiseVisible ? 'visible' : ''}`}
-        >
-          <h3 className="stack-section-label">
-            <span className="label-line"></span>
-            Core Expertise
-            <span className="label-line"></span>
-          </h3>
-          <div className="expertise-grid">
-            {expertise.map((item, i) => (
-              <ExpertiseCard
-                key={item.name}
-                item={item}
-                index={i}
-                visible={visibleExpertise.has(i)}
-                setRef={setExpertiseRef}
-              />
-            ))}
+    <section className="arch-band" id="stack">
+      <div className="arch-shell">
+        <div className="arch-panel stack-head-wrap">
+          <div className="arch-head stack-head">
+            <div className="arch-head-title-group">
+              <h2 className="arch-h2">Stack</h2>
+            </div>
+            <span className="arch-eyebrow">Core Tooling</span>
           </div>
         </div>
 
-        {/* Categories */}
-        <div className="categories-section">
-          <h3 className="stack-section-label">
-            <span className="label-line"></span>
-            Toolbox
-            <span className="label-line"></span>
-          </h3>
-          <div className="stack-categories">
-            {categories.map((category, index) => (
-              <CategoryCard
-                key={category.title}
-                category={category}
-                index={index}
-                setCatRef={setCatRef}
-                visible={visibleCats.has(index)}
-                mousePos={mousePos}
-               />
-            ))}
-          </div>
+        <div className="stack-table">
+          {profile.stackGroups.map((group) => (
+            <div key={group.index} className="stack-row">
+              <div className="stack-row-label">
+                <span className="stack-row-index">{group.index}</span>
+                <span className="stack-row-title">{group.title}</span>
+              </div>
+              <div className="stack-row-items">
+                {group.items.map((item) => (
+                  <span key={item} className="arch-tag stack-pill">{item}</span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

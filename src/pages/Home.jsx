@@ -1,54 +1,75 @@
 import { useEffect } from 'react'
 import Hero from '../components/Hero'
+import GitHubActivity from '../components/GitHubActivity'
 import About from '../components/About'
+import BlogSection from '../components/BlogSection'
 import Projects from '../components/Projects'
-import Process from '../components/Process'
+import Experience from '../components/Experience'
+import HowIWork from '../components/HowIWork'
 import Stack from '../components/Stack'
 import Contact from '../components/Contact'
 import SEO from '../components/SEO'
 
 const homeSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "WebSite",
-      "@id": "https://imabdullah.xyz/#website",
-      "url": "https://imabdullah.xyz",
-      "name": "Abdullah Portfolio",
-      "description": "Building scalable web applications and decentralized systems.",
-      "publisher": {
-        "@id": "https://imabdullah.xyz/#person"
-      }
+      '@type': 'WebSite',
+      '@id': 'https://imabdullah.xyz/#website',
+      url: 'https://imabdullah.xyz',
+      name: 'Abdullah Portfolio',
+      description: 'Full Stack Developer building web applications, AI systems, and writing engineering articles.',
+      publisher: { '@id': 'https://imabdullah.xyz/#person' },
     },
     {
-      "@type": "Person",
-      "@id": "https://imabdullah.xyz/#person",
-      "name": "Abdullah",
-      "url": "https://imabdullah.xyz",
-      "jobTitle": "Full Stack Developer",
-      "image": "https://imabdullah.xyz/og.png",
-      "sameAs": [
-        "https://github.com/abdullah-codes7",
-        "https://twitter.com/abdullah_codes7"
-      ]
-    }
-  ]
-};
+      '@type': 'Person',
+      '@id': 'https://imabdullah.xyz/#person',
+      name: 'Abdullah',
+      url: 'https://imabdullah.xyz',
+      jobTitle: 'Full Stack Developer',
+      image: 'https://imabdullah.xyz/og.png',
+      sameAs: [
+        'https://github.com/abdullah-codes7',
+        'https://twitter.com/abdullah_codes7',
+      ],
+    },
+  ],
+}
+
+function ArchDivider() {
+  return (
+    <div className="arch-divider" aria-hidden="true">
+      <div className="arch-divider-inner" />
+    </div>
+  )
+}
+
 function Home() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
   return (
-    <main>
+    <div className="home-arch-flow">
       <SEO schema={homeSchema} />
       <Hero />
+      <ArchDivider />
       <About />
+      <ArchDivider />
       <Projects />
-      <Process />
+      <ArchDivider />
+      <Experience />
+      <ArchDivider />
+      <HowIWork />
+      <ArchDivider />
       <Stack />
+      <ArchDivider />
+      <BlogSection />
+      <ArchDivider />
+      <GitHubActivity />
+      <ArchDivider />
       <Contact />
-    </main>
+    </div>
   )
 }
 

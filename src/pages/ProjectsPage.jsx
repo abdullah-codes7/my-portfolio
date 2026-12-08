@@ -1,122 +1,131 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useScrollAnimation, useStaggerAnimation, useTilt, useScrollTilt } from '../hooks/useScrollAnimation'
-import AnimatedTitle from '../components/AnimatedTitle'
+import { ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
-import { allProjects } from '../data/projects'
+import { allProjects, projectFilters } from '../data/projects'
 import './ProjectsPage.css'
-
-const filters = ['All', 'Full Stack', 'Frontend', 'Backend']
-
-function ProjectCard({ project, index, setRef, visible }) {
-  const tiltRef = useTilt({ max: 8, scale: 1.02 })
-  const scrollRef = useScrollTilt({ maxTilt: 5, axis: 'y' })
-
-  return (
-    <div
-      key={project.id}
-      ref={(el) => { setRef(index)(el); scrollRef.current = el }}
-      className={`project-page-shell anim-scale-in ${visible ? 'visible' : ''}`}
-      style={{ transitionDelay: `${index * 0.1}s` }}
-    >
-      <Link to={`/projects/${project.id}`} style={{ textDecoration: 'none' }}>
-        <article ref={tiltRef} className="project-page-core tilt-card spotlight-card">
-          <span className="tilt-glare" aria-hidden="true"></span>
-          {project.image && <img src={project.image} alt={project.title} className="project-page-img" loading="lazy" decoding="async" />}
-          <div className="project-page-content-overlay"></div>
-
-          <div className="project-page-top">
-            <div className="project-page-meta">
-              <span className="project-page-category">{project.category}</span>
-              <span className={`project-page-status ${project.status.toLowerCase()}`}>{project.status}</span>
-            </div>
-            <span className="project-page-year">{project.year}</span>
-          </div>
-
-          <h3 className="project-page-title">{project.title}</h3>
-          <p className="project-page-desc">{project.description}</p>
-
-          <div className="project-page-tech">
-            {project.tech.map((tech) => (
-              <span key={tech} className="tech-tag">{tech}</span>
-          ))}
-        </div>
-
-        <div className="project-page-footer">
-          <span className="project-page-role">{project.role}</span>
-          <span className="project-page-link">
-            <span>View Details</span>
-            <span className="project-link-icon">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17L17 7M17 7H7M17 7V17"/>
-              </svg>
-            </span>
-          </span>
-        </div>
-        </article>
-      </Link>
-    </div>
-  )
-}
 
 function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState('All')
-  const [titleRef, titleVisible] = useScrollAnimation(0.2)
-  const [setRef, visibleItems] = useStaggerAnimation(6, 0.1)
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
-  const filteredProjects = activeFilter === 'All'
-    ? allProjects
-    : allProjects.filter(p => p.category.includes(activeFilter))
+  const filteredProjects =
+    activeFilter === 'All'
+      ? allProjects
+      : allProjects.filter(
+          (p) =>
+            p.category === activeFilter ||
+            (Array.isArray(p.categories) && p.categories.includes(activeFilter))
+        )
 
   return (
-    <main className="projects-page">
-      <SEO 
-        title="Projects | Abdullah Portfolio" 
-        description="Explore Abdullah's portfolio of recent projects, featuring full stack applications, Web3 platforms, and responsive interfaces."
+    <div className="projects-page">
+      <SEO
+        title="Projects | Abdullah"
+        description="Explore Abdullah's portfolio of web applications, UI motion systems, and AI platforms."
         url="https://imabdullah.xyz/projects"
       />
-      <div className="projects-page-container">
-        <div
-          ref={titleRef}
-          className={`projects-page-header anim-slide-right ${titleVisible ? 'visible' : ''}`}
-        >
-          <div className="eyebrow">
-            <span className="eyebrow-dot"></span>
-            Projects
+
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="page-head-panel">
+            <span className="arch-eyebrow">
+              <span className="arch-eyebrow-dot" aria-hidden="true" />
+              Selected Builds
+            </span>
+            <h1 className="page-head-title">Projects</h1>
+            <p className="page-head-sub">
+              Production websites, motion-driven portfolios, and AI-focused web platforms built end-to-end.
+            </p>
           </div>
-          <AnimatedTitle line1="All" line2="PROJECTS" delay={0.3} className="at-page" />
-          <p className="page-subtitle">A collection of work across full stack and web development</p>
         </div>
+      </section>
 
-        <div className="projects-filters">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              className={`filter-btn ${activeFilter === filter ? 'active' : ''}`}
-              onClick={() => setActiveFilter(filter)}
-            >
-              {filter}
-            </button>
-          ))}
-        </div>
-
-        <div className="projects-page-grid">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              setRef={setRef}
-              visible={visibleItems.has(index)}
-            />
-          ))}
-        </div>
+      <div className="arch-divider" aria-hidden="true">
+        <div className="arch-divider-inner" />
       </div>
-    </main>
+
+      <section className="arch-band">
+        <div className="arch-shell">
+          <div className="pp-controls">
+            <div className="pp-filters" role="tablist" aria-label="Project categories">
+              {projectFilters.map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFilter === filter}
+                  className={`pp-filter-btn ${activeFilter === filter ? 'active' : ''}`}
+                  onClick={() => setActiveFilter(filter)}
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
+            <span className="pp-count">{filteredProjects.length} shown</span>
+          </div>
+
+          {filteredProjects.length > 0 ? (
+            <div className="pp-grid">
+              {filteredProjects.map((project) => (
+                <article key={project.id} className="pp-card">
+                  <Link to={`/projects/${project.id}`} className="pp-card-link">
+                    {project.image && (
+                      <div className="pp-img-wrap">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="pp-img"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    )}
+
+                    <div className="pp-card-body">
+                      <div className="pp-meta">
+                        <span className="arch-tag">{project.category}</span>
+                        <span className={`pp-status ${project.status === 'Live' ? 'is-live' : ''}`}>
+                          {project.status}
+                        </span>
+                        <span className="pp-year">{project.year}</span>
+                      </div>
+
+                      <h2 className="pp-title">
+                        <span>{project.title}</span>
+                        <ArrowUpRight size={15} className="pp-arrow" aria-hidden="true" />
+                      </h2>
+
+                      <p className="pp-desc">{project.description}</p>
+
+                      <div className="pp-tech">
+                        {project.tech.map((t) => (
+                          <span key={t} className="arch-tag">{t}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="pp-empty">
+              <p>No projects found in &ldquo;{activeFilter}&rdquo;.</p>
+              <button
+                type="button"
+                className="arch-btn"
+                onClick={() => setActiveFilter('All')}
+              >
+                Show all projects
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
   )
 }
 

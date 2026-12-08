@@ -1,0 +1,17 @@
+.gh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.gh-calendar-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.gh-calendar-scroll .react-activity-calendar {
+  margin: 0 auto;
+  font-family: var(--font-mono);
+}
