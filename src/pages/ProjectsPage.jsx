@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
+import TechHeading from '../components/TechHeading'
 import { allProjects, projectFilters } from '../data/projects'
 import './ProjectsPage.css'
 
@@ -36,7 +37,7 @@ function ProjectsPage() {
               <span className="arch-eyebrow-dot" aria-hidden="true" />
               Selected Builds
             </span>
-            <h1 className="page-head-title">Projects</h1>
+            <TechHeading as="h1" text="Projects" size={50} weight={700} letterSpacing={-0.03} className="page-head-title" />
             <p className="page-head-sub">
               Production websites, motion-driven portfolios, and AI-focused web platforms built end-to-end.
             </p>

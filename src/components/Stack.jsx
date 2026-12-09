@@ -1,4 +1,5 @@
 import { profile } from '../data/profile'
+import TechHeading from './TechHeading'
 import './Stack.css'
 
 function Stack() {
@@ -8,7 +9,7 @@ function Stack() {
         <div className="arch-panel stack-head-wrap">
           <div className="arch-head stack-head">
             <div className="arch-head-title-group">
-              <h2 className="arch-h2">Stack</h2>
+              <TechHeading text="Stack" className="arch-h2" />
             </div>
             <span className="arch-eyebrow">Core Tooling</span>
           </div>

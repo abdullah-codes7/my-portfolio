@@ -1,4 +1,4 @@
-import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { memo, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Code2,
@@ -12,32 +12,14 @@ import {
   FileText,
 } from 'lucide-react'
 import { profile } from '../data/profile'
+import TechHeading from './TechHeading'
+import HeroBlueprint from './HeroBlueprint'
 import './Hero.css'
 
-const VIDEO_SRC =
-  'https://ihjnlxtcammfqazs.public.blob.vercel-storage.com/Crescent_moon_with_twinkling_stars_20260913140841.mp4'
-
 const Hero = memo(function Hero() {
-  const heroRef = useRef(null)
-  const videoRef = useRef(null)
-
-  const [renderVideo, setRenderVideo] = useState(false)
-  const [videoOk, setVideoOk] = useState(true)
   const [taglineIndex, setTaglineIndex] = useState(0)
   const [copied, setCopied] = useState(false)
   const [time, setTime] = useState(new Date())
-
-  useLayoutEffect(() => {
-    let skip = false
-    try {
-      skip =
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        Boolean(navigator.connection && navigator.connection.saveData)
-    } catch {
-      skip = false
-    }
-    setRenderVideo(!skip)
-  }, [])
 
   useEffect(() => {
     const t = setInterval(() => setTime(new Date()), 1000)
@@ -50,40 +32,6 @@ const Hero = memo(function Hero() {
     }, 3200)
     return () => clearInterval(t)
   }, [])
-
-  // Pause video when offscreen or tab hidden
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return undefined
-
-    let inView = true
-    let tabVisible = !document.hidden
-    const sync = () => {
-      if (inView && tabVisible) video.play().catch(() => {})
-      else video.pause()
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        inView = entries[0].isIntersecting
-        sync()
-      },
-      { threshold: 0 }
-    )
-    io.observe(heroRef.current || video)
-
-    const onVis = () => {
-      tabVisible = !document.hidden
-      sync()
-    }
-    document.addEventListener('visibilitychange', onVis)
-    sync()
-
-    return () => {
-      io.disconnect()
-      document.removeEventListener('visibilitychange', onVis)
-    }
-  }, [renderVideo])
 
   const formatTime = (date) => {
     return date.toLocaleTimeString('en-US', {
@@ -101,38 +49,9 @@ const Hero = memo(function Hero() {
   }
 
   return (
-    <section id="hero" ref={heroRef} className="arch-band">
+    <section id="hero" className="arch-band">
       <div className="arch-shell">
-        {/* Framed Lunar Architectural Banner */}
-        <div className="ah-banner">
-          <div className="ah-banner-media" aria-hidden="true">
-            <div className="ah-banner-fallback" />
-            {renderVideo && videoOk && (
-              <video
-                ref={videoRef}
-                className="ah-banner-video"
-                src={VIDEO_SRC}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                disablePictureInPicture
-                disableRemotePlayback
-                onError={() => setVideoOk(false)}
-              />
-            )}
-            <div className="ah-banner-scrim" />
-          </div>
-
-          <div className="ah-banner-overlay">
-            <span className="ah-banner-coord">33.6844° N, 73.0479° E</span>
-            <span className="ah-banner-status">
-              <span className="ah-status-dot" aria-hidden="true" />
-              {profile.availability}
-            </span>
-          </div>
-        </div>
+        <HeroBlueprint />
 
         {/* Identity Strip */}
         <div className="ah-identity">
@@ -148,7 +67,14 @@ const Hero = memo(function Hero() {
 
           <div className="ah-identity-meta">
             <div className="ah-name-row">
-              <h1 className="ah-name">{profile.name}</h1>
+              <TechHeading
+                as="h1"
+                text={profile.name}
+                size={34}
+                weight={700}
+                letterSpacing={-0.03}
+                className="ah-name"
+              />
               <BadgeCheck size={20} className="ah-verified" aria-label="Verified" />
             </div>
             <p className="ah-tagline" key={taglineIndex}>

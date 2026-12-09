@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { profile } from '../data/profile'
+import TechHeading from './TechHeading'
 import './About.css'
 
 function About() {
@@ -10,7 +11,7 @@ function About() {
         <div className="arch-panel">
           <div className="arch-head">
             <div className="arch-head-title-group">
-              <h2 className="arch-h2">About</h2>
+              <TechHeading text="About" className="arch-h2" />
             </div>
             <Link to="/about" className="arch-head-link">
               <span>Full profile</span>

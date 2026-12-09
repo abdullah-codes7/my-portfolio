@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Briefcase, GraduationCap, ChevronDown } from 'lucide-react'
 import { profile } from '../data/profile'
+import TechHeading from './TechHeading'
 import './Experience.css'
 
 function ExperienceRole({ role }) {
@@ -48,7 +49,7 @@ export default function Experience() {
         <div className="arch-panel">
           <div className="arch-head">
             <div className="arch-head-title-group">
-              <h2 className="arch-h2">Experience</h2>
+              <TechHeading text="Experience" className="arch-h2" />
             </div>
             <span className="arch-eyebrow">2021 - Present</span>
           </div>

@@ -1,0 +1,54 @@
+.signature {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.signature:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.signature-svg {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  overflow: visible;
+}
+
+.signature-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  font-weight: 400;
+  letter-spacing: 0;
+  fill: currentColor;
+  stroke: none;
+}
+
+.signature-pen {
+  fill: var(--bg-primary);
+  opacity: 0;
+}
+
+.signature-pen-ring {
+  fill: currentColor;
+}
+
+.signature-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

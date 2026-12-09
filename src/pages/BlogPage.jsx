@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { allPosts, blogCategories } from '../data/blog'
 import BlogCard from '../components/BlogCard'
+import TechHeading from '../components/TechHeading'
 import SEO from '../components/SEO'
 import './BlogPage.css'
 
@@ -42,7 +43,7 @@ export default function BlogPage() {
               <span className="arch-eyebrow-dot" aria-hidden="true" />
               Writing &amp; Notes
             </span>
-            <h1 className="page-head-title">Blog</h1>
+            <TechHeading as="h1" text="Blog" size={50} weight={700} letterSpacing={-0.03} className="page-head-title" />
             <p className="page-head-sub">
               Practical engineering essays, UI motion breakdowns, and notes from building full stack software and AI tooling.
             </p>

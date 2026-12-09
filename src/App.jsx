@@ -4,6 +4,7 @@ import Lenis from 'lenis'
 import { ThemeProvider } from './context/ThemeContext'
 import Loading from './components/Loading'
 import Navbar from './components/Navbar'
+import BottomNav from './components/BottomNav'
 import Footer from './components/Footer'
 import PageTransition from './components/PageTransition'
 import CommandMenu from './components/CommandMenu'
@@ -139,6 +140,7 @@ function AppContent() {
       </PageTransition>
 
       {!isLinksPage && <Footer />}
+      {!isLinksPage && <BottomNav onOpenCommandMenu={openCmd} />}
 
       <CommandMenu
         isOpen={isCmdOpen}

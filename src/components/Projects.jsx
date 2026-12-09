@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, ChevronDown, FolderGit2 } from 'lucide-react'
 import { allProjects } from '../data/projects'
+import TechHeading from './TechHeading'
 import './Projects.css'
 
 function ProjectRow({ project, defaultOpen }) {
@@ -106,7 +107,7 @@ function Projects() {
         <div className="arch-panel proj-head-wrap">
           <div className="arch-head proj-head">
             <div className="arch-head-title-group">
-              <h2 className="arch-h2">Projects</h2>
+              <TechHeading text="Projects" className="arch-h2" />
               <span className="arch-count">({allProjects.length})</span>
             </div>
             <Link to="/projects" className="arch-head-link">

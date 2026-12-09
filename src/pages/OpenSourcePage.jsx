@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
+import TechHeading from '../components/TechHeading'
 import './OpenSourcePage.css'
 
 const openSourceProjects = [
@@ -35,7 +36,7 @@ function OpenSourcePage() {
               <span className="arch-eyebrow-dot" aria-hidden="true" />
               Free &amp; Open
             </span>
-            <h1 className="page-head-title">Open Source</h1>
+            <TechHeading as="h1" text="Open Source" size={50} weight={700} letterSpacing={-0.03} className="page-head-title" />
             <p className="page-head-sub">
               Tools, libraries, and agentic utilities shared openly with the developer community.
             </p>

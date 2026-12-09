@@ -15,28 +15,28 @@ html {
 
 /* Light is the default (matches the reference); dark overrides below. */
 :root {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f6f6f7;
-  --bg-elevated: #ffffff;
-  --bg-card: rgba(9, 9, 11, 0.02);
-  --bg-card-hover: rgba(9, 9, 11, 0.045);
-  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-primary: #f7f6f2;
+  --bg-secondary: #f1efe9;
+  --bg-elevated: #fbfaf7;
+  --bg-card: rgba(28, 25, 20, 0.025);
+  --bg-card-hover: rgba(28, 25, 20, 0.05);
+  --bg-glass: rgba(247, 246, 242, 0.82);
 
-  --border-edge: rgba(9, 9, 11, 0.1);
-  --border-subtle: rgba(9, 9, 11, 0.07);
-  --border-hover: rgba(9, 9, 11, 0.16);
-  --border-active: rgba(9, 9, 11, 0.3);
+  --border-edge: rgba(28, 25, 20, 0.12);
+  --border-subtle: rgba(28, 25, 20, 0.08);
+  --border-hover: rgba(28, 25, 20, 0.2);
+  --border-active: rgba(28, 25, 20, 0.34);
 
-  --text-primary: #18181b;
-  --text-secondary: #52525b;
-  --text-tertiary: #71717a;
-  --text-muted: #71717a;
+  --text-primary: #1b1917;
+  --text-secondary: #57534e;
+  --text-tertiary: #78716c;
+  --text-muted: #78716c;
 
   /* Ink accent: monochrome interactive color (links, focus, arrows). */
-  --accent: #18181b;
+  --accent: #1b1917;
   --accent-strong: #000000;
-  --accent-soft: rgba(24, 24, 27, 0.06);
-  --accent-border: rgba(24, 24, 27, 0.16);
+  --accent-soft: rgba(27, 25, 23, 0.06);
+  --accent-border: rgba(27, 25, 23, 0.16);
 
   /* Status green: reserved strictly for availability / live / success. */
   --positive: #15803d;
@@ -44,12 +44,12 @@ html {
   --positive-soft: rgba(21, 128, 61, 0.1);
   --positive-border: rgba(21, 128, 61, 0.28);
 
-  --hatch-line: rgba(9, 9, 11, 0.06);
-  --crosshair: rgba(9, 9, 11, 0.3);
+  --hatch-line: rgba(28, 25, 20, 0.07);
+  --crosshair: rgba(28, 25, 20, 0.32);
 
-  --shadow-elevated: 0 20px 50px -12px rgba(9, 9, 11, 0.14);
-  --code-bg: #f4f4f5;
-  --grain-opacity: 0.014;
+  --shadow-elevated: 0 20px 50px -12px rgba(28, 25, 20, 0.16);
+  --code-bg: #efede6;
+  --grain-opacity: 0.02;
 
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;

@@ -4,6 +4,7 @@ import { Code2, Shield, Zap, Heart } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import { profile } from '../data/profile'
 import SEO from '../components/SEO'
+import TechHeading from '../components/TechHeading'
 import './AboutPage.css'
 
 const values = [
@@ -51,9 +52,9 @@ function AboutPage() {
               <span className="arch-eyebrow-dot" aria-hidden="true" />
               Profile &amp; Story
             </span>
-            <h1 className="page-head-title">About Abdullah</h1>
+            <TechHeading as="h1" text="About Abdullah" size={50} weight={700} letterSpacing={-0.03} className="page-head-title" />
             <p className="page-head-sub">
-              Full stack developer and technical writer focused on clean architecture, interfaces, and modern web systems.
+              Full stack developer and technical writer building clean interfaces, AI-powered tools, and modern web systems.
             </p>
           </div>
         </div>
@@ -97,7 +98,7 @@ function AboutPage() {
         <div className="arch-shell">
           <div className="arch-panel">
             <div className="arch-head">
-              <h2 className="arch-h2">Journey</h2>
+              <TechHeading text="Journey" className="arch-h2" />
               <span className="arch-eyebrow">2021 - 2026</span>
             </div>
 
@@ -125,7 +126,7 @@ function AboutPage() {
         <div className="arch-shell">
           <div className="arch-panel">
             <div className="arch-head">
-              <h2 className="arch-h2">Open Source Activity</h2>
+              <TechHeading text="Open Source Activity" className="arch-h2" />
               <span className="arch-eyebrow">@{profile.githubUsername}</span>
             </div>
             <div className="ap-github-scroll">
@@ -153,7 +154,7 @@ function AboutPage() {
       <section className="arch-band">
         <div className="arch-shell">
           <div className="arch-panel ap-val-head">
-            <h2 className="arch-h2">Engineering Principles</h2>
+            <TechHeading text="Engineering Principles" className="arch-h2" />
           </div>
           <div className="ap-values-grid">
             {values.map((val) => {

@@ -24,7 +24,7 @@ export function ThemeProvider({ children }) {
     document.documentElement.setAttribute('data-theme', next)
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) {
-      meta.setAttribute('content', next === 'light' ? '#ffffff' : '#09090b')
+      meta.setAttribute('content', next === 'light' ? '#f7f6f2' : '#09090b')
     }
     try {
       localStorage.setItem('portfolio-theme', next)

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { allPosts } from '../data/blog'
 import BlogCard from './BlogCard'
+import TechHeading from './TechHeading'
 import './BlogSection.css'
 
 export default function BlogSection() {
@@ -13,7 +14,7 @@ export default function BlogSection() {
         <div className="arch-panel blog-sec-head-wrap">
           <div className="arch-head blog-sec-head">
             <div className="arch-head-title-group">
-              <h2 className="arch-h2">Writing</h2>
+              <TechHeading text="Writing" className="arch-h2" />
               <span className="arch-count">({allPosts.length})</span>
             </div>
             <Link to="/blog" className="arch-head-link">

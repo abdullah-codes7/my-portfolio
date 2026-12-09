@@ -21,9 +21,10 @@ export const profile = {
     email: 'mailto:contact@imabdullah.xyz',
   },
   aboutPoints: [
-    "I'm Abdullah, a full stack developer who builds web applications, AI-ready interfaces, and decentralized systems.",
-    'Alongside client and product engineering, I write technical breakdowns on frontend motion, full-stack architecture, and Artificial Engine Optimization (AEO).',
+    "I'm Abdullah, a full stack developer building fast, thoughtful web products and AI-powered tools.",
+    'My current focus is applied AI — agentic workflows, LLM-backed features, and interfaces that make complex models feel simple.',
     'I care deeply about performance budgets, crisp typography, and software that stays maintainable long after launch.',
+    "When I'm not shipping, I write technical breakdowns on frontend motion, architecture, and applied AI.",
   ],
   quote: 'Technology should feel invisible. The best interfaces are the ones you never have to think about.',
   stats: [
@@ -75,7 +76,7 @@ export const profile = {
     },
   ],
   timeline: [
-    { year: '2025 - 2026', title: 'AI, AEO & Production Systems', description: 'Shipping high-craft client platforms, AEO tooling, and sharing technical articles.' },
+    { year: '2025 - 2026', title: 'AI, Agents & Production Systems', description: 'Shipping high-craft client platforms, AI agent tooling, and sharing technical articles.' },
     { year: '2024', title: 'Smart Contracts & Web3', description: 'Solidity, Clarity, and verifiable decentralized workflows.' },
     { year: '2023', title: 'Full Stack Specialization', description: 'React, Next.js, Node.js APIs, databases, and cloud deployments.' },
     { year: '2022', title: 'Open Source & Community', description: 'Contributing publicly on GitHub and building reusable frontend architecture.' },

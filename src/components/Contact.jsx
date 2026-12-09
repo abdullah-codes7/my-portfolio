@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Send, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react'
 import { sendContactMessage } from '../lib/contact'
 import { profile } from '../data/profile'
+import TechHeading from './TechHeading'
 import './Contact.css'
 
 function Contact() {
@@ -74,7 +75,7 @@ function Contact() {
         <div className="arch-panel ct-head-wrap">
           <div className="arch-head ct-head">
             <div className="arch-head-title-group">
-              <h2 className="arch-h2">Get in Touch</h2>
+              <TechHeading text="Get in Touch" className="arch-h2" />
             </div>
             <Link to="/contact" className="arch-head-link">
               <span>Full contact page</span>

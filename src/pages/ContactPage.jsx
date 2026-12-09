@@ -3,6 +3,7 @@ import { Mail, ArrowUpRight, Send, CheckCircle2, AlertCircle } from 'lucide-reac
 import { sendContactMessage } from '../lib/contact'
 import { profile } from '../data/profile'
 import SEO from '../components/SEO'
+import TechHeading from '../components/TechHeading'
 import './ContactPage.css'
 
 const contactMethods = [
@@ -109,7 +110,7 @@ function ContactPage() {
               <span className="arch-eyebrow-dot" aria-hidden="true" />
               Direct Dispatch
             </span>
-            <h1 className="page-head-title">Get in Touch</h1>
+            <TechHeading as="h1" text="Get in Touch" size={50} weight={700} letterSpacing={-0.03} className="page-head-title" />
             <p className="page-head-sub">
               Open to freelance engineering, full-time opportunities, and technical writing collaborations.
             </p>

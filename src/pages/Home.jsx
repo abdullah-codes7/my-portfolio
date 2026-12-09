@@ -5,7 +5,6 @@ import About from '../components/About'
 import BlogSection from '../components/BlogSection'
 import Projects from '../components/Projects'
 import Experience from '../components/Experience'
-import HowIWork from '../components/HowIWork'
 import Stack from '../components/Stack'
 import Contact from '../components/Contact'
 import SEO from '../components/SEO'
@@ -59,8 +58,6 @@ function Home() {
       <Projects />
       <ArchDivider />
       <Experience />
-      <ArchDivider />
-      <HowIWork />
       <ArchDivider />
       <Stack />
       <ArchDivider />
