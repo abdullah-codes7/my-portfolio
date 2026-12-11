@@ -164,16 +164,15 @@
 }
 
 .arch-btn--primary {
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  border-color: var(--text-primary);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
   font-weight: 600;
 }
 
 .arch-btn--primary:hover {
-  opacity: 0.9;
-  background: var(--text-primary);
-  border-color: var(--text-primary);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
 }
 
 .arch-center-cta {

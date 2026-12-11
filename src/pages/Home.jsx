@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import Hero from '../components/Hero'
 import GitHubActivity from '../components/GitHubActivity'
-import About from '../components/About'
 import BlogSection from '../components/BlogSection'
 import Projects from '../components/Projects'
 import Experience from '../components/Experience'
@@ -52,8 +51,6 @@ function Home() {
     <div className="home-arch-flow">
       <SEO schema={homeSchema} />
       <Hero />
-      <ArchDivider />
-      <About />
       <ArchDivider />
       <Projects />
       <ArchDivider />

@@ -9,7 +9,6 @@ import {
   Check,
   ArrowUpRight,
   BadgeCheck,
-  FileText,
 } from 'lucide-react'
 import { profile } from '../data/profile'
 import TechHeading from './TechHeading'
@@ -17,19 +16,11 @@ import HeroBlueprint from './HeroBlueprint'
 import './Hero.css'
 
 const Hero = memo(function Hero() {
-  const [taglineIndex, setTaglineIndex] = useState(0)
   const [copied, setCopied] = useState(false)
   const [time, setTime] = useState(new Date())
 
   useEffect(() => {
     const t = setInterval(() => setTime(new Date()), 1000)
-    return () => clearInterval(t)
-  }, [])
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      setTaglineIndex((prev) => (prev + 1) % profile.taglines.length)
-    }, 3200)
     return () => clearInterval(t)
   }, [])
 
@@ -55,41 +46,56 @@ const Hero = memo(function Hero() {
 
         {/* Identity Strip */}
         <div className="ah-identity">
-          <div className="ah-avatar-wrap">
-            <img
-              src={profile.avatarUrl}
-              alt={profile.name}
-              className="ah-avatar"
-              width="104"
-              height="104"
-            />
-          </div>
-
-          <div className="ah-identity-meta">
-            <div className="ah-name-row">
-              <TechHeading
-                as="h1"
-                text={profile.name}
-                size={34}
-                weight={700}
-                letterSpacing={-0.03}
-                className="ah-name"
+          <div className="ah-identity-top">
+            <div className="ah-avatar-wrap">
+              <img
+                src={profile.avatarUrl}
+                alt={profile.name}
+                className="ah-avatar"
+                width="104"
+                height="104"
               />
-              <BadgeCheck size={20} className="ah-verified" aria-label="Verified" />
             </div>
-            <p className="ah-tagline" key={taglineIndex}>
-              {profile.taglines[taglineIndex]}
-            </p>
+
+            <div className="ah-identity-meta">
+              <div className="ah-name-row">
+                <TechHeading
+                  as="h1"
+                  text={profile.name}
+                  size={34}
+                  weight={700}
+                  letterSpacing={-0.03}
+                  className="ah-name"
+                />
+                <BadgeCheck size={20} className="ah-verified" aria-label="Verified" />
+              </div>
+              <p className="ah-role-line">
+                I&apos;m a <span className="ah-role-chip">Full Stack Developer</span> &amp; AI Engineer
+              </p>
+            </div>
           </div>
 
-          <div className="ah-identity-ctas">
-            <Link to="/blog" className="arch-btn arch-btn--primary">
-              <FileText size={14} aria-hidden="true" />
-              <span>Read Blog</span>
-            </Link>
-            <Link to="/projects" className="arch-btn">
-              <span>Explore Work</span>
-            </Link>
+          <div className="ah-about">
+            <p className="ah-about-label">about me.</p>
+            <p className="ah-about-copy">
+              Hey! I&apos;m <strong>Abdullah</strong> — a full-stack developer passionate about crafting
+              thoughtful <span className="ah-underlined">interfaces</span>, shipping AI tools, and exploring
+              emerging tech. I spend most of my time building{' '}
+              <span className="ah-underlined">agentic systems</span>, refining motion and performance, and
+              turning ideas into production code.
+            </p>
+            <p className="ah-about-copy">
+              When I step away from the editor, you&apos;ll probably find me writing about frontend craft,
+              reading about AI, or diving into another{' '}
+              <span className="ah-underlined">side project</span>.
+            </p>
+            <p className="ah-resume-line">
+              Get my formal resume{' '}
+              <Link to="/resume" className="ah-resume-link">
+                here
+              </Link>
+              .
+            </p>
           </div>
         </div>
 
@@ -140,7 +146,26 @@ const Hero = memo(function Hero() {
         </div>
 
         {/* Social & Quick Channel Tiles */}
-        <div className="ah-socials-bar">
+        <div className="ah-socials-wrap">
+          <p className="ah-follow-note" aria-hidden="true">
+            follow me
+            <svg viewBox="0 0 64 34" fill="none" aria-hidden="true">
+              <path
+                d="M5 7c17-5 35 1 48 16"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <path
+                d="M46 20l9 4-5 7"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </p>
+          <div className="ah-socials-bar">
           <a
             href={profile.socials.github}
             target="_blank"
@@ -176,6 +201,7 @@ const Hero = memo(function Hero() {
             <span>Resume</span>
             <ArrowUpRight size={12} className="ah-tile-arrow" aria-hidden="true" />
           </Link>
+          </div>
         </div>
       </div>
     </section>

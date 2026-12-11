@@ -7,6 +7,7 @@
   border: none;
   color: var(--text-primary);
   cursor: pointer;
+  user-select: none;
 }
 
 .signature:focus-visible {
@@ -18,26 +19,11 @@
 .signature-svg {
   display: block;
   width: 100%;
-  max-width: 150px;
+  max-width: 220px;
   height: auto;
-  overflow: visible;
 }
 
-.signature-text {
-  font-family: 'Great Vibes', cursive;
-  font-size: 42px;
-  font-weight: 400;
-  letter-spacing: 0;
-  fill: currentColor;
-  stroke: none;
-}
-
-.signature-pen {
-  fill: var(--bg-primary);
-  opacity: 0;
-}
-
-.signature-pen-ring {
+.signature-path {
   fill: currentColor;
 }
 

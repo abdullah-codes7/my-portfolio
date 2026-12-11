@@ -72,7 +72,7 @@ export default function HeroBlueprint() {
       <div className="ah-bp-meta">
         <span className="ah-bp-eyebrow">Fig. 01 — Identity</span>
         <span className="ah-bp-name">{profile.name}</span>
-        <span className="ah-bp-role">Full Stack Developer / AEO</span>
+        <span className="ah-bp-role">Full Stack / AI Engineer</span>
         <span className="ah-bp-coord">33.6844° N, 73.0479° E</span>
         <span className="ah-bp-status">
           <span className="ah-bp-dot" aria-hidden="true" />

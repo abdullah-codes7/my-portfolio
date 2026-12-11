@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
+import { BookOpen, FolderKanban, Home, Mail, UserRound } from 'lucide-react';
 import SEO from '../components/SEO';
+import FloatingDock from '../components/ui/FloatingDock';
 import { useMagnetic } from '../hooks/useScrollAnimation';
 import './LinksPage.css';
 
@@ -56,6 +59,14 @@ const links = [
       </svg>
     )
   }
+];
+
+const dockItems = [
+  { title: 'Home', href: '/', icon: <Home size={24} aria-hidden="true" /> },
+  { title: 'Work', href: '/projects', icon: <FolderKanban size={24} aria-hidden="true" /> },
+  { title: 'Blog', href: '/blog', icon: <BookOpen size={24} aria-hidden="true" /> },
+  { title: 'About', href: '/about', icon: <UserRound size={24} aria-hidden="true" /> },
+  { title: 'Contact', href: '/contact', icon: <Mail size={24} aria-hidden="true" /> },
 ];
 
 const MagneticLink = ({ link, index }) => {
@@ -160,10 +171,37 @@ export default function LinksPage() {
           </main>
           
           <footer className="links-footer">
-            <p>© {new Date().getFullYear()} Abdullah. All rights reserved.</p>
+            <p>Ac {new Date().getFullYear()} Abdullah. All rights reserved.</p>
           </footer>
         </div>
       </div>
+
+      {createPortal(
+        <div className="links-dock">
+          <p className="links-dock-note" aria-hidden="true">
+            follows your cursor
+            <br />
+            click for a sound
+            <svg viewBox="0 0 64 34" fill="none" aria-hidden="true">
+              <path
+                d="M5 7c17-5 35 1 48 16"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <path
+                d="M46 20l9 4-5 7"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </p>
+          <FloatingDock items={dockItems} />
+        </div>,
+        document.body
+      )}
     </>
   );
 }

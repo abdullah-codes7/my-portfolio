@@ -6,7 +6,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 4rem 1.5rem;
+  padding: 4rem 1.5rem 7.5rem;
   overflow-x: hidden;
   z-index: 99999; /* Ensure it covers everything if needed, though route hiding is better */
 }
@@ -184,4 +184,43 @@
   font-size: 0.8rem;
   color: var(--text-tertiary);
   margin-top: 2rem;
+}
+
+.links-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  z-index: 100000;
+  max-width: calc(100vw - 2rem);
+  transform: translateX(-50%);
+}
+
+.links-dock-note {
+  position: absolute;
+  right: calc(100% + 1.25rem);
+  bottom: 2.75rem;
+  width: 9.5rem;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--accent);
+  text-align: right;
+  transform: rotate(-4deg);
+  transform-origin: right bottom;
+  pointer-events: none;
+}
+
+.links-dock-note svg {
+  display: block;
+  width: 3.5rem;
+  height: 1.75rem;
+  margin: 0.15rem 0 0 auto;
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .links-dock-note {
+    display: none;
+  }
 }

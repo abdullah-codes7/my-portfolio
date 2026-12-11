@@ -3,12 +3,6 @@ export const profile = {
   handle: 'abdullah_codes7',
   githubUsername: 'abdullah-codes7',
   title: 'Full Stack Developer & Technical Writer',
-  taglines: [
-    'Full Stack Developer.',
-    'Building scalable web apps & AI tools.',
-    'Writing about engineering & UI craft.',
-    'Shipping clean, fast software.',
-  ],
   location: 'Pakistan',
   timezone: 'Asia/Karachi',
   email: 'contact@imabdullah.xyz',
@@ -21,7 +15,7 @@ export const profile = {
     email: 'mailto:contact@imabdullah.xyz',
   },
   aboutPoints: [
-    "I'm Abdullah, a full stack developer building fast, thoughtful web products and AI-powered tools.",
+    'I build fast, thoughtful web products and AI tools — from first architecture to the last interaction detail.',
     'My current focus is applied AI — agentic workflows, LLM-backed features, and interfaces that make complex models feel simple.',
     'I care deeply about performance budgets, crisp typography, and software that stays maintainable long after launch.',
     "When I'm not shipping, I write technical breakdowns on frontend motion, architecture, and applied AI.",

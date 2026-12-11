@@ -74,7 +74,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--positive);
 }
 
 .ai-chat-close-btn {
@@ -161,11 +161,16 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  background: var(--text-primary);
-  color: var(--bg-primary);
+  background: var(--accent);
+  color: var(--accent-contrast);
   border: none;
   border-radius: var(--radius-xs);
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ai-chat-send-btn:hover:not(:disabled) {
+  background: var(--accent-strong);
 }
 
 .ai-chat-send-btn:disabled {

@@ -15,7 +15,6 @@ const STACK = [
 ]
 
 const INSPIRED = [
-  { label: 'chanhdai.com', href: 'https://chanhdai.com' },
   { label: 'reactbits.dev', href: 'https://reactbits.dev' },
   { label: 'Tailwind CSS' },
   { label: 'Vercel' },
@@ -23,9 +22,9 @@ const INSPIRED = [
   { label: 'Evil Charts' },
 ]
 
-function Field({ label, span = false, children }) {
+function Field({ label, span = false, full = false, children }) {
   return (
-    <div className={`af-field${span ? ' af-field--span' : ''}`}>
+    <div className={`af-field${span ? ' af-field--span' : ''}${full ? ' af-field--full' : ''}`}>
       <dt className="af-label">{label}</dt>
       <dd className="af-value">{children}</dd>
     </div>
@@ -153,7 +152,7 @@ function Footer() {
               </ul>
             </Field>
 
-            <Field label="Links" span>
+            <Field label="Links" full>
               <div className="af-link-cols">
                 <div>
                   <span className="af-sub-label">Navigate</span>
@@ -185,12 +184,10 @@ function Footer() {
                     <li><Link to="/links">Quick Links</Link></li>
                   </ul>
                 </div>
-              </div>
-            </Field>
-
-            <Field label="Approved by" span>
-              <div className="af-approved">
-                <Signature className="af-signature" />
+                <div className="af-approve">
+                  <span className="af-sub-label">Approved by</span>
+                  <Signature className="af-signature" />
+                </div>
               </div>
             </Field>
           </dl>
@@ -227,12 +224,6 @@ function Footer() {
 
           <div className="af-bottom">
             <p className="af-copy">&copy; {new Date().getFullYear()} Abdullah. Built in Pakistan.</p>
-            <span className="af-inspired">
-              Inspired by{' '}
-              <a href="https://chanhdai.com" target="_blank" rel="noopener noreferrer">
-                chanhdai.com
-              </a>
-            </span>
             <button type="button" className="af-top-btn" onClick={scrollToTop} aria-label="Back to top">
               <span>Top</span>
               <ArrowUp size={13} aria-hidden="true" />
