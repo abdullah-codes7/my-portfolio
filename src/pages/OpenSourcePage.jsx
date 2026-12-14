@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
 import TechHeading from '../components/TechHeading'
+import TechIcon from '../components/TechIcon'
 import './OpenSourcePage.css'
 
 const openSourceProjects = [
@@ -61,7 +62,10 @@ function OpenSourcePage() {
                   <p className="os-row-desc">{project.description}</p>
                   <div className="os-row-tags">
                     {project.tech.map((t) => (
-                      <span key={t} className="arch-tag">{t}</span>
+                      <span key={t} className="arch-tag">
+                        <TechIcon name={t} />
+                        {t}
+                      </span>
                     ))}
                   </div>
                 </div>

@@ -49,7 +49,6 @@ export default function HeroBlueprint() {
 
   return (
     <div className="ah-blueprint" ref={rootRef}>
-      <div className="ah-bp-grid" aria-hidden="true" />
       <div className="ah-bp-corners" aria-hidden="true">
         <span />
         <span />

@@ -1,6 +1,5 @@
 .blog-sec-head-wrap {
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-edge);
 }
 
 .blog-sec-head {
@@ -19,8 +18,8 @@
 }
 
 .blog-grid-cell {
-  border-bottom: 1px solid var(--border-edge);
-  border-right: 1px solid var(--border-edge);
+  border-bottom: none;
+  border-right: none;
 }
 
 .blog-grid-cell:nth-child(2n) {

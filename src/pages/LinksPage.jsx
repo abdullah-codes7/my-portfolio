@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
-import { BookOpen, FolderKanban, Home, Mail, UserRound } from 'lucide-react';
 import SEO from '../components/SEO';
 import FloatingDock from '../components/ui/FloatingDock';
+import { dockItems } from '../data/dock';
 import { useMagnetic } from '../hooks/useScrollAnimation';
 import './LinksPage.css';
 
@@ -59,14 +59,6 @@ const links = [
       </svg>
     )
   }
-];
-
-const dockItems = [
-  { title: 'Home', href: '/', icon: <Home size={24} aria-hidden="true" /> },
-  { title: 'Work', href: '/projects', icon: <FolderKanban size={24} aria-hidden="true" /> },
-  { title: 'Blog', href: '/blog', icon: <BookOpen size={24} aria-hidden="true" /> },
-  { title: 'About', href: '/about', icon: <UserRound size={24} aria-hidden="true" /> },
-  { title: 'Contact', href: '/contact', icon: <Mail size={24} aria-hidden="true" /> },
 ];
 
 const MagneticLink = ({ link, index }) => {

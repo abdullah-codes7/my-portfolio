@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
 import TechHeading from '../components/TechHeading'
+import TechIcon from '../components/TechIcon'
 import { allProjects, projectFilters } from '../data/projects'
 import './ProjectsPage.css'
 
@@ -104,7 +105,10 @@ function ProjectsPage() {
 
                       <div className="pp-tech">
                         {project.tech.map((t) => (
-                          <span key={t} className="arch-tag">{t}</span>
+                          <span key={t} className="arch-tag">
+                            <TechIcon name={t} />
+                            {t}
+                          </span>
                         ))}
                       </div>
                     </div>

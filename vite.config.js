@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
-    open: true,
+    open: false,
   },
   build: {
     // esbuild is Vite's built-in minifier (no extra install needed) and is

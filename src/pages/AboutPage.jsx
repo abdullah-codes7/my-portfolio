@@ -5,6 +5,7 @@ import { useTheme } from '../context/ThemeContext'
 import { profile } from '../data/profile'
 import SEO from '../components/SEO'
 import TechHeading from '../components/TechHeading'
+import DoodleArrow from '../components/DoodleArrow'
 import './AboutPage.css'
 
 const values = [
@@ -83,6 +84,13 @@ function AboutPage() {
                 muted
                 playsInline
                 className="ap-video"
+              />
+              <DoodleArrow
+                className="doodle-about"
+                variant="watch"
+                label="Watch this"
+                width="4.75rem"
+                delay={250}
               />
             </div>
           </div>

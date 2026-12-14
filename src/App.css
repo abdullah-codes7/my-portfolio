@@ -11,27 +11,19 @@
 }
 
 /* ==========================================================================
-   ARCHITECTURAL COLUMN & DRAFTING GRID SYSTEM
-   Centered 860px structural rail with full-bleed hairline boundaries,
-   micro-crosshatch divider bands, and corner registration ticks (+).
+   ARCHITECTURAL COLUMN SYSTEM
+   Centered 860px structural rail with preserved section spacing.
    ========================================================================== */
 
 .arch-band {
   position: relative;
   width: 100%;
-  border-bottom: 1px solid var(--border-edge);
-}
-
-.arch-band--top {
-  border-top: 1px solid var(--border-edge);
 }
 
 .arch-shell {
   position: relative;
   max-width: var(--arch-max);
   margin: 0 auto;
-  border-left: 1px solid var(--border-edge);
-  border-right: 1px solid var(--border-edge);
   background: var(--bg-primary);
 }
 
@@ -43,16 +35,11 @@
   padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
 }
 
-/* Signature crosshatch separator band (distinct from diagonal stripes) */
+/* Section spacing between architectural panels */
 .arch-divider {
   position: relative;
   width: 100%;
   height: 26px;
-  border-bottom: 1px solid var(--border-edge);
-  background-image:
-    radial-gradient(var(--hatch-line) 1px, transparent 1px),
-    linear-gradient(90deg, transparent 0%, var(--bg-secondary) 50%, transparent 100%);
-  background-size: 8px 8px, 100% 100%;
 }
 
 .arch-divider-inner {
@@ -60,31 +47,6 @@
   max-width: var(--arch-max);
   height: 100%;
   margin: 0 auto;
-  border-left: 1px solid var(--border-edge);
-  border-right: 1px solid var(--border-edge);
-}
-
-/* Corner registration '+' ticks along the column rails */
-.arch-divider-inner::before,
-.arch-divider-inner::after {
-  content: '+';
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1;
-  color: var(--crosshair);
-  pointer-events: none;
-  user-select: none;
-}
-
-.arch-divider-inner::before {
-  left: -4.5px;
-}
-
-.arch-divider-inner::after {
-  right: -4.5px;
 }
 
 /* Section Header Pattern */
@@ -287,18 +249,5 @@
     opacity: 1;
     transform: none;
     transition: none;
-  }
-}
-
-@media (max-width: 880px) {
-  .arch-shell,
-  .arch-divider-inner {
-    border-left: none;
-    border-right: none;
-  }
-
-  .arch-divider-inner::before,
-  .arch-divider-inner::after {
-    display: none;
   }
 }

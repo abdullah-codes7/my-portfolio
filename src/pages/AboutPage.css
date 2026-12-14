@@ -30,11 +30,19 @@
 }
 
 .ap-bio-media {
+  position: relative;
   padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--bg-card);
+}
+
+.doodle-about {
+  position: absolute;
+  left: calc(100% + 0.75rem);
+  top: 54%;
+  transform: translateY(-50%);
 }
 
 .ap-video {
@@ -155,6 +163,12 @@
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--text-secondary);
+}
+
+@media (max-width: 1180px) {
+  .doodle-about {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {

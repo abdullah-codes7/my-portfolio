@@ -1,0 +1,14 @@
+.site-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  max-width: calc(100vw - 2rem);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 720px) {
+  .site-dock {
+    display: none;
+  }
+}

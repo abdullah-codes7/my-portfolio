@@ -91,7 +91,12 @@ const FloatingDockMobile = ({ items, className }) => {
                 }
               >
                 <DockLink href={item.href} title={item.title} className="fdock-mobile-link">
-                  <span className="fdock-mobile-icon">{item.icon}</span>
+                  <span
+                    className="fdock-glyph"
+                    style={{ '--dock-color': item.color, '--dock-color-dark': item.colorDark }}
+                  >
+                    <span className="fdock-mobile-icon">{item.icon}</span>
+                  </span>
                 </DockLink>
               </motion.div>
             ))}
@@ -140,7 +145,7 @@ const FloatingDockDesktop = ({ items, className }) => {
   )
 }
 
-function IconContainer({ mouseX, title, icon, href }) {
+function IconContainer({ mouseX, title, icon, href, color, colorDark }) {
   const ref = useRef(null)
   const [hovered, setHovered] = useState(false)
   const reduceMotion = useReducedMotion()
@@ -189,7 +194,12 @@ function IconContainer({ mouseX, title, icon, href }) {
             height: reduceMotion ? 22 : iconHeight,
           }}
         >
-          {icon}
+          <span
+            className="fdock-glyph"
+            style={{ '--dock-color': color, '--dock-color-dark': colorDark }}
+          >
+            {icon}
+          </span>
         </motion.span>
       </motion.div>
     </DockLink>

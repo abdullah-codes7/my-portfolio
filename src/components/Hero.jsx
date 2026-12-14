@@ -13,6 +13,7 @@ import {
 import { profile } from '../data/profile'
 import TechHeading from './TechHeading'
 import HeroBlueprint from './HeroBlueprint'
+import DrawnArrow from './DrawnArrow'
 import './Hero.css'
 
 const Hero = memo(function Hero() {
@@ -149,21 +150,7 @@ const Hero = memo(function Hero() {
         <div className="ah-socials-wrap">
           <p className="ah-follow-note" aria-hidden="true">
             follow me
-            <svg viewBox="0 0 64 34" fill="none" aria-hidden="true">
-              <path
-                d="M5 7c17-5 35 1 48 16"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-              <path
-                d="M46 20l9 4-5 7"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <DrawnArrow className="ah-follow-arrow" />
           </p>
           <div className="ah-socials-bar">
           <a

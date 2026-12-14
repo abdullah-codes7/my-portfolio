@@ -4,6 +4,7 @@ import { Send, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react'
 import { sendContactMessage } from '../lib/contact'
 import { profile } from '../data/profile'
 import TechHeading from './TechHeading'
+import DoodleArrow from './DoodleArrow'
 import './Contact.css'
 
 function Contact() {
@@ -122,6 +123,13 @@ function Contact() {
 
           {/* Right: Quick Dispatch Form */}
           <form className="ct-form-pane" onSubmit={handleSubmit} noValidate>
+            <DoodleArrow
+              className="doodle-contact"
+              variant="hello"
+              label="Say hello"
+              width="4.5rem"
+              delay={250}
+            />
             {sent && (
               <div className="ct-alert ct-alert--ok" role="status">
                 <CheckCircle2 size={15} aria-hidden="true" />

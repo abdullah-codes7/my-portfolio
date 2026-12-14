@@ -1,6 +1,5 @@
 .stack-head-wrap {
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-edge);
 }
 
 .stack-head {
@@ -15,7 +14,6 @@
 .stack-row {
   display: grid;
   grid-template-columns: 220px 1fr;
-  border-bottom: 1px solid var(--border-edge);
 }
 
 .stack-row:last-child {
@@ -24,7 +22,6 @@
 
 .stack-row-label {
   padding: 1rem clamp(1.25rem, 3vw, 2rem);
-  border-right: 1px solid var(--border-edge);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -67,7 +64,6 @@
 
   .stack-row-label {
     border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 0.625rem;
   }
 

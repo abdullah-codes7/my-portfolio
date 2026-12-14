@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { allProjects } from '../data/projects'
 import SEO from '../components/SEO'
+import TechIcon from '../components/TechIcon'
 import './ProjectDetail.css'
 
 function ProjectDetail() {
@@ -91,7 +92,10 @@ function ProjectDetail() {
               <h2 className="pd-label">Tech Stack</h2>
               <div className="pd-tech">
                 {project.tech.map((tech) => (
-                  <span key={tech} className="arch-tag">{tech}</span>
+                  <span key={tech} className="arch-tag">
+                    <TechIcon name={tech} />
+                    {tech}
+                  </span>
                 ))}
               </div>
             </div>

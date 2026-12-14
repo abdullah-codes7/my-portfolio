@@ -1,6 +1,5 @@
 .proj-head-wrap {
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-edge);
 }
 
 .proj-head {
@@ -13,12 +12,19 @@
 }
 
 .proj-list {
+  position: relative;
   display: flex;
   flex-direction: column;
 }
 
+.doodle-projects {
+  position: absolute;
+  left: calc(100% + 1.25rem);
+  top: 1.35rem;
+}
+
 .proj-row {
-  border-bottom: 1px solid var(--border-edge);
+  border-bottom: none;
 }
 
 .proj-row-head {
@@ -51,11 +57,17 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--border-edge);
+  border: 1px solid color-mix(in srgb, var(--proj-accent, var(--border-edge)) 32%, var(--border-edge));
   border-radius: var(--radius-xs);
-  background: var(--bg-card);
-  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--proj-accent, var(--bg-card)) 9%, var(--bg-card));
+  color: var(--proj-accent, var(--text-secondary));
   flex-shrink: 0;
+}
+
+[data-theme="dark"] .proj-row-icon {
+  border-color: color-mix(in srgb, var(--proj-accent-dark, var(--border-edge)) 38%, var(--border-edge));
+  background: color-mix(in srgb, var(--proj-accent-dark, var(--bg-card)) 12%, var(--bg-card));
+  color: var(--proj-accent-dark, var(--text-secondary));
 }
 
 .proj-row-meta {
@@ -112,7 +124,6 @@
   justify-content: center;
   width: 44px;
   align-self: stretch;
-  border-left: 1px solid var(--border-edge);
   color: var(--text-tertiary);
   text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -125,7 +136,6 @@
 
 .proj-row-body {
   padding: 0 clamp(1.25rem, 3vw, 2rem) 1.5rem;
-  border-top: 1px solid var(--border-subtle);
   background: var(--bg-card);
 }
 
@@ -196,6 +206,12 @@
   padding: 1.5rem;
   display: flex;
   justify-content: center;
+}
+
+@media (max-width: 1240px) {
+  .doodle-projects {
+    display: none;
+  }
 }
 
 @media (max-width: 680px) {

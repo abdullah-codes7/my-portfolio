@@ -65,6 +65,16 @@
     color: var(--text-secondary);
   }
 
+  .bottom-nav-glyph {
+    display: inline-flex;
+    color: var(--nav-color, currentColor);
+    transition: color 0.15s ease;
+  }
+
+  [data-theme="dark"] .bottom-nav-glyph {
+    color: var(--nav-color-dark, var(--nav-color, currentColor));
+  }
+
   .bottom-nav-search {
     color: var(--text-secondary);
   }

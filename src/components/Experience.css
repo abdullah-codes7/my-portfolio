@@ -12,7 +12,6 @@
 
 .exp-edu-block {
   padding-top: 1.25rem;
-  border-top: 1px solid var(--border-edge);
 }
 
 .exp-org-header {
@@ -68,7 +67,6 @@
 .exp-roles-tree {
   margin-left: 15px;
   padding-left: 1.375rem;
-  border-left: 1px solid var(--border-edge);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;

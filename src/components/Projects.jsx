@@ -1,12 +1,34 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, ChevronDown, FolderGit2 } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Clapperboard,
+  FolderGit2,
+  Landmark,
+  Sparkles,
+} from 'lucide-react'
 import { allProjects } from '../data/projects'
 import TechHeading from './TechHeading'
+import TechIcon from './TechIcon'
+import DoodleArrow from './DoodleArrow'
 import './Projects.css'
+
+const PROJECT_GLYPHS = {
+  1: { Icon: Landmark, color: '#2563eb', dark: '#7cb3ff' },
+  3: { Icon: Clapperboard, color: '#db2777', dark: '#f9a8d4' },
+  4: { Icon: Sparkles, color: '#7c3aed', dark: '#c4b5fd' },
+}
 
 function ProjectRow({ project, defaultOpen }) {
   const [open, setOpen] = useState(defaultOpen)
+  const glyph = PROJECT_GLYPHS[project.id] || {
+    Icon: FolderGit2,
+    color: 'var(--accent)',
+    dark: 'var(--accent)',
+  }
+  const ProjectIcon = glyph.Icon
 
   return (
     <div className={`proj-row ${open ? 'is-open' : ''}`}>
@@ -17,8 +39,12 @@ function ProjectRow({ project, defaultOpen }) {
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
         >
-          <span className="proj-row-icon" aria-hidden="true">
-            <FolderGit2 size={15} />
+          <span
+            className="proj-row-icon"
+            style={{ '--proj-accent': glyph.color, '--proj-accent-dark': glyph.dark }}
+            aria-hidden="true"
+          >
+            <ProjectIcon size={15} />
           </span>
 
           <span className="proj-row-meta">
@@ -72,7 +98,10 @@ function ProjectRow({ project, defaultOpen }) {
               </ul>
               <div className="proj-tags">
                 {project.tech.map((t) => (
-                  <span key={t} className="arch-tag">{t}</span>
+                  <span key={t} className="arch-tag">
+                    <TechIcon name={t} />
+                    {t}
+                  </span>
                 ))}
               </div>
               <div className="proj-detail-links">
@@ -121,6 +150,13 @@ function Projects() {
         </div>
 
         <div className="proj-list">
+          <DoodleArrow
+            className="doodle-projects"
+            variant="case"
+            label="Open a case study"
+            width="4.75rem"
+            delay={200}
+          />
           {allProjects.map((project, index) => (
             <ProjectRow key={project.id} project={project} defaultOpen={index === 0} />
           ))}

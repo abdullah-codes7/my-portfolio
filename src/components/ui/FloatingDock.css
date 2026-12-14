@@ -49,6 +49,20 @@
   justify-content: center;
 }
 
+.fdock-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--dock-color, var(--text-secondary));
+  transition: color 0.18s ease;
+}
+
+[data-theme="dark"] .fdock-glyph {
+  color: var(--dock-color-dark, var(--dock-color, var(--text-secondary)));
+}
+
 .fdock-icon svg {
   width: 100%;
   height: 100%;

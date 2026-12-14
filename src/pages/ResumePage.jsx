@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Printer, ExternalLink, Mail, MapPin } from 'lucide-react'
 import { profile } from '../data/profile'
 import SEO from '../components/SEO'
+import TechIcon from '../components/TechIcon'
 import './ResumePage.css'
 
 function ResumePage() {
@@ -119,7 +120,10 @@ function ResumePage() {
                   <span className="res-skill-cat">{grp.title}</span>
                   <div className="res-skill-tags">
                     {grp.items.map((item) => (
-                      <span key={item} className="arch-tag">{item}</span>
+                      <span key={item} className="arch-tag">
+                        <TechIcon name={item} />
+                        {item}
+                      </span>
                     ))}
                   </div>
                 </div>

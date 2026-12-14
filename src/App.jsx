@@ -5,6 +5,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import Loading from './components/Loading'
 import Navbar from './components/Navbar'
 import BottomNav from './components/BottomNav'
+import SiteDock from './components/SiteDock'
 import Footer from './components/Footer'
 import PageTransition from './components/PageTransition'
 import CommandMenu from './components/CommandMenu'
@@ -141,6 +142,7 @@ function AppContent() {
 
       {!isLinksPage && <Footer />}
       {!isLinksPage && <BottomNav onOpenCommandMenu={openCmd} />}
+      {!isLinksPage && <SiteDock />}
 
       <CommandMenu
         isOpen={isCmdOpen}
