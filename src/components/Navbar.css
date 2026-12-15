@@ -20,6 +20,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  background: var(--bg-glass);
   background: color-mix(in srgb, var(--bg-primary) 68%, transparent);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
