@@ -33,7 +33,7 @@ The redesign is deliberately **blueprint/editorial with a single signal-blue acc
 - **GitHub calendars are grayscale** (both themes).
 - **Blog cards are text-only** (no cover image/art).
 - **Handwritten notes**: sparse blue script via `--font-hand` (Caveat), used for the hero "follow me" note and the LinksPage dock note. Decorative (`aria-hidden`); hidden on small screens.
-- **Doodle arrows**: shared gray sketch-arrow glyph (`DrawnArrow`) with mono labels (`DoodleArrow.jsx`). Used for the navbar theme hint, About video "Watch this", Projects "Open a case study", and Contact "Say hello"; muted `--text-secondary` at ~70% opacity, draw on visibility, and hide in narrow margins.
+- **Doodle arrows**: shared gray sketch-arrow glyph (`DrawnArrow`) with mono labels (`DoodleArrow.jsx`). Used for the About video "Watch this", Projects "Open a case study", and Contact "Say hello"; muted `--text-secondary` at ~70% opacity, draw on visibility, and hide in narrow margins.
 
 ### Tokens (`src/index.css`)
 `:root` holds light values; `[data-theme="dark"]` overrides. Key vars:
@@ -73,7 +73,7 @@ src/
 ├── App.css                      # Architectural rail and section spacing system
 ├── index.css                    # Design tokens, warm-paper light / obsidian dark, fonts, grain
 ├── components/
-│   ├── AIAssistantChat.jsx/.css
+│   ├── AIAssistantChat.jsx/.css # Legacy portfolio assistant (unmounted)
 │   ├── BlogCard.jsx/.css        # Text-only post card (category, meta, title, excerpt)
 │   ├── BlogSection.jsx/.css     # Home "Writing" 2-col grid
 │   ├── BottomNav.jsx/.css       # Fixed mobile pill nav (≤720px) + theme toggle
@@ -87,7 +87,7 @@ src/
 │   ├── Hero.jsx/.css            # Identity strip + spec tiles
 │   ├── HeroBlueprint.jsx/.css   # Blueprint "A" banner (hatch/outline/spotlight, dimensions)
 │   ├── Loading.jsx/.css
-│   ├── Navbar.jsx/.css
+│   ├── Navbar.jsx/.css          # Floating transparent header pill
 │   ├── PageTransition.jsx/.css
 │   ├── Projects.jsx/.css        # Home accordion project list
 │   ├── SEO.jsx
@@ -132,10 +132,11 @@ Sections are separated by invisible `<ArchDivider />` spacing bands. To reorder,
 ## Key Component Notes
 
 - **Hero** (`Hero.jsx` + `HeroBlueprint.jsx`): framed blueprint banner with a giant "A" (repeating hatch, outline stroke, and a solid fill revealed by a radial cursor spotlight via `--mx`/`--my`), dimension lines, corner ticks, meta block (identity/coords/availability, role "Full Stack / AI Engineer") and a scale footer. No video. Spotlight follows the pointer via rAF on the figure; scan line is hidden for reduced motion. Below: avatar identity strip with name + blue verified badge, a role line (`I'm a [Full Stack Developer] & AI Engineer` with a signal-blue tinted chip), then an "about me." intro — two short bio paragraphs with underlined emphasis and a "Get my formal resume here." link — followed by metadata/social tiles. A blue handwritten "follow me" annotation sits in the left margin of the socials bar on wide screens (hidden ≤1180px); its arrow uses the shared `DrawnArrow` glyph. The avatar intentionally breaks the banner frame; `.ah-bp-foot` starts at `9rem` (desktop) / `8rem` (mobile) so it clears the avatar. Dimension labels are hidden ≤720px.
-- **Footer** (`Footer.jsx`): full-width hand-drawn footer using `DoodleCrewFooter`. Top band has brand, blurb, and four link columns (Explore, Writing, Elsewhere, Details), followed by the giant inked "ABDULLAH" wordmark with six crew characters (Bruno/Pip/Morel/Juno/Boo/Patch) and drifting doodles. The bottom bar holds copyright, Resume/Open Source/Links, GitHub/X/Email, and Back to top. The short tagline and CTA buttons are intentionally disabled (`tagline=""`, `actions={[]}`); do not re-add them. The footer hides the desktop `SiteDock` while visible.
+- **Footer** (`Footer.jsx`): full-width hand-drawn footer using `DoodleCrewFooter`. The top band (brand, blurb, four link columns: Explore, Writing, Elsewhere, Details) is centered on the 860px rail; the giant inked "ABDULLAH" wordmark, six crew characters (Bruno/Pip/Morel/Juno/Boo/Patch), drifting doodles, and bottom bar remain full-bleed. The bottom bar holds copyright, Resume/Open Source/Links, GitHub/X/Email, and Back to top. The short tagline and CTA buttons are intentionally disabled (`tagline=""`, `actions={[]}`); do not re-add them. The footer hides the desktop `SiteDock` while visible.
 - **Signature** (`Signature.jsx`): legacy hand-lettered signature SVG; no longer mounted after the doodle footer. Kept for reference.
 - **BottomNav** (`BottomNav.jsx`): fixed bottom-center pill, visible only ≤720px; 5 `NavLink`s (Home/Work/Blog/About/Contact) + a Search button that opens the command menu. Uses `--bg-glass` + blur + hairline border (no glow). Route glyphs are brand-colored with dark-theme variants; labels stay muted. `.app` gets `padding-bottom: calc(72px + env(safe-area-inset-bottom))` so the footer bottom bar clears it. The top nav hides its search pill and desktop links at the same 720px breakpoint; the theme toggle stays in the top header. The old hamburger/drawer was removed.
-- **DoodleCrewFooter** (`components/ui/DoodleCrewFooter.jsx`): self-contained JSX/CSS adaptation of the sketchbook footer. Inline SVG art, ink filter, pointer-tracking eyes, blinking, click-to-hop speech bubbles, drifting catchable doodles, IntersectionObserver storyboard, and reduced-motion fallback. Internal links use React Router. Full-width content intentionally overrides the 860px rail.
+- **Navbar** (`Navbar.jsx`): sticky transparent shell with a centered floating 860px glass pill aligned to the content rail. The pill uses a 48px height, pill radius, translucent `--bg-primary` mix, blur, hairline border, and soft shadow. Brand monogram is circular; nav links are rounded pills (active = `--accent-soft` / `--accent-strong`); search and icon controls are rounded. No AI assistant action is mounted. ≤720px hides the nav links and search pill; brand, GitHub, and theme remain.
+- **DoodleCrewFooter** (`components/ui/DoodleCrewFooter.jsx`): self-contained JSX/CSS adaptation of the sketchbook footer. Inline SVG art, ink filter, pointer-tracking eyes, blinking, click-to-hop speech bubbles, drifting catchable doodles, IntersectionObserver storyboard, and reduced-motion fallback. Internal links use React Router. Top content is centered on the site rail; wordmark and bottom bar are intentionally full-bleed.
 - **TechHeading** (`TechHeading.jsx`): wraps `TechText` for section/page headings. A hidden nowrap label sizes the container; the canvas is absolutely positioned and clipped (`max-width:100%`) to prevent overflow. Defaults `size=30 weight=600 letterSpacing=-0.025`; page titles use `size={50} weight={700} letterSpacing={-0.03}`. `TechText` left-align margin is patched to 0.
 - **TechIcon** (`TechIcon.jsx`): maps tech labels to `react-icons/si` brand glyphs, with lucide fallbacks for unregistered brands and `--accent` for generic skills. Brand colors use light values plus dark-theme variants; unknown labels render no icon. Used by Stack, Experience, Projects, ProjectsPage, ProjectDetail, OpenSource, and Resume tags.
 - **BlogCard** (`BlogCard.jsx`): text-only. Shows category chip, optional "Featured", date · reading time, title + arrow, 2-line excerpt. No cover art. Used by both `BlogSection` (home) and `BlogPage`.
@@ -143,6 +144,7 @@ Sections are separated by invisible `<ArchDivider />` spacing bands. To reorder,
 - **SiteDock** (`components/SiteDock.jsx`): fixed desktop-only quick-link dock using the shared `dockItems` from `src/data/dock.jsx`; hidden on mobile where `BottomNav` is the primary navigation.
 - **LinksPage** (`pages/LinksPage.jsx`): standalone link-in-bio; fixed `FloatingDock` plus a handwritten "follows your cursor / click for a sound" note (hidden ≤900px); dock links navigate in-app.
 - **DoodleArrow** (`components/DoodleArrow.jsx`): reusable sketch arrow (`DrawnArrow` glyph, mirrored left) with optional mono label. Draws on intersection via clip reveal; respects reduced motion; decorative (`aria-hidden`); accepts `variant` for contextual class hooks and `labelPosition`.
+- **AIAssistantChat** (`AIAssistantChat.jsx`): legacy assistant UI; no longer mounted or exposed from the navbar or command menu. Kept for reference.
 - **Projects (home)**: accordion rows (first open by default) with borderless row separators and colored app glyphs per project (landmark/clapperboard/sparkles fallback folder); **ProjectsPage**: filterable grid with status badges (`--positive` for Live) and borderless card grid. A gray "Open a case study" arrow sits in the right margin on wide screens.
 - **Stack** (`Stack.jsx`): four grouped rows with brand-colored `TechIcon` glyphs; section and row separators are borderless, while the tech pills keep their chip borders.
 - **AboutPage**: GSAP horizontal pin on desktop via `matchMedia`; vertical fallback on mobile / reduced motion. The bio video has a gray "Watch this" arrow in the right margin on wide screens.
