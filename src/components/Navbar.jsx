@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Search, Sun, Moon } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import { profile } from '../data/profile'
+import BrandMark from './BrandMark'
 import './Navbar.css'
 
 function Navbar({ onOpenCommandMenu }) {
@@ -24,16 +25,8 @@ function Navbar({ onOpenCommandMenu }) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        {/* Geometric AB Monogram */}
         <Link to="/" className="site-brand" aria-label="Abdullah Home">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <circle cx="14" cy="14" r="12.5" stroke="currentColor" strokeOpacity="0.22" />
-            <path
-              d="M7 20L12.2 8H14.3L19.5 20H17.1L15.9 17.1H10.6L9.4 20H7ZM11.3 15.2H15.2L13.25 10.4L11.3 15.2Z"
-              fill="currentColor"
-            />
-            <circle cx="22" cy="7" r="2" fill="var(--accent)" />
-          </svg>
+          <BrandMark size={28} className="site-brand-mark" />
           <span className="site-brand-name">abdullah</span>
         </Link>
 

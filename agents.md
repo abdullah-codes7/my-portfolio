@@ -24,7 +24,7 @@ Fast-start context for any AI agent working in this repo. Keep this file in sync
 
 ## Design System (do not regress)
 
-The redesign is deliberately **blueprint/editorial with a single signal-blue accent** (layout reference: chanhdai.com; color cue: mohanx.in). Avoid colored neon, glows, gradients-as-decoration, and rainbow accents. Small brand-colored tech/app icons are the intentional exception; keep them icon-only and pair them with neutral text. The footer is a self-contained hand-drawn sketchbook exception: ink wordmark, doodle crew, and limited accent doodles.
+The redesign is deliberately **blueprint/editorial with a single signal-blue accent** (layout reference: chanhdai.com; color cue: mohanx.in). Avoid colored neon, glows, gradients-as-decoration, and rainbow accents. Small brand-colored tech/app icons are the intentional exception; keep them icon-only and pair them with neutral text. The footer is a self-contained hand-drawn sketchbook exception: ink wordmark, doodle crew, and limited accent doodles. The hero banner is a supplied full-color doodle illustration; treat it as content, not UI chrome.
 
 - **Default theme is LIGHT** on warm paper (`--bg-primary: #f7f6f2`), driven by `prefers-color-scheme` with a saved override. `index.html` applies `data-theme` before paint (no flash).
 - **Accent is signal blue**: `--accent` = royal blue in light, light blue in dark. Used for links, focus, verified badges, primary buttons, arrows, active states. `--accent-soft` + `--accent-border` tint the hero role chip; `--accent-contrast` is text on primary buttons.
@@ -85,7 +85,7 @@ src/
 │   ├── Footer.jsx/.css          # Full-width doodle-crew footer shell + dock hide
 │   ├── GitHubActivity.jsx/.css  # Grayscale contribution calendar
 │   ├── Hero.jsx/.css            # Identity strip + spec tiles
-│   ├── HeroBlueprint.jsx/.css   # Blueprint "A" banner (hatch/outline/spotlight, dimensions)
+│   ├── HeroBlueprint.jsx/.css   # Full-bleed hero image banner
 │   ├── Loading.jsx/.css
 │   ├── Navbar.jsx/.css          # Floating transparent header pill
 │   ├── PageTransition.jsx/.css
@@ -131,7 +131,7 @@ Sections are separated by invisible `<ArchDivider />` spacing bands. To reorder,
 
 ## Key Component Notes
 
-- **Hero** (`Hero.jsx` + `HeroBlueprint.jsx`): framed blueprint banner with a giant "A" (repeating hatch, outline stroke, and a solid fill revealed by a radial cursor spotlight via `--mx`/`--my`), dimension lines, corner ticks, meta block (identity/coords/availability, role "Full Stack / AI Engineer") and a scale footer. No video. Spotlight follows the pointer via rAF on the figure; scan line is hidden for reduced motion. Below: avatar identity strip with name + blue verified badge, a role line (`I'm a [Full Stack Developer] & AI Engineer` with a signal-blue tinted chip), then an "about me." intro — two short bio paragraphs with underlined emphasis and a "Get my formal resume here." link — followed by metadata/social tiles. A blue handwritten "follow me" annotation sits in the left margin of the socials bar on wide screens (hidden ≤1180px); its arrow uses the shared `DrawnArrow` glyph. The avatar intentionally breaks the banner frame; `.ah-bp-foot` starts at `9rem` (desktop) / `8rem` (mobile) so it clears the avatar. Dimension labels are hidden ≤720px.
+- **Hero** (`Hero.jsx` + `HeroBlueprint.jsx`): full-bleed `hero-banner.jpg` doodle-sunset illustration with no text overlay (`object-fit: cover`, center 55%). Below: avatar identity strip with name + blue verified badge, a role line (`I'm a [Full Stack Developer] & AI Engineer` with a signal-blue tinted chip), then an "about me." intro — two short bio paragraphs with underlined emphasis and a "Get my formal resume here." link — followed by metadata/social tiles. A blue handwritten "follow me" annotation sits in the left margin of the socials bar on wide screens (hidden ≤1180px); its arrow uses the shared `DrawnArrow` glyph. The avatar intentionally overlaps the banner. Dimension labels and banner meta copy were removed; do not re-add them.
 - **Footer** (`Footer.jsx`): full-width hand-drawn footer using `DoodleCrewFooter`. The top band (brand, blurb, four link columns: Explore, Writing, Elsewhere, Details) is centered on the 860px rail; the giant inked "ABDULLAH" wordmark, six crew characters (Bruno/Pip/Morel/Juno/Boo/Patch), drifting doodles, and bottom bar remain full-bleed. The bottom bar holds copyright, Resume/Open Source/Links, GitHub/X/Email, and Back to top. The short tagline and CTA buttons are intentionally disabled (`tagline=""`, `actions={[]}`); do not re-add them. The footer hides the desktop `SiteDock` while visible.
 - **Signature** (`Signature.jsx`): legacy hand-lettered signature SVG; no longer mounted after the doodle footer. Kept for reference.
 - **BottomNav** (`BottomNav.jsx`): fixed bottom-center pill, visible only ≤720px; 5 `NavLink`s (Home/Work/Blog/About/Contact) + a Search button that opens the command menu. Uses `--bg-glass` + blur + hairline border (no glow). Route glyphs are brand-colored with dark-theme variants; labels stay muted. `.app` gets `padding-bottom: calc(72px + env(safe-area-inset-bottom))` so the footer bottom bar clears it. The top nav hides its search pill and desktop links at the same 720px breakpoint; the theme toggle stays in the top header. The old hamburger/drawer was removed.

@@ -38,11 +38,29 @@
   flex-shrink: 0;
 }
 
+.site-brand-mark {
+  transition: transform 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.site-brand:hover .site-brand-mark {
+  transform: rotate(-7deg) scale(1.06);
+}
+
 .site-brand-name {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-brand-mark {
+    transition: none;
+  }
+
+  .site-brand:hover .site-brand-mark {
+    transform: none;
+  }
 }
 
 .site-nav {

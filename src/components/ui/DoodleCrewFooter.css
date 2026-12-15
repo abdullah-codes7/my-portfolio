@@ -98,11 +98,12 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 999px;
-  border: 2px solid var(--dcf-ink);
-  background: var(--dcf-bg);
   transform: rotate(-6deg);
   transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.dcf-logo .brand-mark-dot {
+  background: var(--dcf-accent, var(--accent));
 }
 
 .dcf-brand:hover .dcf-logo {

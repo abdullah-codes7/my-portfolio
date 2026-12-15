@@ -39,6 +39,9 @@ html {
   --accent-border: #4b9bff;
   --accent-contrast: #ffffff;
 
+  --brand-ink: #17130f;
+  --brand-paper: #f7f6f2;
+
   /* Status green: reserved strictly for availability / live / success. */
   --positive: #15803d;
   --positive-strong: #166534;
