@@ -9,7 +9,6 @@ import SiteDock from './components/SiteDock'
 import Footer from './components/Footer'
 import PageTransition from './components/PageTransition'
 import CommandMenu from './components/CommandMenu'
-import AIAssistantChat from './components/AIAssistantChat'
 import './App.css'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -62,13 +61,10 @@ function ScrollToTop({ lenisRef }) {
 }
 
 function AppContent() {
-  const [isChatOpen, setIsChatOpen] = useState(false)
   const [isCmdOpen, setIsCmdOpen] = useState(false)
   const lenisRef = useRef(null)
   const rafIdRef = useRef(null)
 
-  const openChat = useCallback(() => setIsChatOpen(true), [])
-  const closeChat = useCallback(() => setIsChatOpen(false), [])
   const openCmd = useCallback(() => setIsCmdOpen(true), [])
   const closeCmd = useCallback(() => setIsCmdOpen(false), [])
 
@@ -117,7 +113,7 @@ function AppContent() {
       <ScrollToTop lenisRef={lenisRef} />
 
       {!isLinksPage && (
-        <Navbar onOpenCommandMenu={openCmd} onOpenChat={openChat} />
+        <Navbar onOpenCommandMenu={openCmd} />
       )}
 
       <PageTransition>
@@ -148,9 +144,7 @@ function AppContent() {
         isOpen={isCmdOpen}
         onOpen={openCmd}
         onClose={closeCmd}
-        onOpenChat={openChat}
       />
-      <AIAssistantChat isOpen={isChatOpen} onClose={closeChat} />
     </>
   )
 }

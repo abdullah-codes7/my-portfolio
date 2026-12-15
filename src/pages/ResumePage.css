@@ -1,6 +1,5 @@
 .res-topbar {
   padding: 1rem clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--border-edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,7 +15,6 @@
 
 .res-hero {
   padding: 1.75rem clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--border-edge);
   display: flex;
   align-items: center;
   gap: 1.25rem;
@@ -71,7 +69,6 @@
 
 .res-block {
   padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--border-edge);
 }
 
 .res-block--last {

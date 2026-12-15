@@ -1,11 +1,11 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Search, Sun, Moon, Sparkles } from 'lucide-react'
+import { Search, Sun, Moon } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import { profile } from '../data/profile'
 import DoodleArrow from './DoodleArrow'
 import './Navbar.css'
 
-function Navbar({ onOpenCommandMenu, onOpenChat }) {
+function Navbar({ onOpenCommandMenu }) {
   const location = useLocation()
   const { theme, toggleTheme } = useTheme()
 
@@ -28,12 +28,12 @@ function Navbar({ onOpenCommandMenu, onOpenChat }) {
         {/* Geometric AB Monogram */}
         <Link to="/" className="site-brand" aria-label="Abdullah Home">
           <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="26" height="26" rx="4" stroke="currentColor" strokeOpacity="0.25" />
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" strokeOpacity="0.22" />
             <path
               d="M7 20L12.2 8H14.3L19.5 20H17.1L15.9 17.1H10.6L9.4 20H7ZM11.3 15.2H15.2L13.25 10.4L11.3 15.2Z"
               fill="currentColor"
             />
-            <circle cx="21.5" cy="8.5" r="2" fill="var(--accent)" />
+            <circle cx="22" cy="7" r="2" fill="var(--accent)" />
           </svg>
           <span className="site-brand-name">abdullah</span>
         </Link>
@@ -63,16 +63,6 @@ function Navbar({ onOpenCommandMenu, onOpenChat }) {
             <Search size={13} aria-hidden="true" />
             <span className="site-cmd-text">Search</span>
             <kbd className="site-kbd">⌘K</kbd>
-          </button>
-
-          <button
-            type="button"
-            className="site-icon-btn"
-            onClick={onOpenChat}
-            aria-label="Ask AI Assistant"
-            title="Ask AI Assistant"
-          >
-            <Sparkles size={15} aria-hidden="true" />
           </button>
 
           <a

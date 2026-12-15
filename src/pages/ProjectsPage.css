@@ -1,6 +1,5 @@
 .pp-controls {
   padding: 1rem clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--border-edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -50,8 +49,6 @@
 }
 
 .pp-card {
-  border-right: 1px solid var(--border-edge);
-  border-bottom: 1px solid var(--border-edge);
   background: var(--bg-primary);
   transition: background-color 0.2s ease;
 }
@@ -77,8 +74,6 @@
 .pp-card:last-child:nth-child(odd) .pp-img-wrap {
   width: 55%;
   aspect-ratio: auto;
-  border-right: 1px solid var(--border-edge);
-  border-bottom: none;
 }
 
 .pp-card:last-child:nth-child(odd) .pp-img {
@@ -100,7 +95,6 @@
 
 .pp-img-wrap {
   aspect-ratio: 16 / 10;
-  border-bottom: 1px solid var(--border-edge);
   overflow: hidden;
   background: var(--bg-secondary);
 }
@@ -216,7 +210,6 @@
     width: 100%;
     aspect-ratio: 16 / 10;
     border-right: none;
-    border-bottom: 1px solid var(--border-edge);
   }
 
   .pp-card:last-child:nth-child(odd) .pp-img {

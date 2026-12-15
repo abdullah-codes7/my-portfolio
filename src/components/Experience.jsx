@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Briefcase, GraduationCap, ChevronDown } from 'lucide-react'
 import { profile } from '../data/profile'
 import TechHeading from './TechHeading'
+import TechIcon from './TechIcon'
 import './Experience.css'
 
 function ExperienceRole({ role }) {
@@ -33,7 +34,7 @@ function ExperienceRole({ role }) {
           </ul>
           <div className="exp-skills">
             {role.skills.map((skill) => (
-              <span key={skill} className="arch-tag">{skill}</span>
+              <span key={skill} className="arch-tag"><TechIcon name={skill} />{skill}</span>
             ))}
           </div>
         </div>
@@ -101,7 +102,7 @@ export default function Experience() {
                     </div>
                     <div className="exp-skills">
                       {edu.skills.map((s) => (
-                        <span key={s} className="arch-tag">{s}</span>
+                        <span key={s} className="arch-tag"><TechIcon name={s} />{s}</span>
                       ))}
                     </div>
                   </div>

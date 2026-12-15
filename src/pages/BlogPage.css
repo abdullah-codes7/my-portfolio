@@ -1,6 +1,5 @@
 .bp-controls {
   padding: 1rem clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--border-edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -74,8 +73,8 @@
 }
 
 .bp-cell {
-  border-right: 1px solid var(--border-edge);
-  border-bottom: 1px solid var(--border-edge);
+  border-right: none;
+  border-bottom: none;
 }
 
 .bp-cell:nth-child(2n) {

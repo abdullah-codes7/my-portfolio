@@ -1,6 +1,5 @@
 .art-topbar {
   padding: 0.875rem clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--border-edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,7 +27,6 @@
 
 .art-header {
   padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--border-edge);
 }
 
 .art-meta-row {
@@ -178,7 +176,6 @@
 .art-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--border-edge);
 }
 
 .art-pager-cell {
@@ -186,7 +183,7 @@
 }
 
 .art-pager-cell:first-child {
-  border-right: 1px solid var(--border-edge);
+  border-right: none;
 }
 
 .art-pager-cell--right {
@@ -241,7 +238,6 @@
 
   .art-pager-cell:first-child {
     border-right: none;
-    border-bottom: 1px solid var(--border-edge);
   }
 
   .art-pager-cell--right {

@@ -11,7 +11,6 @@ import {
   Link2,
   Sun,
   Moon,
-  Sparkles,
   Copy,
   Check,
   ArrowUpRight,
@@ -23,7 +22,7 @@ import { allProjects } from '../data/projects'
 import { profile } from '../data/profile'
 import './CommandMenu.css'
 
-export default function CommandMenu({ isOpen, onClose, onOpen, onOpenChat }) {
+export default function CommandMenu({ isOpen, onClose, onOpen }) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const [copiedEmail, setCopiedEmail] = useState(false)
@@ -94,13 +93,6 @@ export default function CommandMenu({ isOpen, onClose, onOpen, onOpenChat }) {
         action: () => toggleTheme(),
       },
       {
-        id: 'act-ai',
-        group: 'Actions',
-        label: 'Ask Portfolio AI Assistant',
-        icon: Sparkles,
-        action: () => onOpenChat(),
-      },
-      {
         id: 'act-email',
         group: 'Actions',
         label: copiedEmail ? 'Copied contact@imabdullah.xyz' : 'Copy Email Address',
@@ -130,7 +122,7 @@ export default function CommandMenu({ isOpen, onClose, onOpen, onOpenChat }) {
     ]
 
     return [...pages, ...posts, ...projects, ...actions]
-  }, [navigate, theme, toggleTheme, onOpenChat, copiedEmail])
+  }, [navigate, theme, toggleTheme, copiedEmail])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()

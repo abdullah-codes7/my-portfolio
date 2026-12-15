@@ -5,7 +5,6 @@
 
 .os-row {
   padding: clamp(1.5rem, 3.5vw, 2.25rem) clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--border-edge);
   display: flex;
   align-items: center;
   justify-content: space-between;

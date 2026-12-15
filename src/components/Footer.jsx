@@ -1,238 +1,111 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
-import { useTheme } from '../context/ThemeContext'
+import { useEffect } from 'react'
 import { profile } from '../data/profile'
-import TechText from './reactbits/TechText'
-import Signature from './Signature'
+import DoodleCrewFooter from './ui/DoodleCrewFooter'
 import './Footer.css'
 
-const STACK = [
-  ['react', '18.2'],
-  ['vite', '6.4'],
-  ['gsap', '3.15'],
-  ['lenis', '1.3'],
+const COLUMNS = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'Projects', href: '/projects' },
+      { label: 'About', href: '/about' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+  {
+    title: 'Writing',
+    links: [
+      { label: 'Blog', href: '/blog' },
+      { label: 'Open Source', href: '/open-source' },
+      { label: 'Resume', href: '/resume' },
+      { label: 'Links', href: '/links' },
+    ],
+  },
+  {
+    title: 'Elsewhere',
+    links: [
+      { label: 'GitHub', href: profile.socials.github },
+      { label: 'X / Twitter', href: profile.socials.x },
+      { label: 'Email', href: profile.socials.email },
+      { label: 'Website', href: profile.website },
+    ],
+  },
+  {
+    title: 'Details',
+    links: [
+      { label: 'Availability', href: '/contact' },
+      { label: 'Resume', href: '/resume' },
+      { label: 'Open Source', href: '/open-source' },
+      { label: 'Quick Links', href: '/links' },
+    ],
+  },
 ]
 
-const INSPIRED = [
-  { label: 'reactbits.dev', href: 'https://reactbits.dev' },
-  { label: 'Tailwind CSS' },
-  { label: 'Vercel' },
-  { label: 'Apple' },
-  { label: 'Evil Charts' },
+const LEGAL = [
+  { label: 'Resume', href: '/resume' },
+  { label: 'Open Source', href: '/open-source' },
+  { label: 'Links', href: '/links' },
 ]
 
-function Field({ label, span = false, full = false, children }) {
-  return (
-    <div className={`af-field${span ? ' af-field--span' : ''}${full ? ' af-field--full' : ''}`}>
-      <dt className="af-label">{label}</dt>
-      <dd className="af-value">{children}</dd>
-    </div>
-  )
-}
+const SOCIALS = [
+  { label: 'GitHub', href: profile.socials.github },
+  { label: 'X', href: profile.socials.x },
+  { label: 'Email', href: profile.socials.email },
+]
 
-function Footer() {
-  const [time, setTime] = useState(new Date())
-  const [wordmarkWidth, setWordmarkWidth] = useState(0)
-  const wordmarkRef = useRef(null)
-  const { theme, toggleTheme } = useTheme()
+const CREW = [
+  { kind: 'yeti', letter: 0, seat: 'front', offset: -0.32, name: 'Bruno', says: "Let's build something." },
+  { kind: 'bird', letter: 1, seat: 'top', offset: 0.02, name: 'Pip', says: 'Say hi by email.' },
+  { kind: 'mushroom', letter: 2, seat: 'front', offset: 0.12, scale: 0.95, name: 'Morel', says: 'Docs are a feature.' },
+  { kind: 'kid', letter: 4, seat: 'top', offset: -0.05, name: 'Juno', says: 'The view is better up here.' },
+  { kind: 'ghost', letter: 6, seat: 'behind', offset: 0, name: 'Boo', says: 'Boo! Scroll back up?' },
+  { kind: 'cat', letter: 7, seat: 'front', offset: 0.42, flip: true, name: 'Patch', says: 'Nice cursor.' },
+]
 
+const DOODLES = ['star', 'sparkle', 'bolt', 'heart', 'spiral', 'plane']
+
+export default function Footer() {
   useEffect(() => {
-    const timer = setInterval(() => setTime(new Date()), 1000)
-    return () => clearInterval(timer)
+    const footer = document.querySelector('footer.dcf')
+    if (!footer) return undefined
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        document.body.classList.toggle('footer-visible', entry.isIntersecting)
+      },
+      { threshold: 0.06 },
+    )
+    io.observe(footer)
+    return () => {
+      io.disconnect()
+      document.body.classList.remove('footer-visible')
+    }
   }, [])
 
-  useEffect(() => {
-    const node = wordmarkRef.current
-    if (!node) return undefined
-    const ro = new ResizeObserver(([entry]) => {
-      setWordmarkWidth(Math.round(entry.contentRect.width))
-    })
-    ro.observe(node)
-    return () => ro.disconnect()
-  }, [])
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const formatTime = (date) => {
-    return date.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true,
-      timeZone: profile.timezone,
-    })
-  }
-
   return (
-    <footer className="arch-footer">
-      <div className="arch-band">
-        <div className="arch-shell">
-          <div className="af-stripe" aria-hidden="true" />
-
-          <div className="af-brand-row">
-            <span className="af-brand-mark">imabdullah.xyz</span>
-            <span className="af-brand-sub">{profile.title}</span>
-          </div>
-
-          <dl className="af-grid">
-            <Field label="Crafted by">
-              <a
-                href={profile.socials.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="af-link"
-              >
-                @{profile.handle}
-              </a>
-            </Field>
-            <Field label="Local time (PKT)">
-              <span className="af-mono">{formatTime(time)}</span>
-            </Field>
-            <Field label="Build">
-              <span className="af-mono">vite@6.4</span>
-            </Field>
-            <Field label="Status">
-              <span className="af-status">
-                <span className="af-dot" aria-hidden="true" />
-                {profile.availability}
-              </span>
-            </Field>
-
-            <Field label="Source code">
-              <a
-                href={profile.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="af-link af-ext"
-              >
-                GitHub
-                <ArrowUpRight size={11} aria-hidden="true" />
-              </a>
-            </Field>
-            <Field label="License">MIT</Field>
-            <Field label="Typeface">Space Grotesk</Field>
-            <Field label="Theme">
-              <button type="button" onClick={toggleTheme} className="af-link af-link-btn">
-                {theme === 'dark' ? 'Obsidian Dark' : 'Paper Light'} (D)
-              </button>
-            </Field>
-
-            <Field label="Stack" span>
-              <ul className="af-stack">
-                {STACK.map(([name, version]) => (
-                  <li key={name}>
-                    {name}@{version}
-                  </li>
-                ))}
-              </ul>
-            </Field>
-
-            <Field label="Inspired by" span>
-              <ul className="af-inspired-list">
-                {INSPIRED.map((item) => (
-                  <li key={item.label}>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="af-link af-ext"
-                      >
-                        {item.label}
-                        <ArrowUpRight size={10} aria-hidden="true" />
-                      </a>
-                    ) : (
-                      item.label
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </Field>
-
-            <Field label="Links" full>
-              <div className="af-link-cols">
-                <div>
-                  <span className="af-sub-label">Navigate</span>
-                  <ul>
-                    <li><Link to="/">Home</Link></li>
-                    <li><Link to="/blog">Blog</Link></li>
-                    <li><Link to="/projects">Projects</Link></li>
-                    <li><Link to="/about">About</Link></li>
-                  </ul>
-                </div>
-                <div>
-                  <span className="af-sub-label">More</span>
-                  <ul>
-                    <li><Link to="/open-source">Open Source</Link></li>
-                    <li><Link to="/resume">Resume</Link></li>
-                    <li><Link to="/contact">Contact</Link></li>
-                  </ul>
-                </div>
-                <div>
-                  <span className="af-sub-label">Connect</span>
-                  <ul>
-                    <li>
-                      <a href={profile.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-                    </li>
-                    <li>
-                      <a href={profile.socials.x} target="_blank" rel="noopener noreferrer">X (Twitter)</a>
-                    </li>
-                    <li><a href={profile.socials.email}>Email</a></li>
-                    <li><Link to="/links">Quick Links</Link></li>
-                  </ul>
-                </div>
-                <div className="af-approve">
-                  <span className="af-sub-label">Approved by</span>
-                  <Signature className="af-signature" />
-                </div>
-              </div>
-            </Field>
-          </dl>
-
-          <div className="af-wordmark-wrap">
-            <div className="af-wordmark-tech" ref={wordmarkRef}>
-              <TechText
-                text="ABDULLAH"
-                fontWeight={700}
-                fontSize={280}
-                letterSpacing={0.02}
-                align="center"
-                reveal="letter"
-                specks={10}
-                intro="none"
-                sweep={false}
-                selection
-                labels
-                draggable
-                clickKick
-                guides={false}
-              />
-            </div>
-            <div className="af-dimension" aria-hidden="true">
-              <span className="af-dim-ext af-dim-ext--l" />
-              <span className="af-dim-ext af-dim-ext--r" />
-              <span className="af-dim-arrow af-dim-arrow--l" />
-              <span className="af-dim-rule" />
-              <span className="af-dim-value">{wordmarkWidth || 860}</span>
-              <span className="af-dim-rule" />
-              <span className="af-dim-arrow af-dim-arrow--r" />
-            </div>
-          </div>
-
-          <div className="af-bottom">
-            <p className="af-copy">&copy; {new Date().getFullYear()} Abdullah. Built in Pakistan.</p>
-            <button type="button" className="af-top-btn" onClick={scrollToTop} aria-label="Back to top">
-              <span>Top</span>
-              <ArrowUp size={13} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <DoodleCrewFooter
+      className="af-doodle"
+      wordmark="ABDULLAH"
+      brand="abdullah"
+      blurb="Full stack developer and technical writer building fast, thoughtful web products and AI tools."
+      tagline=""
+      columns={COLUMNS}
+      actions={[]}
+      copyright={`© ${new Date().getFullYear()} Abdullah. Built with React, Vite & too much coffee.`}
+      legal={LEGAL}
+      socials={SOCIALS}
+      crew={CREW}
+      doodles={DOODLES}
+      doodleCount={10}
+      palette={{
+        background: 'var(--bg-primary)',
+        ink: 'var(--text-primary)',
+        accent: 'var(--accent)',
+      }}
+      fontFamily='"Space Grotesk", system-ui, sans-serif'
+      serifFamily='"Plus Jakarta Sans", system-ui, sans-serif'
+      tracking={-0.03}
+      height="680px"
+    />
   )
 }
-
-export default Footer

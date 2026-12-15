@@ -5,7 +5,6 @@
 
 .ap-bio-copy {
   padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
-  border-right: 1px solid var(--border-edge);
   display: flex;
   align-items: center;
 }
@@ -59,7 +58,6 @@
 .ap-timeline {
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--border-edge);
   margin-left: 0.5rem;
   padding-left: 1.5rem;
   gap: 1.5rem;
@@ -114,7 +112,6 @@
 
 .ap-val-head {
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-edge);
 }
 
 .ap-values-grid {
@@ -124,8 +121,6 @@
 
 .ap-value-cell {
   padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
-  border-right: 1px solid var(--border-edge);
-  border-bottom: 1px solid var(--border-edge);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -178,7 +173,6 @@
 
   .ap-bio-copy {
     border-right: none;
-    border-bottom: 1px solid var(--border-edge);
   }
 
   .ap-values-grid {
@@ -187,7 +181,6 @@
 
   .ap-value-cell {
     border-right: none;
-    border-bottom: 1px solid var(--border-edge) !important;
   }
 
   .ap-value-cell:last-child {
