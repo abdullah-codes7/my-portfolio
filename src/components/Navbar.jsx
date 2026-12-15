@@ -2,7 +2,6 @@ import { Link, useLocation } from 'react-router-dom'
 import { Search, Sun, Moon } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import { profile } from '../data/profile'
-import DoodleArrow from './DoodleArrow'
 import './Navbar.css'
 
 function Navbar({ onOpenCommandMenu }) {
@@ -88,13 +87,6 @@ function Navbar({ onOpenCommandMenu }) {
             >
               {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
             </button>
-            <DoodleArrow
-              className="doodle-theme"
-              variant="theme"
-              label={<>click to switch<br />or press d</>}
-              width="3.5rem"
-              delay={650}
-            />
           </div>
         </div>
       </div>

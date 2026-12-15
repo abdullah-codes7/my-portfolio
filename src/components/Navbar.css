@@ -118,13 +118,6 @@
   align-items: center;
 }
 
-.doodle-theme {
-  position: absolute;
-  left: calc(100% + 0.55rem);
-  top: 50%;
-  transform: translateY(-50%);
-}
-
 .site-icon-btn {
   display: inline-flex;
   align-items: center;
@@ -148,12 +141,6 @@
 
 .site-mobile-toggle {
   display: none;
-}
-
-@media (max-width: 1300px) {
-  .doodle-theme {
-    display: none;
-  }
 }
 
 @media (max-width: 880px) {
