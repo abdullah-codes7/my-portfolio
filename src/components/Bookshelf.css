@@ -25,87 +25,34 @@
   gap: 9px;
   min-width: max-content;
   padding: 0 0.5rem;
-  transition: all 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
 }
 
 .shelf-book {
   position: relative;
   flex-shrink: 0;
   border: 0;
-  border-radius: 2px 2px 0 0;
-  background: var(--book-bg);
-  color: var(--book-fg);
+  border-radius: 2px;
+  background: transparent;
   cursor: pointer;
   padding: 0;
   overflow: hidden;
-  transition: width 0.45s cubic-bezier(0.22, 1.2, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1.4, 0.36, 1);
+  transition: width 0.5s cubic-bezier(0.22, 1.15, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
 }
 .shelf-book:hover:not(.is-open) { transform: translateY(-10px); }
 .shelf-book:focus-visible { outline: 2px solid var(--accent, #888); outline-offset: 2px; }
 
-.shelf-spine {
+.shelf-img {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  background: var(--book-bg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.85rem 0;
-}
-.shelf-spine-title {
-  writing-mode: vertical-rl;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  max-height: 76%;
-}
-.shelf-spine-author {
-  writing-mode: vertical-rl;
-  font-size: 0.55rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.8;
-  white-space: nowrap;
-}
-.spine-serif .shelf-spine-title { font-family: Georgia, 'Times New Roman', serif; text-transform: none; font-size: 0.92rem; }
-.spine-power .shelf-spine-title { font-family: Georgia, serif; font-size: 1.35rem; letter-spacing: 0.35em; }
-.spine-bold .shelf-spine-title { font-weight: 900; font-size: 0.95rem; }
-.spine-condensed .shelf-spine-title { font-stretch: condensed; letter-spacing: 0.02em; font-size: 0.78rem; }
-.spine-jobs .shelf-spine-title { text-transform: none; font-size: 1.05rem; font-weight: 800; }
-.spine-small .shelf-spine-title { font-size: 0.66rem; }
-
-.shelf-cover {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: left;
-  padding: 1.1rem 1rem;
-}
-.shelf-cover-img {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
-  background: var(--book-bg);
+  transition: opacity 0.35s ease;
 }
-.shelf-cover-author { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
-.shelf-cover-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
-  line-height: 1.12;
-}
+.shelf-spine-img { opacity: 1; }
+.shelf-cover-img { opacity: 0; }
+.shelf-book.is-open .shelf-spine-img { opacity: 0; }
+.shelf-book.is-open .shelf-cover-img { opacity: 1; }
 
 .shelf-ledge {
   height: 7px;
@@ -117,9 +64,8 @@
 @media (max-width: 640px) {
   .shelf-note { font-size: 1.1rem; }
   .shelf-row { justify-content: flex-start; }
-  .shelf-book { transform: scale(0.92); transform-origin: bottom; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shelf-book, .shelf-row { transition: none; }
+  .shelf-book, .shelf-img { transition: none; }
   .shelf-book:hover:not(.is-open) { transform: none; }
 }
