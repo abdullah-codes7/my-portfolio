@@ -123,6 +123,10 @@ function Contact() {
               width="4.5rem"
               delay={250}
             />
+            <h3 className="ct-touch-title">Send a Message</h3>
+            <p className="ct-touch-sub ct-form-sub">
+              Prefer to write? Fill out the form and I&apos;ll get back to you within 24 hours.
+            </p>
             {sent && (
               <div className="ct-alert ct-alert--ok" role="status">
                 <CheckCircle2 size={15} aria-hidden="true" />
@@ -138,13 +142,13 @@ function Contact() {
             )}
 
             <div className="ct-field">
-              <label htmlFor="home-name" className="ct-label">Name</label>
+              <label htmlFor="home-name" className="ct-label ct-label-hidden">Name</label>
               <input
                 id="home-name"
                 name="name"
                 type="text"
                 className="ct-input"
-                placeholder="Your name"
+                placeholder="Full Name"
                 value={formData.name}
                 onChange={handleChange}
                 autoComplete="name"
@@ -153,13 +157,13 @@ function Contact() {
             </div>
 
             <div className="ct-field">
-              <label htmlFor="home-email" className="ct-label">Email</label>
+              <label htmlFor="home-email" className="ct-label ct-label-hidden">Email</label>
               <input
                 id="home-email"
                 name="email"
                 type="email"
                 className="ct-input"
-                placeholder="you@domain.com"
+                placeholder="Email Address"
                 value={formData.email}
                 onChange={handleChange}
                 autoComplete="email"
@@ -168,13 +172,13 @@ function Contact() {
             </div>
 
             <div className="ct-field">
-              <label htmlFor="home-message" className="ct-label">Message</label>
+              <label htmlFor="home-message" className="ct-label ct-label-hidden">Message</label>
               <textarea
                 id="home-message"
                 name="message"
-                rows={3}
+                rows={5}
                 className="ct-input ct-textarea"
-                placeholder="Project scope, timeline, or collaboration details..."
+                placeholder="Your Message"
                 value={formData.message}
                 onChange={handleChange}
               />
