@@ -8,7 +8,6 @@ import {
   Copy,
   Check,
   ArrowUpRight,
-  BadgeCheck,
 } from 'lucide-react'
 import { profile } from '../data/profile'
 import TechHeading from './TechHeading'
@@ -68,10 +67,9 @@ const Hero = memo(function Hero() {
                   letterSpacing={-0.03}
                   className="ah-name"
                 />
-                <BadgeCheck size={20} className="ah-verified" aria-label="Verified" />
               </div>
               <p className="ah-role-line">
-                I&apos;m a <span className="ah-role-chip">Full Stack Developer</span> &amp; AI Engineer
+                I build <span className="ah-role-chip">websites, web apps &amp; AI tools</span> for businesses.
               </p>
             </div>
           </div>
@@ -79,23 +77,21 @@ const Hero = memo(function Hero() {
           <div className="ah-about">
             <p className="ah-about-label">about me.</p>
             <p className="ah-about-copy">
-              Hey! I&apos;m <strong>Abdullah</strong> — a full-stack developer passionate about crafting
-              thoughtful <span className="ah-underlined">interfaces</span>, shipping AI tools, and exploring
-              emerging tech. I spend most of my time building{' '}
-              <span className="ah-underlined">agentic systems</span>, refining motion and performance, and
-              turning ideas into production code.
+              I&apos;m <strong>Abdullah</strong>, a developer from Islamabad. I help businesses and
+              startups build fast websites, web apps, chatbots, and automation tools.
             </p>
-            <p className="ah-about-copy">
-              When I step away from the editor, you&apos;ll probably find me writing about frontend craft,
-              reading about AI, or diving into another{' '}
-              <span className="ah-underlined">side project</span>.
-            </p>
-            <p className="ah-resume-line">
-              Get my formal resume{' '}
-              <Link to="/resume" className="ah-resume-link">
-                here
+            <div className="ah-cta-row">
+              <Link to="/contact" className="ah-cta ah-cta-primary">
+                Start a project
+                <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
-              .
+              <Link to="/projects" className="ah-cta ah-cta-secondary">
+                See my work
+              </Link>
+            </div>
+            <p className="ah-trust-line">
+              <span className="ah-available-dot" aria-hidden="true" />
+              Available for new projects · Islamabad, Pakistan · Reply within 24 hours
             </p>
           </div>
         </div>
@@ -107,13 +103,13 @@ const Hero = memo(function Hero() {
               <span className="ah-info-icon">
                 <Code2 size={14} aria-hidden="true" />
               </span>
-              <span className="ah-info-text">{profile.title}</span>
+              <span className="ah-info-text">Websites · Web Apps · AI Tools</span>
             </div>
             <div className="ah-info-row">
               <span className="ah-info-icon">
                 <MapPin size={14} aria-hidden="true" />
               </span>
-              <span className="ah-info-text">{profile.location} · Remote Worldwide</span>
+              <span className="ah-info-text">Islamabad, Pakistan · Remote Worldwide</span>
             </div>
           </div>
 
@@ -184,8 +180,8 @@ const Hero = memo(function Hero() {
             <ArrowUpRight size={12} className="ah-tile-arrow" aria-hidden="true" />
           </Link>
 
-          <Link to="/resume" className="ah-social-tile">
-            <span>Resume</span>
+          <Link to="/contact" className="ah-social-tile">
+            <span>Contact</span>
             <ArrowUpRight size={12} className="ah-tile-arrow" aria-hidden="true" />
           </Link>
           </div>
