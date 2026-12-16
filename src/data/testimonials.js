@@ -1,0 +1,91 @@
+// DEMO reviews only — fictional people, shown with a clear demo label on the
+// homepage. Replace every item with a real client review (with their
+// permission) before removing the demo label in src/pages/Home.jsx.
+// Format: { id, quote, name, role, company, city, country, lat, lng, image, rating }
+
+export const testimonials = [
+  {
+    id: 'demo-london',
+    quote: 'Demo review: the new website is fast, clean, and customers can finally book without calling us first.',
+    name: 'Tom Whitfield',
+    role: 'Head of Operations',
+    company: 'Halden Freight',
+    city: 'London',
+    country: 'GB',
+    lat: 51.51,
+    lng: -0.13,
+    image:
+      'https://cdn.21st.dev/assets/mirror/c7/c7c0ce8b744e9b0be993f4c77ca6a1fd143613009ac78d7259b1382f8f5d5ee7.jpg',
+    rating: 5,
+  },
+  {
+    id: 'demo-toronto',
+    quote: 'Demo review: setup was quick and the dashboard quietly became the tool our team opens first every day.',
+    name: 'Claire Donovan',
+    role: 'Engineering Manager',
+    company: 'Northpine',
+    city: 'Toronto',
+    country: 'CA',
+    lat: 43.65,
+    lng: -79.38,
+    image:
+      'https://cdn.21st.dev/assets/mirror/04/048421df3dd90eb34a8ea8d887d0919a5cdd68d423e61f241838e08ea86bd4b8.jpg',
+    rating: 4,
+  },
+  {
+    id: 'demo-san-francisco',
+    quote: 'Demo review: clear communication, fixed price, and the AI chatbot answers our customers while we sleep.',
+    name: 'Daniel Ferreira',
+    role: 'CTO',
+    company: 'Fogline Labs',
+    city: 'San Francisco',
+    country: 'US',
+    lat: 37.78,
+    lng: -122.42,
+    image:
+      'https://cdn.21st.dev/assets/mirror/ca/ca3e4b8395345600b418e5e1c3071c2a2f20023935080f4bf1b4ec6aa1c4bf77.jpg',
+    rating: 5,
+  },
+  {
+    id: 'demo-seoul',
+    quote: 'Demo review: designers and engineers now review the same thing in one place. Handoffs got much faster.',
+    name: 'Jiho Shin',
+    role: 'Design Lead',
+    company: 'Maru Commerce',
+    city: 'Seoul',
+    country: 'KR',
+    lat: 37.57,
+    lng: 126.98,
+    image:
+      'https://cdn.21st.dev/assets/mirror/6e/6e13bf20f9b06ba3ae6de1bba3c439c3a99c9ed4ad8b4fabaf49805e0e06ef3e.jpg',
+    rating: 4,
+  },
+  {
+    id: 'demo-singapore',
+    quote: 'Demo review: new clients are set up before our first meeting now. The automation saves us hours every week.',
+    name: 'Sophie Laurent',
+    role: 'Client Success Director',
+    company: 'Tidewell',
+    city: 'Singapore',
+    country: 'SG',
+    lat: 1.28,
+    lng: 103.83,
+    image:
+      'https://cdn.21st.dev/assets/mirror/59/59102df0a316e3ddf2e8e5bf224d9811becc1b0597d06f8f2b138784b32c523d.jpg',
+    rating: 5,
+  },
+  {
+    id: 'demo-sydney',
+    quote: 'Demo review: I run a small studio, so I need tools that stay out of the way. This one does.',
+    name: 'Ethan Cruz',
+    role: 'Founder',
+    company: 'Saltwater Studio',
+    city: 'Sydney',
+    country: 'AU',
+    lat: -33.87,
+    lng: 151.21,
+    image:
+      'https://cdn.21st.dev/assets/mirror/8d/8dfac02ac82a4da74a97aa7204ddeab94472747b4a5ca901b315fd3b5d0b0442.jpg',
+    rating: 5,
+  },
+]

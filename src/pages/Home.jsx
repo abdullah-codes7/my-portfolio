@@ -7,6 +7,8 @@ import Experience from '../components/Experience'
 import Stack from '../components/Stack'
 import Contact from '../components/Contact'
 import SEO from '../components/SEO'
+import TestimonialGlobe from '../components/TestimonialGlobe'
+import { testimonials } from '../data/testimonials'
 
 const homeSchema = {
   '@context': 'https://schema.org',
@@ -53,6 +55,13 @@ function Home() {
       <Hero />
       <ArchDivider />
       <Projects />
+      <ArchDivider />
+      <TestimonialGlobe
+        items={testimonials}
+        eyebrow="Demo reviews"
+        heading="What clients say, from where they say it"
+        caption="Demo reviews for now. Real client reviews will replace these."
+      />
       <ArchDivider />
       <Experience />
       <ArchDivider />

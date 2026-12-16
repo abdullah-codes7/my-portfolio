@@ -1,0 +1,224 @@
+/* Testimonial globe — uses the site CSS variables from index.css. */
+
+.tg-section {
+  padding: 2.5rem clamp(1.25rem, 3vw, 2rem);
+}
+
+.tg-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  max-width: var(--arch-max, 860px);
+  margin: 0 auto;
+}
+
+.tg-globe-box {
+  position: relative;
+  width: min(380px, 82vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.tg-globe-box:active {
+  cursor: grabbing;
+}
+
+.tg-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tg-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--bg-primary);
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.tg-pin img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tg-pin-active {
+  border-color: var(--accent);
+}
+
+.tg-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.tg-heading {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.tg-caption {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.tg-counters {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.tg-counters strong {
+  color: var(--text-primary);
+}
+
+.tg-card {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-edge);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--bg-elevated);
+}
+
+.tg-stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+
+.tg-star {
+  color: var(--text-tertiary);
+  opacity: 0.45;
+}
+
+.tg-star-on {
+  color: #f59e0b;
+  opacity: 1;
+}
+
+.tg-quote {
+  margin-top: 0.65rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.tg-person {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.tg-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tg-person-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.tg-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tg-role {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-city {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.tg-country {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.tg-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.tg-nav button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-edge);
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.tg-nav button:hover {
+  background: var(--bg-card-hover);
+}
+
+@media (max-width: 720px) {
+  .tg-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .tg-counters,
+  .tg-nav {
+    justify-content: center;
+  }
+
+  .tg-card {
+    text-align: left;
+  }
+}
