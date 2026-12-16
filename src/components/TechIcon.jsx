@@ -1,4 +1,5 @@
 import {
+  Bot,
   Boxes,
   Cloud,
   LayoutDashboard,
@@ -6,6 +7,8 @@ import {
   PenTool,
   Search,
   Sparkles,
+  Workflow,
+  Zap,
   Spline,
 } from 'lucide-react'
 import {
@@ -66,6 +69,11 @@ const TECH_ICONS = {
   'UI/UX': { Icon: LayoutDashboard, color: 'var(--accent)', dark: 'var(--accent)' },
   'Schema / SEO': { Icon: Search, color: 'var(--accent)', dark: 'var(--accent)' },
   'AI Agents': { Icon: Sparkles, color: 'var(--accent)', dark: 'var(--accent)' },
+  'LLM APIs': { Icon: Sparkles, color: 'var(--accent)', dark: 'var(--accent)' },
+  Chatbots: { Icon: Bot, color: 'var(--accent)', dark: 'var(--accent)' },
+  RAG: { Icon: Search, color: 'var(--accent)', dark: 'var(--accent)' },
+  n8n: { Icon: Workflow, color: '#D93A1F', dark: '#FB7185' },
+  Automation: { Icon: Zap, color: 'var(--accent)', dark: 'var(--accent)' },
   AEO: { Icon: Search, color: 'var(--accent)', dark: 'var(--accent)' },
   GEO: { Icon: Search, color: 'var(--accent)', dark: 'var(--accent)' },
 }

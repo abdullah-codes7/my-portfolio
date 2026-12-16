@@ -93,8 +93,8 @@ export const profile = {
   stackGroups: [
     {
       index: '01',
-      title: 'Frontend & Motion',
-      items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Lenis', 'Vite'],
+      title: 'Frontend',
+      items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vite'],
     },
     {
       index: '02',
@@ -103,8 +103,8 @@ export const profile = {
     },
     {
       index: '03',
-      title: 'Web3 & AI',
-      items: ['Solidity', 'Clarity', 'IPFS', 'Chainlink', 'The Graph', 'AEO / GEO'],
+      title: 'AI & Automation',
+      items: ['LLM APIs', 'AI Agents', 'Chatbots', 'RAG', 'n8n', 'Automation'],
     },
     {
       index: '04',
