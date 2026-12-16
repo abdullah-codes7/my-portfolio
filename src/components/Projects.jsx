@@ -7,16 +7,16 @@ import {
   FolderGit2,
 } from 'lucide-react'
 import { allProjects } from '../data/projects'
-import { whiteIcon, mariaIcon, lucentIcon } from '../data/projectIcons'
+import { CoinStack, InstantCamera, CrtMonitor } from 'trazo-stickers'
 import TechHeading from './TechHeading'
 import TechIcon from './TechIcon'
 import DoodleArrow from './DoodleArrow'
 import './Projects.css'
 
 const PROJECT_GLYPHS = {
-  1: { img: whiteIcon, color: '#2563eb', dark: '#7cb3ff' },
-  3: { img: mariaIcon, color: '#db2777', dark: '#f9a8d4' },
-  4: { img: lucentIcon, color: '#7c3aed', dark: '#c4b5fd' },
+  1: { Sticker: CoinStack, color: '#2563eb', dark: '#7cb3ff' },
+  3: { Sticker: InstantCamera, color: '#db2777', dark: '#f9a8d4' },
+  4: { Sticker: CrtMonitor, color: '#7c3aed', dark: '#c4b5fd' },
 }
 
 function ProjectRow({ project, defaultOpen }) {
@@ -42,8 +42,8 @@ function ProjectRow({ project, defaultOpen }) {
             style={{ '--proj-accent': glyph.color, '--proj-accent-dark': glyph.dark }}
             aria-hidden="true"
           >
-            {glyph.img ? (
-              <img src={glyph.img} alt="" className="proj-row-icon-img" loading="lazy" />
+            {glyph.Sticker ? (
+              <glyph.Sticker size={52} rotate={-4} />
             ) : (
               <ProjectIcon size={15} />
             )}
