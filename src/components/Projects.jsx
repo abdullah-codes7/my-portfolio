@@ -32,19 +32,21 @@ function WorkRow({ project, defaultOpen }) {
               <img src={project.image} alt={`${project.title} screenshot`} className="work-shot" loading="lazy" />
             </a>
           )}
-          <p className="work-detail-text">{project.longDescription || project.description}</p>
-          {project.features?.length > 0 && (
-            <ul className="work-features">
-              {project.features.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-          )}
-          <div className="work-detail-foot">
-            <span className="work-tech">{project.tech?.join(' · ')}</span>
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="work-visit">
-              Visit site <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+          <div className="work-detail-body">
+            <p className="work-detail-text">{project.longDescription || project.description}</p>
+            {project.features?.length > 0 && (
+              <ul className="work-features">
+                {project.features.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            )}
+            <div className="work-detail-foot">
+              <span className="work-tech">{project.tech?.join(' · ')}</span>
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className="work-visit">
+                Visit site <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       )}
