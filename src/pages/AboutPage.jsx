@@ -6,6 +6,7 @@ import { profile } from '../data/profile'
 import SEO from '../components/SEO'
 import TechHeading from '../components/TechHeading'
 import DoodleArrow from '../components/DoodleArrow'
+import Bookshelf from '../components/Bookshelf'
 import './AboutPage.css'
 
 const values = [
@@ -122,6 +123,17 @@ function AboutPage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <div className="arch-divider" aria-hidden="true">
+        <div className="arch-divider-inner" />
+      </div>
+
+      {/* Bookshelf */}
+      <section className="arch-band">
+        <div className="arch-shell">
+          <Bookshelf />
         </div>
       </section>
 

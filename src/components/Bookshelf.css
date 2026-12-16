@@ -1,0 +1,115 @@
+.shelf-wrap { position: relative; padding-top: 0.5rem; }
+
+.shelf-note {
+  position: absolute;
+  top: -0.4rem;
+  right: 0.25rem;
+  margin: 0;
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: var(--text-secondary);
+  transform: rotate(-2deg);
+  z-index: 2;
+  pointer-events: none;
+}
+.shelf-note-arrow { display: block; margin: 0.15rem 0 0 0.4rem; }
+
+.shelf-scroll { overflow-x: auto; overflow-y: hidden; padding-top: 3.2rem; scrollbar-width: none; }
+.shelf-scroll::-webkit-scrollbar { display: none; }
+
+.shelf-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  min-width: max-content;
+  padding: 0 0.5rem;
+}
+
+.shelf-book {
+  position: relative;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--book-bg);
+  color: var(--book-fg);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: inset -3px 0 5px rgba(0,0,0,0.18), inset 2px 0 3px rgba(255,255,255,0.14);
+  transition: width 0.45s cubic-bezier(0.22, 1.2, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+.shelf-book:hover:not(.is-open) { transform: translateY(-10px); }
+.shelf-book:focus-visible { outline: 2px solid var(--accent, #888); outline-offset: 2px; }
+
+.shelf-spine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+}
+.shelf-spine-title {
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  max-height: 78%;
+}
+.shelf-spine-author {
+  writing-mode: vertical-rl;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.shelf-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  padding: 1.1rem 1rem;
+  animation: shelf-fade 0.35s ease;
+}
+@keyframes shelf-fade { from { opacity: 0; } to { opacity: 1; } }
+.shelf-cover-author {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.shelf-cover-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.shelf-ledge {
+  height: 10px;
+  margin: 0 0.25rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+}
+
+@media (max-width: 640px) {
+  .shelf-note { font-size: 1.1rem; }
+  .shelf-row { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf-book { transition: none; }
+  .shelf-book:hover:not(.is-open) { transform: none; }
+}
