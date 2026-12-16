@@ -19,14 +19,6 @@ const services = [
     title: 'AI tools & automation',
     text: 'Automate repeated work and save hours every week.',
   },
-  {
-    title: 'Online stores',
-    text: 'Sell your products online with easy ordering and payment.',
-  },
-  {
-    title: 'Fix & improve old websites',
-    text: 'Slow, broken, or old-looking? I make it fast again.',
-  },
 ]
 
 function Services() {
