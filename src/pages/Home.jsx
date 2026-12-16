@@ -59,9 +59,9 @@ function Home() {
       <ArchDivider />
       <TestimonialGlobe
         items={testimonials}
-        eyebrow="Demo reviews"
+        eyebrow="Testimonials"
         heading="What clients say, from where they say it"
-        caption="Demo reviews for now. Real client reviews will replace these."
+        caption="Kind words from people I have worked with."
       />
       <ArchDivider />
       <Experience />
