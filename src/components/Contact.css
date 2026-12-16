@@ -182,3 +182,18 @@
     width: 100%;
   }
 }
+
+.ct-touch-pane { padding: 1.5rem clamp(1.25rem, 3vw, 2rem); background: var(--bg-card); }
+.ct-touch-eyebrow { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-tertiary); margin: 0 0 1rem; }
+.ct-touch-card { border: 1px solid var(--border-subtle); border-radius: 18px; padding: 1.6rem 1.4rem; background: var(--bg-primary); }
+.ct-touch-title { font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 0.4rem; color: var(--text-primary); }
+.ct-touch-sub { font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); margin: 0 0 1.4rem; }
+.ct-touch-rows { display: flex; flex-direction: column; gap: 0.8rem; }
+.ct-touch-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--border-subtle); border-radius: 14px; color: var(--text-primary); text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+.ct-touch-row:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ct-touch-row-text { display: flex; flex-direction: column; gap: 0.15rem; flex: 1; min-width: 0; }
+.ct-touch-row-text strong { font-size: 0.95rem; overflow-wrap: anywhere; }
+.ct-touch-row-text small { font-size: 0.8rem; color: var(--text-secondary); }
+.ct-touch-x { font-size: 1.05rem; font-weight: 700; width: 18px; text-align: center; }
+.ct-touch-foot { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.82rem; color: var(--text-secondary); }
+.ct-touch-foot span { display: inline-flex; align-items: center; gap: 0.5rem; }

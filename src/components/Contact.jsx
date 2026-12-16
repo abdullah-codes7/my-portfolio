@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Send, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react'
+import { Send, ArrowRight, CheckCircle2, AlertCircle, Calendar, Mail, ArrowUpRight, Clock, ShieldCheck } from 'lucide-react'
 import { sendContactMessage } from '../lib/contact'
 import { profile } from '../data/profile'
 import TechHeading from './TechHeading'
@@ -8,28 +8,6 @@ import DoodleArrow from './DoodleArrow'
 import './Contact.css'
 
 function Contact() {
-  const [time, setTime] = useState(new Date())
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
-  const [errors, setErrors] = useState({})
-  const [submitting, setSubmitting] = useState(false)
-  const [sent, setSent] = useState(false)
-  const [submitError, setSubmitError] = useState('')
-
-  useEffect(() => {
-    const timer = setInterval(() => setTime(new Date()), 1000)
-    return () => clearInterval(timer)
-  }, [])
-
-  const formatTime = (date) => {
-    return date.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true,
-      timeZone: profile.timezone,
-    })
-  }
-
   const validate = () => {
     const next = {}
     if (!formData.name.trim()) next.name = 'Name is required'
@@ -89,35 +67,44 @@ function Contact() {
         </div>
 
         <div className="ct-grid">
-          {/* Left: Terminal Availability */}
-          <div className="ct-terminal-pane">
-            <div className="ct-terminal-bar">
-              <span className="ct-term-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="ct-term-title">availability.json</span>
-              <span className="ct-term-clock">{formatTime(time)} PKT</span>
-            </div>
-            <pre className="ct-json">{`{
-  "status": "available",
-  "focus": ["full-stack", "ui-motion", "writing"],
-  "response": "< 24 hours",
-  "email": "${profile.email}"
-}`}</pre>
-            <div className="ct-direct-links">
-              <a href={profile.socials.email} className="arch-btn">
-                Email directly
-              </a>
-              <a
-                href={profile.socials.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="arch-btn"
-              >
-                DM on X
-              </a>
+          {/* Left: Get in Touch card */}
+          <div className="ct-touch-pane">
+            <p className="ct-touch-eyebrow">Let&apos;s work together</p>
+            <div className="ct-touch-card">
+              <h3 className="ct-touch-title">Get in Touch</h3>
+              <p className="ct-touch-sub">
+                Choose your preferred method to connect and let&apos;s discuss your project.
+              </p>
+              <div className="ct-touch-rows">
+                <Link to="/contact" className="ct-touch-row">
+                  <Calendar size={18} aria-hidden="true" />
+                  <span className="ct-touch-row-text">
+                    <strong>Schedule a Free Call</strong>
+                    <small>30-minute strategy session</small>
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+                <a href={profile.socials.email} className="ct-touch-row">
+                  <Mail size={18} aria-hidden="true" />
+                  <span className="ct-touch-row-text">
+                    <strong>{profile.email}</strong>
+                    <small>Quick inquiries &amp; questions</small>
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <a href={profile.socials.x} target="_blank" rel="noopener noreferrer" className="ct-touch-row">
+                  <span className="ct-touch-x" aria-hidden="true">𝕏</span>
+                  <span className="ct-touch-row-text">
+                    <strong>Connect on X</strong>
+                    <small>Follow for updates &amp; insights</small>
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+              <div className="ct-touch-foot">
+                <span><Clock size={14} aria-hidden="true" /> Replies within 24 hours</span>
+                <span><ShieldCheck size={14} aria-hidden="true" /> Open to remote, freelance &amp; full-time</span>
+              </div>
             </div>
           </div>
 
