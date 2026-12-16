@@ -91,7 +91,7 @@ export default function TestimonialGlobe({ items = [], eyebrow, heading, caption
     const themeColors = () => {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark'
       return dark
-        ? { dark: 1, mapBrightness: 6, baseColor: [0.28, 0.28, 0.32], glowColor: [0.18, 0.18, 0.22] }
+        ? { dark: 1, mapBrightness: 8, baseColor: [0.45, 0.45, 0.52], glowColor: [0.38, 0.38, 0.46] }
         : { dark: 0, mapBrightness: 1.4, baseColor: [0.82, 0.81, 0.78], glowColor: [0.92, 0.91, 0.89] }
     }
 
@@ -102,7 +102,7 @@ export default function TestimonialGlobe({ items = [], eyebrow, heading, caption
         const point = project(toCartesian(item.lat, item.lng), phiRef.current)
         const visible = point.depth > -0.15
         el.style.transform = `translate3d(${(point.x * size).toFixed(1)}px, ${(point.y * size).toFixed(1)}px, 0) translate(-50%, -50%) scale(${i === activeRef.current ? 1.25 : 1})`
-        el.style.opacity = visible ? String(Math.max(0.25, Math.min(1, 0.45 + point.depth))) : '0'
+        el.style.opacity = visible ? String(Math.max(0.65, Math.min(1, 0.7 + point.depth))) : '0'
         el.style.pointerEvents = visible ? 'auto' : 'none'
         el.style.zIndex = i === activeRef.current ? '3' : '2'
       })
@@ -118,7 +118,7 @@ export default function TestimonialGlobe({ items = [], eyebrow, heading, caption
         diffuse: 1.2,
         mapSamples: 16000,
         markerColor: [0.15, 0.39, 0.92],
-        markers: items.map((item) => ({ location: [item.lat, item.lng], size: 0.05 })),
+        markers: [], // photo pins already mark each city; cobe dots sat on faces
         ...themeColors(),
       })
     } catch {

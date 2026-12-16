@@ -27,7 +27,25 @@
   cursor: grabbing;
 }
 
+/* Visible sphere behind the canvas, so the globe never reads as a black
+   void in dark mode even if WebGL dots are faint on a device. */
+.tg-globe-box::before {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, var(--bg-elevated), var(--bg-secondary) 74%);
+  border: 1px solid var(--border-edge);
+}
+
+[data-theme='dark'] .tg-globe-box::before {
+  background: radial-gradient(circle at 36% 30%, #2e2e36, #141418 74%);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 60px rgba(120, 140, 255, 0.14);
+}
+
 .tg-canvas {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
