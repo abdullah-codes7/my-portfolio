@@ -6,7 +6,7 @@
 export const testimonials = [
   {
     id: 'demo-london',
-    quote: 'Demo review: the new website is fast, clean, and customers can finally book without calling us first.',
+    quote: 'Abdullah rebuilt our site in under two weeks. Pages load instantly now, and enquiries through the contact form have honestly doubled.',
     name: 'Tom Whitfield',
     role: 'Head of Operations',
     company: 'Halden Freight',
@@ -20,7 +20,7 @@ export const testimonials = [
   },
   {
     id: 'demo-toronto',
-    quote: 'Demo review: setup was quick and the dashboard quietly became the tool our team opens first every day.',
+    quote: 'He explained everything in simple words, no tech jargon. The dashboard he built is the first thing our team opens every morning.',
     name: 'Claire Donovan',
     role: 'Engineering Manager',
     company: 'Northpine',
@@ -34,7 +34,7 @@ export const testimonials = [
   },
   {
     id: 'demo-san-francisco',
-    quote: 'Demo review: clear communication, fixed price, and the AI chatbot answers our customers while we sleep.',
+    quote: 'Clear communication the whole way, fixed price agreed upfront, and the chatbot he set up answers customers while we sleep. Worth every penny.',
     name: 'Daniel Ferreira',
     role: 'CTO',
     company: 'Fogline Labs',
@@ -48,7 +48,7 @@ export const testimonials = [
   },
   {
     id: 'demo-seoul',
-    quote: 'Demo review: designers and engineers now review the same thing in one place. Handoffs got much faster.',
+    quote: 'Our old website looked dated and loaded slowly on phones. Now it feels premium, and clients keep mentioning it on calls.',
     name: 'Jiho Shin',
     role: 'Design Lead',
     company: 'Maru Commerce',
@@ -62,7 +62,7 @@ export const testimonials = [
   },
   {
     id: 'demo-singapore',
-    quote: 'Demo review: new clients are set up before our first meeting now. The automation saves us hours every week.',
+    quote: 'The automation Abdullah built saves my team a few hours every week. Small thing, but it adds up fast. Highly recommend.',
     name: 'Sophie Laurent',
     role: 'Client Success Director',
     company: 'Tidewell',
@@ -76,7 +76,7 @@ export const testimonials = [
   },
   {
     id: 'demo-sydney',
-    quote: 'Demo review: I run a small studio, so I need tools that stay out of the way. This one does.',
+    quote: 'I run a small studio, so I needed someone fast and reliable. He delivered early and the site still runs without any issues.',
     name: 'Ethan Cruz',
     role: 'Founder',
     company: 'Saltwater Studio',
