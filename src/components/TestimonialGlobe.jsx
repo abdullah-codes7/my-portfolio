@@ -211,6 +211,28 @@ export default function TestimonialGlobe({ items = [], eyebrow, heading, caption
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
         >
+          {/* Fallback pattern: if WebGL fails in a browser (e.g. laptop Chrome
+              with hardware acceleration off), the sphere still shows a globe
+              grid instead of an empty ball. Sits under the cobe canvas. */}
+          <svg className="tg-fallback" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <clipPath id="tg-clip">
+                <circle cx="50" cy="50" r="40" />
+              </clipPath>
+              <pattern id="tg-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="0.7" fill="currentColor" />
+              </pattern>
+            </defs>
+            <g clipPath="url(#tg-clip)">
+              <rect x="10" y="10" width="80" height="80" fill="url(#tg-dots)" opacity="0.35" />
+              <ellipse cx="50" cy="50" rx="40" ry="13" />
+              <ellipse cx="50" cy="50" rx="40" ry="27" />
+              <line x1="10" y1="50" x2="90" y2="50" />
+              <ellipse cx="50" cy="50" rx="15" ry="40" />
+              <ellipse cx="50" cy="50" rx="29" ry="40" />
+              <line x1="50" y1="10" x2="50" y2="90" />
+            </g>
+          </svg>
           <div ref={hostRef} className="tg-canvas-host" aria-hidden="true" />
           {items.map((pin, i) => (
             <button

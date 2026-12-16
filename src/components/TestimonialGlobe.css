@@ -244,3 +244,16 @@
     text-align: left;
   }
 }
+
+.tg-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--text-tertiary);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.5;
+  opacity: 0.55;
+  pointer-events: none;
+}
