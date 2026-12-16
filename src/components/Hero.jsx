@@ -91,7 +91,7 @@ const Hero = memo(function Hero() {
             </div>
             <p className="ah-trust-line">
               <span className="ah-available-dot" aria-hidden="true" />
-              Available for new projects · Islamabad, Pakistan · Reply within 24 hours
+              Available for new projects · Reply within 24 hours
             </p>
           </div>
         </div>
