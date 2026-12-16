@@ -3,6 +3,7 @@ import Hero from '../components/Hero'
 import GitHubActivity from '../components/GitHubActivity'
 import BlogSection from '../components/BlogSection'
 import Projects from '../components/Projects'
+import Services from '../components/Services'
 import Experience from '../components/Experience'
 import Stack from '../components/Stack'
 import Contact from '../components/Contact'
@@ -53,6 +54,8 @@ function Home() {
     <div className="home-arch-flow">
       <SEO schema={homeSchema} />
       <Hero />
+      <ArchDivider />
+      <Services />
       <ArchDivider />
       <Projects />
       <ArchDivider />
