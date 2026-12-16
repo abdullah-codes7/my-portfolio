@@ -1,7 +1,5 @@
 import { useEffect } from 'react'
 import Hero from '../components/Hero'
-import GitHubActivity from '../components/GitHubActivity'
-import BlogSection from '../components/BlogSection'
 import Projects from '../components/Projects'
 import Services from '../components/Services'
 import Experience from '../components/Experience'
@@ -69,10 +67,6 @@ function Home() {
       <Experience />
       <ArchDivider />
       <Stack />
-      <ArchDivider />
-      <BlogSection />
-      <ArchDivider />
-      <GitHubActivity />
       <ArchDivider />
       <Contact />
     </div>
