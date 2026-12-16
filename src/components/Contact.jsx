@@ -8,6 +8,12 @@ import DoodleArrow from './DoodleArrow'
 import './Contact.css'
 
 function Contact() {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+  const [errors, setErrors] = useState({})
+  const [submitting, setSubmitting] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+
   const validate = () => {
     const next = {}
     if (!formData.name.trim()) next.name = 'Name is required'
