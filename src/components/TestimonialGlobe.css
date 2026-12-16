@@ -44,8 +44,12 @@
   box-shadow: 0 0 60px rgba(120, 140, 255, 0.14);
 }
 
-.tg-canvas {
-  position: relative;
+.tg-canvas-host {
+  position: absolute;
+  inset: 0;
+}
+
+.tg-canvas-host canvas {
   display: block;
   width: 100%;
   height: 100%;

@@ -53,7 +53,7 @@ function Stars({ rating }) {
 export default function TestimonialGlobe({ items = [], eyebrow, heading, caption }) {
   const [active, setActive] = useState(0)
   const [hover, setHover] = useState(false)
-  const canvasRef = useRef(null)
+  const hostRef = useRef(null)
   const boxRef = useRef(null)
   const pinRefs = useRef([])
   const phiRef = useRef(items[0] ? facingPhi(items[0].lng) : 0)
@@ -79,9 +79,16 @@ export default function TestimonialGlobe({ items = [], eyebrow, heading, caption
   }, [count, hover])
 
   useEffect(() => {
-    const canvas = canvasRef.current
+    const host = hostRef.current
     const box = boxRef.current
-    if (!canvas || !box || count === 0) return undefined
+    if (!host || !box || count === 0) return undefined
+    // cobe v2 wraps its canvas in its own div, so React owns only the host
+    // and the canvas is created imperatively (same as the original component).
+    // A JSX canvas sized with height:100% can collapse inside that wrapper
+    // on some mobile browsers, leaving an invisible globe.
+    const canvas = document.createElement('canvas')
+    canvas.style.cssText = 'width:100%;height:100%;display:block'
+    host.appendChild(canvas)
 
     let globe = null
     let raf = 0
@@ -157,6 +164,7 @@ export default function TestimonialGlobe({ items = [], eyebrow, heading, caption
       resize.disconnect()
       themeObserver.disconnect()
       globe?.destroy()
+      host.replaceChildren()
     }
     // hover is read for the spin pause; recreating the globe on hover would flicker.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -203,7 +211,7 @@ export default function TestimonialGlobe({ items = [], eyebrow, heading, caption
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
         >
-          <canvas ref={canvasRef} className="tg-canvas" aria-hidden="true" />
+          <div ref={hostRef} className="tg-canvas-host" aria-hidden="true" />
           {items.map((pin, i) => (
             <button
               key={pin.id}
