@@ -17,7 +17,7 @@ const homeSchema = {
       '@id': 'https://imabdullah.xyz/#website',
       url: 'https://imabdullah.xyz',
       name: 'Abdullah Portfolio',
-      description: 'Full Stack Developer building web applications, AI systems, and writing engineering articles.',
+      description: 'Websites, web apps, AI chatbots and automation tools for businesses.',
       publisher: { '@id': 'https://imabdullah.xyz/#person' },
     },
     {
@@ -25,7 +25,7 @@ const homeSchema = {
       '@id': 'https://imabdullah.xyz/#person',
       name: 'Abdullah',
       url: 'https://imabdullah.xyz',
-      jobTitle: 'Full Stack Developer',
+      jobTitle: 'Web Developer & AI Tools Builder',
       image: 'https://imabdullah.xyz/og.png',
       sameAs: [
         'https://github.com/abdullah-codes7',

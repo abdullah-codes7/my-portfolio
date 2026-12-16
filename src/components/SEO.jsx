@@ -1,8 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 
 export default function SEO({ 
-  title = "Abdullah | Full Stack Developer", 
-  description = "Abdullah — Full Stack Developer specializing in web applications and decentralized systems. Building scalable, secure, and beautifully crafted software.", 
+  title = "Abdullah — Websites, Web Apps & AI Tools for Businesses", 
+  description = "I build websites, web apps, AI chatbots and automation tools for businesses. Based in Islamabad, working with clients worldwide. Available for new projects — reply within 24 hours.", 
   type = "website",
   url = "https://imabdullah.xyz",
   image = "https://imabdullah.xyz/og.png",
