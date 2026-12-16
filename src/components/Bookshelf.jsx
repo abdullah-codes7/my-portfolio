@@ -16,7 +16,7 @@ const BOOKS = [
 ]
 
 function Bookshelf() {
-  const [openId, setOpenId] = useState('48-laws-of-power')
+  const [openId, setOpenId] = useState(null)
 
   return (
     <div className="shelf-wrap">
