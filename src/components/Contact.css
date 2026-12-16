@@ -197,3 +197,15 @@
 .ct-touch-x { font-size: 1.05rem; font-weight: 700; width: 18px; text-align: center; }
 .ct-touch-foot { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.82rem; color: var(--text-secondary); }
 .ct-touch-foot span { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* Compact Get in Touch card to match form height */
+.ct-touch-pane { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.ct-touch-eyebrow { margin-bottom: 0.7rem; }
+.ct-touch-card { padding: 1.1rem 1.15rem; border-radius: 16px; }
+.ct-touch-title { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.ct-touch-sub { font-size: 0.82rem; margin-bottom: 0.95rem; }
+.ct-touch-rows { gap: 0.55rem; }
+.ct-touch-row { padding: 0.65rem 0.85rem; border-radius: 12px; gap: 0.75rem; }
+.ct-touch-row-text strong { font-size: 0.88rem; }
+.ct-touch-row-text small { font-size: 0.74rem; }
+.ct-touch-foot { margin-top: 0.95rem; padding-top: 0.8rem; gap: 0.4rem; font-size: 0.76rem; }
