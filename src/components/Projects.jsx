@@ -4,21 +4,19 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
-  Clapperboard,
   FolderGit2,
-  Landmark,
-  Sparkles,
 } from 'lucide-react'
 import { allProjects } from '../data/projects'
+import { whiteIcon, mariaIcon, lucentIcon } from '../data/projectIcons'
 import TechHeading from './TechHeading'
 import TechIcon from './TechIcon'
 import DoodleArrow from './DoodleArrow'
 import './Projects.css'
 
 const PROJECT_GLYPHS = {
-  1: { Icon: Landmark, color: '#2563eb', dark: '#7cb3ff' },
-  3: { Icon: Clapperboard, color: '#db2777', dark: '#f9a8d4' },
-  4: { Icon: Sparkles, color: '#7c3aed', dark: '#c4b5fd' },
+  1: { img: whiteIcon, color: '#2563eb', dark: '#7cb3ff' },
+  3: { img: mariaIcon, color: '#db2777', dark: '#f9a8d4' },
+  4: { img: lucentIcon, color: '#7c3aed', dark: '#c4b5fd' },
 }
 
 function ProjectRow({ project, defaultOpen }) {
@@ -44,7 +42,11 @@ function ProjectRow({ project, defaultOpen }) {
             style={{ '--proj-accent': glyph.color, '--proj-accent-dark': glyph.dark }}
             aria-hidden="true"
           >
-            <ProjectIcon size={15} />
+            {glyph.img ? (
+              <img src={glyph.img} alt="" className="proj-row-icon-img" loading="lazy" />
+            ) : (
+              <ProjectIcon size={15} />
+            )}
           </span>
 
           <span className="proj-row-meta">
