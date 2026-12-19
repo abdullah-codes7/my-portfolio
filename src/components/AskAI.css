@@ -1,0 +1,19 @@
+.askai{position:fixed;right:22px;bottom:22px;z-index:90;font-family:inherit}
+.askai-trigger{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 8px;border-radius:999px;border:1px solid var(--border-subtle,#e3ded4);background:var(--bg-primary,#f7f6f2);color:var(--text-primary,#1b1917);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;font-weight:600;transition:transform .2s}
+.askai-trigger:hover{transform:translateY(-2px)}
+.askai-blob{position:relative;width:38px;height:38px;background:var(--accent,#2563eb);border-radius:58% 42% 55% 45%/55% 58% 42% 45%;animation:askai-squish 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center;gap:6px}
+@keyframes askai-squish{0%,100%{border-radius:58% 42% 55% 45%/55% 58% 42% 45%;transform:scale(1)}50%{border-radius:45% 55% 42% 58%/48% 45% 55% 52%;transform:scale(1.06,.94)}}
+.askai-eye{width:6px;height:9px;background:#fff;border-radius:999px;animation:askai-blink 4s infinite}
+@keyframes askai-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.askai-trigger.is-open .askai-eye{transform:translateY(-2px)}
+.askai-card{position:absolute;right:0;bottom:64px;width:280px;background:var(--bg-primary,#f7f6f2);color:var(--text-primary,#1b1917);border:1px solid var(--border-subtle,#e3ded4);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:askai-pop .25s cubic-bezier(.34,1.56,.64,1)}
+@keyframes askai-pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.askai-card h3{margin:0 0 4px;font-size:18px}
+.askai-card p{margin:0 0 16px;font-size:13px;opacity:.65}
+.askai-providers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.askai-providers a{display:flex;align-items:center;gap:8px;padding:11px 12px;border:1px solid var(--border-subtle,#e3ded4);border-radius:12px;color:inherit;text-decoration:none;font-size:14px;font-weight:600;transition:.15s}
+.askai-providers a:hover{border-color:var(--text-primary,#1b1917);transform:translateY(-1px)}
+.askai-dot{width:10px;height:10px;border-radius:50%}
+.askai-arrow{margin-left:auto;opacity:.4}
+.askai-copy{margin-top:10px;width:100%;padding:11px;border-radius:12px;border:0;background:var(--text-primary,#1b1917);color:var(--bg-primary,#f7f6f2);font-weight:600;cursor:pointer;font-size:14px}
+@media(max-width:640px){.askai{right:14px;bottom:84px}.askai-label{display:none}.askai-trigger{padding:0 7px}}
