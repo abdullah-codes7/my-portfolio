@@ -9,7 +9,6 @@ import SiteDock from './components/SiteDock'
 import Footer from './components/Footer'
 import PageTransition from './components/PageTransition'
 import CommandMenu from './components/CommandMenu'
-import AskAI from './components/AskAI'
 import './App.css'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -146,7 +145,6 @@ function AppContent() {
         onOpen={openCmd}
         onClose={closeCmd}
       />
-      <AskAI />
     </>
   )
 }
