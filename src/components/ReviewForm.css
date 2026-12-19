@@ -25,3 +25,14 @@
 .review-card-who img,.review-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--accent,#2563eb);color:#fff;font-weight:700}
 .review-card-who b{display:block}.review-card-who small{opacity:.6}
 @media(max-width:720px){.review-form-wrap{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr}}
+
+/* pixel polish */
+.review-form-section{padding:110px 24px 90px}
+.review-form-head h2{font-weight:800;line-height:1.08}
+.review-form,.review-preview{background:color-mix(in srgb,var(--text-primary,#1b1917) 3%,var(--bg-primary,#f7f6f2));box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.review-form input,.review-form textarea{background:var(--bg-primary,#f7f6f2);outline:none;transition:border-color .15s,box-shadow .15s}
+.review-form input:focus,.review-form textarea:focus{border-color:var(--accent,#2563eb);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#2563eb) 18%,transparent)}
+.review-card{background:var(--bg-primary,#f7f6f2);border-style:solid}
+.review-card p{opacity:.85}
+.review-submit{transition:transform .15s,opacity .15s}
+.review-submit:hover:not(:disabled){transform:translateY(-1px)}
