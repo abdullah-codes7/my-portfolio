@@ -72,8 +72,35 @@ export default function BlogPostPage() {
       <SEO
         title={`${post.title} | Abdullah`}
         description={post.excerpt}
-        url={`https://imabdullah.xyz/blog/${post.slug}`}
+        url={`https://www.imabdullah.xyz/blog/${post.slug}`}
         type="article"
+        publishedTime={post.date}
+        modifiedTime={post.date}
+        schema={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'BlogPosting',
+              headline: post.title,
+              description: post.excerpt,
+              datePublished: post.date,
+              dateModified: post.date,
+              author: { '@type': 'Person', name: 'Abdullah', url: 'https://www.imabdullah.xyz' },
+              mainEntityOfPage: `https://www.imabdullah.xyz/blog/${post.slug}`,
+              image: 'https://www.imabdullah.xyz/og.png',
+            },
+            ...(post.faqs
+              ? [{
+                  '@type': 'FAQPage',
+                  mainEntity: post.faqs.map((f) => ({
+                    '@type': 'Question',
+                    name: f.q,
+                    acceptedAnswer: { '@type': 'Answer', text: f.a },
+                  })),
+                }]
+              : []),
+          ],
+        }}
       />
 
       <section className="arch-band">
@@ -142,6 +169,18 @@ export default function BlogPostPage() {
               return null
             })}
           </div>
+
+          {post.faqs && (
+            <section className="art-faq">
+              <h2 className="art-h2">Frequently asked questions</h2>
+              {post.faqs.map((f) => (
+                <div key={f.q}>
+                  <h3 className="art-h2">{f.q}</h3>
+                  <p className="art-p">{f.a}</p>
+                </div>
+              ))}
+            </section>
+          )}
 
           {/* Previous / Next Navigation */}
           <nav className="art-pager" aria-label="Article navigation">

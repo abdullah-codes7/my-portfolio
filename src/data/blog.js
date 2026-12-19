@@ -1,171 +1,112 @@
-export const blogCategories = ['All', 'UI & Motion', 'AI & AEO', 'Engineering', 'Web3']
+export const blogCategories = ['All', 'Websites', 'AI Chatbots', 'Automation', 'Business']
 
 export const allPosts = [
   {
-    slug: '60fps-scroll-motion-systems',
-    title: 'Designing 60fps Scroll Motion Without Killing Mobile Battery',
-    excerpt: 'How replacing React-state scroll listeners with CSS custom properties, IntersectionObserver, and transform-only compositing eliminates layout thrash.',
-    category: 'UI & Motion',
-    date: '2026-11-18',
+    slug: 'how-much-does-a-small-business-website-cost',
+    title: 'How Much Does a Small Business Website Cost in 2027?',
+    excerpt: 'A simple breakdown of small business website cost in 2027: what changes the price, what you actually need, and how to avoid paying for things that do not bring customers.',
+    category: 'Websites',
+    date: '2026-12-19',
     readingTime: '6 min read',
     featured: true,
     coverTheme: 'motion',
-    coverCode: 'transform: translate3d(0, calc(var(--sp) * -40px), 0)',
-    tags: ['React', 'CSS', 'Performance', 'GSAP'],
+    coverCode: 'website cost = pages + features + content',
+    tags: ['small business website cost', 'website price', 'business website'],
     sections: [
-      {
-        type: 'paragraph',
-        text: 'Most portfolio scroll jitter happens for a single reason: updating React state inside a raw window scroll listener. Every pixel of scroll triggers a component re-render, reconciles child trees, and forces the browser main thread to recalculate styles.',
-      },
-      {
-        type: 'heading',
-        text: 'Move continuous scroll values out of React state',
-      },
-      {
-        type: 'paragraph',
-        text: 'When driving parallax or hero fade effects, write a single normalized progress number (0 to 1) into a CSS custom property inside a requestAnimationFrame guard. Let CSS calc() handle opacity and transform directly on the compositor thread.',
-      },
-      {
-        type: 'code',
-        language: 'js',
-        code: `let raf = 0;
-const onScroll = () => {
-  if (raf) return;
-  raf = requestAnimationFrame(() => {
-    raf = 0;
-    const progress = Math.min(window.scrollY / (window.innerHeight || 1), 1);
-    heroRef.current?.style.setProperty('--sp', progress.toFixed(4));
-  });
-};`,
-      },
-      {
-        type: 'callout',
-        title: 'Rule of thumb',
-        text: 'Never animate top, left, width, or height on scroll. Stick strictly to transform and opacity, and always pause heavy background video when the element leaves the viewport.',
-      },
-      {
-        type: 'heading',
-        text: 'Respect reduced motion and data saver modes',
-      },
-      {
-        type: 'paragraph',
-        text: 'Checking prefers-reduced-motion and navigator.connection.saveData before mounting large video or particle layers protects both accessibility and mobile bandwidth on first load.',
-      },
+      { type: 'paragraph', text: 'If you run a small business, the first question is simple: how much does a website cost? The honest answer is that price depends on what the website needs to do. A simple site that shows your services, photos, reviews, and a contact button costs far less than an online store or a booking system.' },
+      { type: 'heading', text: 'What changes the price of a business website?' },
+      { type: 'list', items: ['Number of pages: home, services, about, gallery, and contact is a strong start for most local businesses.', 'Features: online booking, payments, a customer dashboard, or an AI chatbot add work.', 'Content: writing, photos, and a logo take time if you do not already have them.', 'Speed and mobile design: most customers visit from a phone, so the site must load fast and be easy to tap.'] },
+      { type: 'heading', text: 'What does a small business actually need?' },
+      { type: 'paragraph', text: 'Most local businesses do not need a huge website. They need a fast, clear website that answers three questions in seconds: what do you do, where do you work, and how do I contact you? Add real reviews, photos of your work, your service area, and a clear call or message button. That is what turns visitors into enquiries.' },
+      { type: 'heading', text: 'Cheap website vs good website' },
+      { type: 'paragraph', text: 'A very cheap website often loads slowly, looks broken on phones, and has no clear way to contact you. Customers leave and call the next business. A good website is not about fancy animation. It is about trust, speed, and making the next step obvious.' },
+      { type: 'callout', title: 'Simple rule', text: 'Pay for pages and features that help customers contact you. Skip anything that only looks impressive but does not bring enquiries.' },
+      { type: 'heading', text: 'How to get an exact price' },
+      { type: 'paragraph', text: 'Send a short message with your business type, your city, and what you want the website to do: calls, bookings, online orders, or messages. With that, a developer can give you a fixed price and timeline before work starts, with no surprise costs later.' },
+    ],
+    faqs: [
+      { q: 'How much does a small business website cost?', a: 'It depends on pages and features. A simple service website costs much less than an online store or booking system. Ask for a fixed price before work starts.' },
+      { q: 'How long does it take to build a business website?', a: 'A simple business website usually takes one to three weeks, depending on content, photos, and how fast feedback comes back.' },
+      { q: 'Do I need a website if I have a Facebook page?', a: 'Yes. A Facebook page helps, but a website is yours, shows up on Google, and makes booking or calling much easier for customers.' },
     ],
   },
   {
-    slug: 'artificial-engine-optimization-aeo-guide',
-    title: 'Artificial Engine Optimization: How Websites Get Cited by AI Search',
-    excerpt: 'Practical structural patterns, JSON-LD knowledge graphs, and clean markdown endpoints that help answer engines understand and cite your product.',
-    category: 'AI & AEO',
-    date: '2026-10-29',
-    readingTime: '7 min read',
+    slug: 'ai-chatbot-for-small-business',
+    title: 'AI Chatbot for Small Business: What It Does and When You Need One',
+    excerpt: 'An AI chatbot answers common customer questions 24/7, collects leads while you sleep, and saves your team hours every week. Here is when it is worth it.',
+    category: 'AI Chatbots',
+    date: '2026-12-19',
+    readingTime: '5 min read',
     featured: true,
     coverTheme: 'aeo',
-    coverCode: '"@type": "SoftwareApplication", "citationReady": true',
-    tags: ['AEO', 'GEO', 'Schema.org', 'AI Search'],
+    coverCode: 'chatbot: answer -> qualify -> lead',
+    tags: ['AI chatbot for business', 'chatbot leads', 'customer support automation'],
     sections: [
-      {
-        type: 'paragraph',
-        text: 'Traditional SEO optimizes for ten blue links. Artificial Engine Optimization (AEO) and Generative Engine Optimization (GEO) focus on how models like ChatGPT, Perplexity, and Claude retrieve, verify, and synthesize facts from your pages.',
-      },
-      {
-        type: 'heading',
-        text: '1. Explicit entity graphs via JSON-LD',
-      },
-      {
-        type: 'paragraph',
-        text: 'Answer engines rely heavily on unambiguous entity linking. Connecting your WebSite, Person or Organization, and SoftwareApplication schemas with consistent @id URIs removes guesswork about who built what.',
-      },
-      {
-        type: 'list',
-        items: [
-          'Keep one canonical URL per topic with direct, declarative answers near the top of the page.',
-          'Expose structured technical specs in clean HTML tables or definition lists rather than images.',
-          'Provide crisp summaries and real metrics instead of vague marketing slogans.',
-        ],
-      },
-      {
-        type: 'heading',
-        text: '2. Machine-readable endpoints alongside rich UI',
-      },
-      {
-        type: 'paragraph',
-        text: 'Exposing clean text or markdown summaries (like llms.txt or structured documentation routes) makes your portfolio and documentation trivial for coding agents and retrieval crawlers to parse accurately.',
-      },
+      { type: 'paragraph', text: 'Every business gets the same questions again and again: What are your prices? Where are you located? Are you open today? Can I book? An AI chatbot on your website answers these instantly, day and night, even when your team is busy or asleep.' },
+      { type: 'heading', text: 'What can an AI chatbot do for a small business?' },
+      { type: 'list', items: ['Answer common questions about services, prices, hours, and location.', 'Collect names, phone numbers, and job details from new leads.', 'Guide visitors to booking, calling, or sending a message.', 'Reply in simple, friendly language in seconds instead of hours.'] },
+      { type: 'heading', text: 'When is a chatbot worth it?' },
+      { type: 'paragraph', text: 'A chatbot is worth it when you miss enquiries after hours, when your team repeats the same answers all day, or when your website gets visitors but few messages. It is not a replacement for a human on complex jobs. It handles the first step, then passes the lead to you.' },
+      { type: 'heading', text: 'What makes a chatbot good or bad?' },
+      { type: 'paragraph', text: 'A good chatbot is trained on your real services, prices, and policies. It says clearly when it does not know something and offers a human contact option. A bad chatbot guesses, gives wrong prices, and frustrates customers. Setup quality matters more than the tool itself.' },
+      { type: 'callout', title: 'Best first use', text: 'Start with your top 10 repeated questions and a lead form inside the chat. That alone saves time and captures enquiries you currently miss.' },
+    ],
+    faqs: [
+      { q: 'Can an AI chatbot answer customer questions accurately?', a: 'Yes, when it is trained on your real business information and set to hand over to a human when it is unsure.' },
+      { q: 'Will a chatbot replace my staff?', a: 'No. It handles repeated questions and first contact so your staff can focus on real customers and jobs.' },
+      { q: 'How long does chatbot setup take?', a: 'A focused chatbot for one business can usually be set up in a few days once your services, prices, and common questions are ready.' },
     ],
   },
   {
-    slug: 'high-trust-fintech-interfaces-nextjs',
-    title: 'Building High-Trust Fintech Interfaces in Next.js and TypeScript',
-    excerpt: 'Why restraint, tabular numbers, clear contrast hierarchy, and predictable states matter more than flashy visual noise in financial products.',
-    category: 'Engineering',
-    date: '2026-09-14',
+    slug: 'website-vs-facebook-page-for-business',
+    title: 'Website vs Facebook Page: What Does a Small Business Need First?',
+    excerpt: 'A Facebook page is free, but it is not enough on its own. Here is the simple difference between a Facebook page and a business website, and what to build first.',
+    category: 'Business',
+    date: '2026-12-18',
     readingTime: '5 min read',
     featured: false,
     coverTheme: 'fintech',
-    coverCode: 'font-variant-numeric: tabular-nums; letter-spacing: -0.02em;',
-    tags: ['Next.js', 'TypeScript', 'Design Systems'],
+    coverCode: 'facebook = rented, website = owned',
+    tags: ['website vs facebook page', 'small business marketing', 'google search'],
     sections: [
-      {
-        type: 'paragraph',
-        text: 'When designing and shipping WHITE Fintech, the primary constraint was trust. Users evaluating financial infrastructure notice jittery numbers, low-contrast text, and ambiguous button states immediately.',
-      },
-      {
-        type: 'heading',
-        text: 'Typography and numerical alignment',
-      },
-      {
-        type: 'paragraph',
-        text: 'Always enable tabular numerals (font-variant-numeric: tabular-nums) on clocks, balances, timestamps, and metrics so digits never jump horizontally as values update.',
-      },
-      {
-        type: 'callout',
-        title: 'Design discipline',
-        text: 'One crisp border hairline and clear spatial hierarchy almost always communicate more authority than multi-layered drop shadows and neon gradients.',
-      },
-      {
-        type: 'heading',
-        text: 'Predictable loading and error boundaries',
-      },
-      {
-        type: 'paragraph',
-        text: 'Every interactive action—especially forms and API mutations—needs explicit loading, inline validation, and actionable error recovery without silent drops.',
-      },
+      { type: 'paragraph', text: 'Many small businesses start with a Facebook page because it is free and fast. That is a good first step. But a Facebook page alone has limits: you do not own it, posts disappear in the feed, and customers searching on Google may never find you.' },
+      { type: 'heading', text: 'What a Facebook page does well' },
+      { type: 'list', items: ['Free to start and easy to post photos and offers.', 'Good for reviews, messages, and local community reach.', 'Customers already know how to use it.'] },
+      { type: 'heading', text: 'What a website does better' },
+      { type: 'list', items: ['Shows up when people search Google for your service and city.', 'One clear page for services, prices, photos, reviews, and contact.', 'Booking, quote forms, and online payments in one place.', 'You own it. No algorithm decides who sees your business.'] },
+      { type: 'heading', text: 'So which one first?' },
+      { type: 'paragraph', text: 'Keep the Facebook page, and add a simple website. Link them together: Facebook posts send people to your website, and your website sends people to your reviews and messages. Together they build more trust than either one alone.' },
+      { type: 'callout', title: 'Think of it like this', text: 'Facebook is a rented shop in a busy market. Your website is your own shop with your name on the door.' },
+    ],
+    faqs: [
+      { q: 'Is a Facebook page enough for a small business?', a: 'It is a good start, but a website helps you appear on Google, look more professional, and collect bookings or enquiries in one place.' },
+      { q: 'Does a website help with Google search?', a: 'Yes. A fast website with clear service pages, your city, and reviews gives Google what it needs to show your business in search results.' },
     ],
   },
   {
-    slug: 'verifiable-state-web3-architecture',
-    title: 'Full Stack Architecture for Verifiable Web3 & Off-Chain Indexing',
-    excerpt: 'Bridging Solidity smart contracts, event indexing, and responsive React frontends without forcing users through slow RPC bottlenecks.',
-    category: 'Web3',
-    date: '2026-08-03',
-    readingTime: '8 min read',
+    slug: 'signs-your-website-is-losing-customers',
+    title: '7 Signs Your Website Is Losing You Customers',
+    excerpt: 'Slow loading, broken mobile layout, no clear contact button: these small website problems quietly send customers to your competitors. Here is how to check yours.',
+    category: 'Websites',
+    date: '2026-12-18',
+    readingTime: '5 min read',
     featured: false,
-    coverTheme: 'web3',
-    coverCode: 'event StateAnchored(address indexed actor, bytes32 root);',
-    tags: ['Solidity', 'PostgreSQL', 'Node.js', 'Web3'],
+    coverTheme: 'motion',
+    coverCode: 'slow site = lost customer',
+    tags: ['website redesign', 'slow website', 'mobile friendly website'],
     sections: [
-      {
-        type: 'paragraph',
-        text: 'Querying raw blockchain RPC nodes directly from client components creates sluggish UIs and fragile error states. A reliable dApp architecture treats the chain as the settlement layer while serving fast indexed state from a database.',
-      },
-      {
-        type: 'heading',
-        text: 'Separate writes from reads cleanly',
-      },
-      {
-        type: 'list',
-        items: [
-          'Keep on-chain smart contracts minimal: store hashes, roots, and ownership transitions rather than verbose strings.',
-          'Index emitted events into PostgreSQL or The Graph so list views and filters resolve in milliseconds.',
-          'Show optimistic pending states with transaction links until block finality confirms.',
-        ],
-      },
-      {
-        type: 'paragraph',
-        text: 'Combining familiar full-stack caching patterns with cryptographic verification gives users Web2 speed backed by on-chain guarantees.',
-      },
+      { type: 'paragraph', text: 'Most customers will not tell you your website is bad. They just leave and contact the next business. Here are the seven most common signs your website is losing you customers right now.' },
+      { type: 'heading', text: 'The 7 signs' },
+      { type: 'list', items: ['It loads slowly on a phone. Every extra second loses visitors.', 'Text is tiny or buttons are hard to tap on mobile.', 'There is no clear call, message, or booking button.', 'Services and prices are hard to find.', 'No reviews or photos of real work, so trust is low.', 'The design looks old, so the business looks closed or careless.', 'Contact details are missing, wrong, or buried at the bottom.'] },
+      { type: 'heading', text: 'How to check your website in 2 minutes' },
+      { type: 'paragraph', text: 'Open your website on your phone, not your computer. Time how long it takes to load. Try to find your phone number and services without scrolling much. If it feels slow or confusing to you, it feels worse to a new customer.' },
+      { type: 'heading', text: 'Fix the basics first' },
+      { type: 'paragraph', text: 'You usually do not need a complete rebuild to start. Faster loading, a clear mobile layout, visible reviews, and one obvious contact button fix most lost enquiries. After that, add booking or a chatbot when you are ready.' },
+      { type: 'callout', title: 'Quick win', text: 'Put a tap-to-call or message button where a phone user can see it without scrolling. That one change can lift enquiries fast.' },
+    ],
+    faqs: [
+      { q: 'How do I know if my website needs a redesign?', a: 'If it is slow on phones, hard to read, missing reviews, or has no clear contact button, it is likely losing customers and needs work.' },
+      { q: 'Does website speed affect customers?', a: 'Yes. Slow websites lose visitors before the page even opens, especially on mobile data.' },
     ],
   },
 ]

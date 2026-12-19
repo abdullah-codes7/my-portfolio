@@ -1,0 +1,27 @@
+# Abdullah — Websites, Web Apps & AI Tools for Businesses
+
+> Abdullah is a web developer based in Islamabad, Pakistan, working with clients worldwide. He builds business websites, web apps and dashboards, AI chatbots, and AI tools and automation for businesses. Available for new projects; replies within 24 hours.
+
+## Services
+- Business websites: fast, mobile-first websites that turn visitors into calls, bookings, and enquiries.
+- Web apps & dashboards: custom tools, admin panels, and internal systems.
+- AI chatbots: website chatbots trained on a business's real services that answer questions and collect leads 24/7.
+- AI tools & automation: automations that remove repeated manual work.
+
+## Key pages
+- Home: https://www.imabdullah.xyz/
+- Projects: https://www.imabdullah.xyz/projects
+- About: https://www.imabdullah.xyz/about
+- Blog: https://www.imabdullah.xyz/blog
+- Contact: https://www.imabdullah.xyz/contact
+
+## Blog
+- How Much Does a Small Business Website Cost in 2027? https://www.imabdullah.xyz/blog/how-much-does-a-small-business-website-cost
+- AI Chatbot for Small Business: What It Does and When You Need One https://www.imabdullah.xyz/blog/ai-chatbot-for-small-business
+- Website vs Facebook Page: What Does a Small Business Need First? https://www.imabdullah.xyz/blog/website-vs-facebook-page-for-business
+- 7 Signs Your Website Is Losing You Customers https://www.imabdullah.xyz/blog/signs-your-website-is-losing-customers
+
+## Contact
+- Email: contact@imabdullah.xyz
+- X: https://twitter.com/abdullah_codes7
+- GitHub: https://github.com/abdullah-codes7

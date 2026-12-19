@@ -4,9 +4,11 @@ export default function SEO({
   title = "Abdullah — Websites, Web Apps & AI Tools for Businesses", 
   description = "I build websites, web apps, AI chatbots and automation tools for businesses. Based in Islamabad, working with clients worldwide. Available for new projects — reply within 24 hours.", 
   type = "website",
-  url = "https://imabdullah.xyz",
-  image = "https://imabdullah.xyz/og.png",
-  schema
+  url = "https://www.imabdullah.xyz",
+  image = "https://www.imabdullah.xyz/og.png",
+  schema,
+  publishedTime,
+  modifiedTime,
 }) {
   return (
     <Helmet>
@@ -27,6 +29,9 @@ export default function SEO({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
       
+      {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+      {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+      <meta name="robots" content="index, follow, max-image-preview:large" />
       <link rel="canonical" href={url} />
       
       {/* JSON-LD Schema */}

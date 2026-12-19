@@ -31,9 +31,9 @@ export default function BlogPage() {
   return (
     <div className="blog-page">
       <SEO
-        title="Blog & Writing | Abdullah"
-        description="Articles and technical deep-dives on frontend engineering, scroll motion, Artificial Engine Optimization (AEO), and full stack architecture."
-        url="https://imabdullah.xyz/blog"
+        title="Blog — Websites, AI Chatbots & Automation | Abdullah"
+        description="Simple, practical guides for small businesses: website cost, AI chatbots, automation, and getting more customers from your website."
+        url="https://www.imabdullah.xyz/blog"
       />
 
       <section className="arch-band">
@@ -45,7 +45,7 @@ export default function BlogPage() {
             </span>
             <TechHeading as="h1" text="Blog" size={50} weight={700} letterSpacing={-0.03} className="page-head-title" />
             <p className="page-head-sub">
-              Practical engineering essays, UI motion breakdowns, and notes from building full stack software and AI tooling.
+              Simple guides for business owners: websites, AI chatbots, automation, and getting more customers online.
             </p>
           </div>
         </div>
