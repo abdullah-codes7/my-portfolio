@@ -7,6 +7,7 @@ import Stack from '../components/Stack'
 import Contact from '../components/Contact'
 import SEO from '../components/SEO'
 import TestimonialGlobe from '../components/TestimonialGlobe'
+import ReviewForm from '../components/ReviewForm'
 import { testimonials } from '../data/testimonials'
 
 const homeSchema = {
@@ -63,6 +64,8 @@ function Home() {
         heading="What clients say, from where they say it"
         caption="Kind words from people I have worked with."
       />
+      <ArchDivider />
+      <ReviewForm />
       <ArchDivider />
       <Experience />
       <ArchDivider />
