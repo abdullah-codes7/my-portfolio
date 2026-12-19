@@ -1,8 +1,7 @@
 import * as React from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import BrandMark from '../BrandMark'
-import { Rocket, Mushroom, LightningBolt } from 'trazo-stickers'
-import { LaptopBuddy, PopCat, NerdCatFinger } from 'stika-ui'
+import { CrtMonitor, Rocket, Mushroom, MechanicalKeyboard, LightningBolt, BowtieCat } from 'trazo-stickers'
 import './DoodleCrewFooter.css'
 
 export const hash = (n) => {
@@ -142,7 +141,7 @@ const ART = {
     box: { l: -72, r: 60, t: -140, b: 6 },
     seat: 'front',
     eyes: [],
-    body: () => <LaptopBuddy size={96} x={-48} y={-94} />,
+    body: () => <CrtMonitor size={96} x={-48} y={-94} />,
   },
   bird: {
     k: 0.72,
@@ -163,7 +162,7 @@ const ART = {
     box: { l: -45, r: 45, t: -130, b: 20 },
     seat: 'top',
     eyes: [],
-    body: () => <NerdCatFinger size={96} x={-48} y={-94} />,
+    body: () => <MechanicalKeyboard size={96} x={-48} y={-94} />,
   },
   ghost: {
     k: 0.9,
@@ -177,7 +176,7 @@ const ART = {
     box: { l: -50, r: 50, t: -125, b: 4 },
     seat: 'front',
     eyes: [],
-    body: () => <PopCat size={96} x={-48} y={-94} />,
+    body: () => <BowtieCat size={96} x={-48} y={-94} />,
   },
 }
 
