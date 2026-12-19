@@ -18,6 +18,7 @@ const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
+const ReviewPage = lazy(() => import('./pages/ReviewPage'))
 const OpenSourcePage = lazy(() => import('./pages/OpenSourcePage'))
 const LinksPage = lazy(() => import('./pages/LinksPage'))
 const ResumePage = lazy(() => import('./pages/ResumePage'))
@@ -126,7 +127,8 @@ function AppContent() {
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/:id" element={<ProjectDetail />} />
               <Route path="/about" element={<AboutPage />} />
-              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/contact" element={<ContactPage />
+            <Route path="/review" element={<ReviewPage />} />} />
               <Route path="/open-source" element={<OpenSourcePage />} />
               <Route path="/links" element={<LinksPage />} />
               <Route path="/resume" element={<ResumePage />} />
