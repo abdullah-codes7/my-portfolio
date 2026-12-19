@@ -5,7 +5,6 @@ import Services from '../components/Services'
 import Experience from '../components/Experience'
 import Stack from '../components/Stack'
 import Contact from '../components/Contact'
-import Resources from '../components/Resources'
 import SEO from '../components/SEO'
 import TestimonialGlobe from '../components/TestimonialGlobe'
 import { testimonials } from '../data/testimonials'
@@ -68,8 +67,6 @@ function Home() {
       <Experience />
       <ArchDivider />
       <Stack />
-      <ArchDivider />
-      <Resources />
       <ArchDivider />
       <Contact />
     </div>
