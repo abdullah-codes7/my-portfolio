@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { SiOpenai, SiClaude, SiPerplexity } from 'react-icons/si'
+import { SiOpenai, SiClaude } from 'react-icons/si'
 import { Copy, Check, ArrowUpRight } from 'lucide-react'
 import './AskAI.css'
 const PROMPT = "Hi! I'm on Abdullah's portfolio (https://www.imabdullah.xyz). Based on this page, introduce him: what he builds (websites, web apps & AI tools for businesses), his stack, and what he is looking for (new client projects)."
@@ -7,7 +7,7 @@ const PROVIDERS = [
   { name: 'ChatGPT', Icon: SiOpenai, color: 'inherit', url: (q) => 'https://chatgpt.com/?q=' + q },
   { name: 'Claude', Icon: SiClaude, color: '#D97757', url: (q) => 'https://claude.ai/new?q=' + q },
   { name: 'Grok', Icon: null, color: 'inherit', url: (q) => 'https://grok.com/?q=' + q },
-  { name: 'Perplexity', Icon: SiPerplexity, color: '#20B8CD', url: (q) => 'https://www.perplexity.ai/search?q=' + q },
+  { name: 'Perplexity', Icon: null, color: '#20B8CD', url: (q) => 'https://www.perplexity.ai/search?q=' + q },
 ]
 export default function AskAI() {
   const [open, setOpen] = useState(false)
