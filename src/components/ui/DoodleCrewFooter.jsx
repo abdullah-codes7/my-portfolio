@@ -1,7 +1,8 @@
 import * as React from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import BrandMark from '../BrandMark'
-import { CrtMonitor, Rocket, Mushroom, MechanicalKeyboard, LightningBolt, BowtieCat } from 'trazo-stickers'
+import { Rocket, Mushroom, LightningBolt } from 'trazo-stickers'
+import { LaptopBuddy, PopCat, NerdCatFinger } from 'stika-ui'
 import './DoodleCrewFooter.css'
 
 export const hash = (n) => {
@@ -141,42 +142,42 @@ const ART = {
     box: { l: -72, r: 60, t: -140, b: 6 },
     seat: 'front',
     eyes: [],
-    body: () => <CrtMonitor size={104} x={-52} y={-102} />,
+    body: () => <LaptopBuddy size={96} x={-48} y={-94} />,
   },
   bird: {
     k: 0.72,
     box: { l: -40, r: 40, t: -100, b: 4 },
     seat: 'top',
     eyes: [],
-    body: () => <Rocket size={104} x={-52} y={-102} />,
+    body: () => <Rocket size={96} x={-48} y={-94} />,
   },
   mushroom: {
     k: 0.85,
     box: { l: -45, r: 45, t: -110, b: 4 },
     seat: 'front',
     eyes: [],
-    body: () => <Mushroom size={104} x={-52} y={-102} />,
+    body: () => <Mushroom size={96} x={-48} y={-94} />,
   },
   kid: {
     k: 1.05,
     box: { l: -45, r: 45, t: -130, b: 20 },
     seat: 'top',
     eyes: [],
-    body: () => <MechanicalKeyboard size={104} x={-52} y={-102} />,
+    body: () => <NerdCatFinger size={96} x={-48} y={-94} />,
   },
   ghost: {
     k: 0.9,
     box: { l: -45, r: 45, t: -120, b: 4 },
     seat: 'behind',
     eyes: [],
-    body: () => <LightningBolt size={104} x={-52} y={-102} />,
+    body: () => <LightningBolt size={96} x={-48} y={-94} />,
   },
   cat: {
     k: 0.95,
     box: { l: -50, r: 50, t: -125, b: 4 },
     seat: 'front',
     eyes: [],
-    body: () => <BowtieCat size={104} x={-52} y={-102} />,
+    body: () => <PopCat size={96} x={-48} y={-94} />,
   },
 }
 
