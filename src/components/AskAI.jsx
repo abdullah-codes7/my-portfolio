@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect } from 'react'
+import { SiOpenai, SiClaude, SiPerplexity } from 'react-icons/si'
+import { Copy, Check, ArrowUpRight } from 'lucide-react'
 import './AskAI.css'
 const PROMPT = "Hi! I'm on Abdullah's portfolio (https://www.imabdullah.xyz). Based on this page, introduce him: what he builds (websites, web apps & AI tools for businesses), his stack, and what he is looking for (new client projects)."
 const PROVIDERS = [
-  { name: 'ChatGPT', color: '#10a37f', url: (q) => 'https://chatgpt.com/?q=' + q },
-  { name: 'Claude', color: '#d97757', url: (q) => 'https://claude.ai/new?q=' + q },
-  { name: 'Grok', color: '#1b1917', url: (q) => 'https://grok.com/?q=' + q },
-  { name: 'Perplexity', color: '#20808d', url: (q) => 'https://www.perplexity.ai/search?q=' + q },
+  { name: 'ChatGPT', Icon: SiOpenai, color: 'inherit', url: (q) => 'https://chatgpt.com/?q=' + q },
+  { name: 'Claude', Icon: SiClaude, color: '#D97757', url: (q) => 'https://claude.ai/new?q=' + q },
+  { name: 'Grok', Icon: null, color: 'inherit', url: (q) => 'https://grok.com/?q=' + q },
+  { name: 'Perplexity', Icon: SiPerplexity, color: '#20B8CD', url: (q) => 'https://www.perplexity.ai/search?q=' + q },
 ]
 export default function AskAI() {
   const [open, setOpen] = useState(false)
@@ -30,16 +32,16 @@ export default function AskAI() {
           <div className="askai-providers">
             {PROVIDERS.map((p) => (
               <a key={p.name} href={p.url(q)} target="_blank" rel="noreferrer">
-                <span className="askai-dot" style={{ background: p.color }} />{p.name}<span className="askai-arrow">↗</span>
+                {p.Icon ? <p.Icon size={18} style={{ color: p.color }} /> : <span className="askai-grok">𝕏</span>}{p.name}<ArrowUpRight size={15} className="askai-arrow" />
               </a>
             ))}
           </div>
-          <button className="askai-copy" onClick={copy}>{copied ? 'copied ✓' : 'copy the prompt'}</button>
+          <button className="askai-copy" onClick={copy}>{copied ? <><Check size={15}/> copied</> : <><Copy size={15}/> copy the prompt</>}</button>
         </div>
       )}
       <button className={'askai-trigger' + (open ? ' is-open' : '')} onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Ask an AI about Abdullah" title="ask an ai">
-        <span className="askai-blob"><span className="askai-eye" /><span className="askai-eye" /></span>
         <span className="askai-label">ask an ai</span>
+        <span className="askai-blob"><span className="askai-eye" /><span className="askai-eye" /></span>
       </button>
     </div>
   )
