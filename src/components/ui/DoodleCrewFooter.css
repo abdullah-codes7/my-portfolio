@@ -216,10 +216,7 @@
 
 .dcf-art {
   fill: var(--dcf-bg);
-  stroke: var(--dcf-ink);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke: none;
 }
 
 .dcf-art .n {
