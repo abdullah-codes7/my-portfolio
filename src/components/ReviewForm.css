@@ -36,3 +36,4 @@
 .review-card p{opacity:.85}
 .review-submit{transition:transform .15s,opacity .15s}
 .review-submit:hover:not(:disabled){transform:translateY(-1px)}
+.review-form-section{padding:36px 24px 70px}
